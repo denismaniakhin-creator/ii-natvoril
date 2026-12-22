@@ -22,7 +22,7 @@ for i,l in enumerate(D['lines']):
         add(s-.12,piz(1318,.9),.5);add(s+.05,piz(1046,1.0),.5)
     if sh=='fish':
         for k in range(12): add(s+.9+k*.05,piz(500+90*(k%5),.12),.35)
-    if sh in('arkady0','phone','vote','fish','lift0'):
+    if sh in('arkady0','phone','vote','fish','lift0','paper','bowl'):
         x=T(.28);w=np.convolve(rng.standard_normal(len(x)),np.ones(10)/10,'same')*np.sin(np.pi*x/.28)**2;add(s-.14,w,.5)
     if sh=='vote': [add(s+.5+k*.35,piz(660*(1+k*.33),.4),.5) for k in(0,1)]
 def wr(n,a):

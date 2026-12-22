@@ -1,4 +1,4 @@
-import sys,json,wave,os,re,glob,difflib,numpy as np,sherpa_onnx as so
+import hashlib,sys,json,wave,os,re,glob,difflib,numpy as np,sherpa_onnx as so
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ep=json.load(open(sys.argv[1]));B=R+'/build';os.makedirs(B,exist_ok=True)
 d=glob.glob(R+'/voices/sherpa-onnx-supertonic-3*')[0];a=glob.glob(R+'/voices/sherpa-onnx-nemo-ctc-giga*')[0]
@@ -16,8 +16,13 @@ def f0sd(x):
         if c[k]>.5*c[0]: v.append(12*np.log2(SR/k))
     return np.std(v) if len(v)>3 else 0
 def say(who,txt,emo):
+    os.makedirs(B+'/cache',exist_ok=True);fn=B+'/cache/'+hashlib.md5(json.dumps([CAST[who],txt,emo]).encode()).hexdigest()+'.npy'
+    if os.path.exists(fn): return np.load(fn)
+    x=say_(who,txt,emo);np.save(fn,x);return x
+def say_(who,txt,emo):
     c=CAST[who];best=None
-    for k in range(5):
+    for k in range(4):
+        if k>=2 and best and best[1]>=.97: break
         g=so.GenerationConfig();g.sid=c['sid'];g.num_steps=16;g.speed=c['speed']*(1.06 if emo in('angry','shock') else 1);g.extra={'lang':'ru'}
         x=np.array(tts.generate(txt,g).samples,np.float32);nz=np.where(np.abs(x)>.012)[0]
         if not len(nz): continue
@@ -27,7 +32,7 @@ def say(who,txt,emo):
         if best is None or sc>best[0]: best=(sc,ok,x,q.result.text)
     _,ok,x,h=best;p=c.get('pitch',1)
     if p!=1: n=int(len(x)/p);x=np.interp(np.arange(n)*p,np.arange(len(x)),x).astype(np.float32)
-    if ok<.93: print('  ? ',round(ok,2),txt,'->',h)
+    if ok<.93: print('  ?',flush=True,end=' ');print('?',round(ok,2),txt,'->',h)
     v=x[np.abs(x)>.02];return x/np.sqrt((v**2).mean())*.13*(1.12 if emo in('angry','shock') else 1)
 T=.2;parts=[];caps=[];L=[]
 for w,s,shot,emo in ep['lines']:
