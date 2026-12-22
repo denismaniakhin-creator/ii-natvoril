@@ -46,7 +46,7 @@ for it in ep['lines']:
     else: mv0={}
     if isinstance(it,dict): # немое действие
         z.update(s=round(T,3),e=round(T,3),cam=it.get('cam','wide'),mv=mg(mv0,it.get('mv',{})),scene=it.get('scene',z.get('scene')),label=it.get('label',z.get('label')),sfx=it.get('sfx'),ins=it.get('ins'));T+=it['act'];G.append(z);continue
-    w,s,cam,emo=it[:4];x4=dict(it[4]) if len(it)>4 else {};xi=x4.pop('ins',None)
+    w,s,cam,emo=it[:4];x4=dict(it[4]) if len(it)>4 else {};xi=x4.pop('ins',None);xf=x4.pop('sfx',None)
     x=say(w,s,emo);du=len(x)/SR;parts.append((T,x));ws=s.split();ch=[[]]
     for q in ws:
         if ch[-1] and (len(' '.join(ch[-1]+[q]))>22 or ch[-1][-1][-1] in '.?!:' or ch[-1][-1][-1]==',' and len(' '.join(ch[-1]))>=13): ch.append([ch[-1].pop()] if len(ch[-1])>1 and ch[-1][-1].lower() in('и','не','в','на','за','с','а','из-под','я','по','у','к','от','что') else [])
@@ -54,7 +54,7 @@ for it in ep['lines']:
     W=[len(' '.join(c))+(6 if c[-1][-1] in '.?!:' else 1) for c in ch];W[-1]-=4;t=T
     for c,k in zip(ch,W): e=t+du*k/sum(W);caps.append([round(t,3),round(e,3),' '.join(c)]);t=e
     ins=xi or cam if xi or cam in('paper','deal','bowl','vote','lift0','lift','arkady','arkady0') else None
-    z.update(w=w,emo=emo,cam=cam,ins=ins,mv=mg(mv0,x4),s=round(T,3),e=round(T+du,3));G.append(z);T+=du+.16+(.25 if cam.endswith('2') else 0)
+    z.update(w=w,emo=emo,cam=cam,ins=ins,sfx=xf,mv=mg(mv0,x4),s=round(T,3),e=round(T+du,3));G.append(z);T+=du+.16+(.25 if cam.endswith('2') else 0)
 END=round(T+1.1,2)
 for i in range(len(G)): G[i]['end']=G[i+1]['s'] if i+1<len(G) else END
 G[0]['s']=0
