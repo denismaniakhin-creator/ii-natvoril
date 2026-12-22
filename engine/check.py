@@ -3,7 +3,7 @@ import sys,json,re
 ep=json.load(open(sys.argv[1]));D=json.loads(open('build/data.js').read()[8:]);L=ep['lines'];E=[];W=[]
 num=lambda s:int(re.sub(r'\D','',str(s)) or 0)
 raw=json.dumps(ep,ensure_ascii=False)
-if re.search(r'руб|₽',raw,re.I): E.append('рубли: зрители из Украины, нужны гривны (грн)')
+if re.search(r'грн|гривн|гривен',raw,re.I): E.append('валюта сериала рубли, так решил Денис')
 f=L[0] if isinstance(L[0],dict) else {}
 b=f.get('mv',{}).get('B',{})
 if 'x' not in b or abs(b.get('from',b['x'])-b['x'])>250: E.append('кота Бориса нет в первом кадре')
@@ -12,6 +12,7 @@ else:
     n=len(L[1][1].split())
     if n>7: E.append(f'первая фраза {n} слов, надо до 7')
 if D['caps'][0][0]>.3: E.append('голос начинается позже 0,3 с')
+if D['segs'][0]['end']>2.2: E.append('первый кадр дольше 2 с, нужна смена раньше')
 if len(ep['title'].split())>4: E.append('заголовок длиннее 4 слов')
 if 'КОТ' not in ep['title'].upper(): W.append('в заголовке нет кота')
 if not 60<=D['end']<=100: E.append(f"длина {D['end']} с, надо 60-100")
@@ -23,7 +24,7 @@ for it in L:
     still=isinstance(it,list) and len(it)<5 and it[2]=='wide'
     r=r+1 if still else 0
     if r>3: E.append('больше 3 реплик подряд без движения и вставки: '+it[1]);break
-lon=[z for z in D['segs'] if z['end']-z['s']>6]
+lon=[z for z in D['segs'] if z['end']-z['s']>4.2]
 for z in lon: W.append(f"кадр {round(z['end']-z['s'],1)} с на {z['s']} с")
 v=D['segs'][-1]
 if v.get('cam')!='vote': E.append('последний кадр не выбор зрителей')
