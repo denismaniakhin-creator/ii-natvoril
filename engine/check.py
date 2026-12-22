@@ -43,6 +43,7 @@ import os,votes
 n=int(re.search(r'ep(\d+)',os.path.basename(sys.argv[1])).group(1));af=ep.get('after');ch=ep.get('chosen')
 if n>=7:
     if not af or ch not in(1,2): E.append('нет полей "after": "epNN" (чью развилку продолжаем) и "chosen": 1 или 2')
+    elif votes.total(af) is None and ep.get('unread'): W.append(f'комментарии к {af} не прочитаны, вариант выбрал автор')
     elif votes.total(af) is None: E.append(f'в viewers.json нет записи {af}: сначала прочитать комментарии')
     elif votes.winner(af) and votes.winner(af)!=ch: E.append(f'зрители {af} выбрали {votes.winner(af)}, а серия продолжает {ch}')
 if re.search(r'вы (выбрали|решили|проголосовали)|(выбрали|решили) зрители|зрители (выбрали|решили)|по вашим голосам',raw,re.I) and not(af and votes.winner(af)): E.append('сказано, что выбрали зрители, а голосов за победителя нет')
