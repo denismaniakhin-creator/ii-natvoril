@@ -10,6 +10,8 @@ with sync_playwright() as p:
     if sys.argv[1]=='test':
         from PIL import Image,ImageEnhance as IE
         L=pg.evaluate('D.lines.map(l=>[l.s,l.end])');ts=[0]+[s+min(1.6,(e-s)*.7) for s,e in L];ts=[float(x) for x in sys.argv[2:]] or ts
+        if os.environ.get('BIG'):
+            for i,t in enumerate(ts): open(f'{R}/build/big{i}.jpg','wb').write(f(t))
         n=len(ts);c=7;s=Image.new('RGB',(c*280,-(-n//c)*490))
         for i,t in enumerate(ts): s.paste(IE.Contrast(IE.Color(Image.open(io.BytesIO(f(t))).convert('RGB').resize((270,480))).enhance(1.22)).enhance(1.03),((i%c)*280,(i//c)*490))
         s.save(R+'/build/sheet.jpg',quality=88);print(n,er[:3])

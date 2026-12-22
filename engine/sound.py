@@ -28,6 +28,30 @@ for i,l in enumerate(D['lines']):
     if sh in('arkady0','phone','vote','fish','lift0','paper','bowl'):
         x=T(.28);w=np.convolve(rng.standard_normal(len(x)),np.ones(10)/10,'same')*np.sin(np.pi*x/.28)**2;add(s-.14,w,.5)
     if sh=='vote': [add(s+.5+k*.35,piz(660*(1+k*.33),.4),.5) for k in(0,1)]
+    if sh.startswith('ins:'):
+        k=sh[4:];o=D['segs'][i]['ins'];x=T(.28);w=np.convolve(rng.standard_normal(len(x)),np.ones(10)/10,'same')*np.sin(np.pi*x/.28)**2;add(s-.1,w,.6)
+        tick=lambda f,d=.05:piz(f,d)
+        if k in('balance','debt','meter','graph'):
+            n=int(o.get('dur',1.3)*16);up=o.get('to',1)>o.get('from',0) if k!='graph' else True
+            for j in range(n): add(s+.45+j/16,tick(900*(1+(j/n)*(.6 if up else -.45)),.06),.28)
+            x=T(.5);add(s+.5+n/16,(np.sin(2*np.pi*(120-60*x)*x)*np.exp(-7*x)) if k!='meter' else piz(180,.5),.7)
+        if k=='debt' and o.get('stamp'): x=T(.2);add(s+1.52,np.sin(2*np.pi*80*x)*np.exp(-20*x)+.5*rng.standard_normal(len(x))*np.exp(-45*x),1.1)
+        if k=='receipt':
+            for j in range(int((.5+.3*len(o.get('rows',[])))*22)): x=T(.03);add(s+j/22,np.diff(rng.standard_normal(len(x)+1))*np.exp(-60*x),.16)
+        if k=='chat':
+            for j,q in enumerate(o.get('msgs',[])): add(s+.35+j*o.get('gap',.75),piz(740 if q[0]=='me' else 988,.18),.5)
+        if k=='call':
+            r=0
+            while r<l['end']-s-.3:
+                for j in range(5): add(s+r+j*.09,piz(1175 if j%2 else 932,.12),.30)
+                r+=.72
+        if k=='push': add(s+.08,piz(1046,.3),.5);add(s+.2,piz(1568,.4),.5)
+        if k=='price' and o.get('old'): add(s+.95,piz(1318,.4),.45)
+        if k=='days':
+            for j in range(o.get('n',3)): add(s+.5+j*o.get('step',.28),w,.7)
+        if k in('hero','flash'): x=T(.6);add(s,np.sin(2*np.pi*(150-80*x)*x)*np.exp(-6*x),.8);[add(s+.02,piz(293.66*r_,.7),.35) for r_ in(1,1.19,1.5)]
+        if k=='stars': [add(s+.35+j*.12,piz(700+j*90,.2),.3) for j in range(o.get('n',1))]
+        if k=='think': add(s,piz(1318,.3),.25);add(s+.12,piz(1760,.35),.22)
 # шаги, прыжки, двери
 def thud(g=1): x=T(.09);return g*(np.sin(2*np.pi*95*x)*np.exp(-38*x)+.3*rng.standard_normal(len(x))*np.exp(-90*x))
 P={}

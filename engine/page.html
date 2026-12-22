@@ -152,4 +152,4 @@ function draw(T){let i=0;while(i<D.lines.length-1&&D.lines[i].end<=T)i++;const l
  const c=D.caps.find(c=>T>=c[0]&&T<c[1]);if(c&&l.shot!='vote'||c&&t<99){const z=fit(c[2],850,70),k=.92+.08*out((T-c[0])/.1);at(520,1400,k,0,()=>tx(c[2],0,0,z,({B:'#FFD35A',L:'#FF9DC4',A:'#A8E6B0'})[l.w]||'#fff',20))}}
 window.frame=T=>{(D.v2?draw2:draw)(T);return c.toDataURL('image/jpeg',.92).slice(23)};
 window.ready=Promise.all([document.fonts.load('900 50px U','ЖыЁ'),document.fonts.load('900 50px U','Abc 1−')]);
-</script><script src="stage.js"></script>
+</script><script src="stage.js"></script><script src="look.js"></script><script src="show.js"></script>
