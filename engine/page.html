@@ -87,7 +87,7 @@ function tin(x,y,s){at(x,y,s,0,()=>{S(P('M-58 -34L-58 26Q0 52 58 26L58 -34Z'),'#
 function phone(x,y){at(x+34,y-52,1.15,.2,()=>{S(RR(-36,-72,72,140,14),'#22222C',9);S(RR(-26,-58,52,104,6),'#8FD0F5',4);S(EL(0,-18,13,13),'#3FA37C',5)})}
 // ---------- кухня
 let KIT;function kitchen(){if(KIT)return KIT;KIT=new OffscreenCanvas(1500,1920);const G=KIT.getContext('2d');const f=(k,...r)=>{G.fillStyle=k;G.fillRect(...r)};const st=(p,k,w=10)=>{if(k){G.fillStyle=k;G.fill(p)}G.lineWidth=w;G.strokeStyle=O;G.lineJoin='round';G.stroke(p)};
- f('#5F7C78',0,0,1500,1920);for(let x=0;x<1500;x+=100){f('rgba(255,255,255,.05)',x,0,46,1920)}
+ f('#7CC4B6',0,0,1500,1920);for(let x=0;x<1500;x+=100){f('rgba(255,255,255,.05)',x,0,46,1920)}
  for(let y=1010;y<1470;y+=92)for(let x=0;x<1500;x+=92){const p=RR(x+3,y+3,86,86,6);G.fillStyle=(x/92+y/92|0)%5==0?'#A9C4B8':'#C6D6C8';G.fill(p)}
  st(P('M0 1008L1500 1008'),null,10);f('#8A5A3C',0,1470,1500,450);for(let i=0;i<7;i++)st(P(`M0 ${1500+i*70}L1500 ${1500+i*70}`),null,4);st(P('M0 1470L1500 1470'),null,12);
  // окно
