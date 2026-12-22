@@ -47,6 +47,16 @@
 - Целиться в 60-70 секунд.
 - Оценивать ролик через сутки: YouTube первый час почти не показывает, потом даёт просмотры волнами.
 
+## Подготовка новой сессии (около минуты)
+`make.sh` сам качает модели, но сразу запускает весь рендер, а `voice.py` нужен раньше. Поэтому сначала из корня репозитория:
+```
+mkdir -p voices videos   # videos/ нет в свежем клоне, без неё make.sh упадёт на последнем шаге
+B=https://github.com/k2-fsa/sherpa-onnx/releases/download
+for v in tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11 asr-models/sherpa-onnx-nemo-ctc-giga-am-v2-russian-2025-04-19; do [ -d voices/$(basename $v) ] || curl -sL $B/$v.tar.bz2 | tar xj -C voices; done
+python3 -c 'import sherpa_onnx' 2>/dev/null || pip install --break-system-packages -q sherpa-onnx
+```
+Шрифты лежат в `engine/`, Chromium и ffmpeg в облачной сессии уже есть. `voice.py` запускать с `2>/dev/null`, иначе строки `?` теряются в служебном выводе. Первый прогон голоса около 2 минут, дальше из кэша.
+
 ## Как сделать серию
 0. Первая секунда решает всё (на ней уходит больше всего зрителей): голос с 0,2 с, крупный план, действие уже идёт, светлая сцена, фраза до 7 слов, понятная без прошлых серий. Поворот около 12-15 секунды. Финал открытый, выбор за зрителями.
 1. Написать `episodes/epNN.json` (образец `ep02.json`): `title`, `vote` (2 варианта), `lines`. Элементы `lines`:
