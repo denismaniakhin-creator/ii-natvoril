@@ -38,6 +38,17 @@ def walk(o):
     elif isinstance(o,list):
         for x in o: walk(x)
 walk(L)
+# выбор зрителей: серия продолжает победивший вариант, числа на экране настоящие
+import os,votes
+n=int(re.search(r'ep(\d+)',os.path.basename(sys.argv[1])).group(1));af=ep.get('after');ch=ep.get('chosen')
+if n>=7:
+    if not af or ch not in(1,2): E.append('нет полей "after": "epNN" (чью развилку продолжаем) и "chosen": 1 или 2')
+    elif votes.total(af) is None: E.append(f'в viewers.json нет записи {af}: сначала прочитать комментарии')
+    elif votes.winner(af) and votes.winner(af)!=ch: E.append(f'зрители {af} выбрали {votes.winner(af)}, а серия продолжает {ch}')
+if re.search(r'вы (выбрали|решили|проголосовали)|(выбрали|решили) зрители|зрители (выбрали|решили)|по вашим голосам',raw,re.I) and not(af and votes.winner(af)): E.append('сказано, что выбрали зрители, а голосов за победителя нет')
+for z in D['segs']:
+    o=z.get('ins')
+    if isinstance(o,dict) and o['t']=='poll' and [o.get('a',['',0])[1],o.get('b',['',0])[1]]!=votes.total(o.get('ep')): E.append(f"голоса на экране не совпадают с viewers.json: {votes.total(o.get('ep'))}")
 for x in W: print('внимание:',x)
 for x in E: print('ОШИБКА:',x)
 print('длина',D['end'],'вставки',ins);sys.exit(1 if E else 0)
