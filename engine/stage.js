@@ -65,10 +65,10 @@ const LOOK={T:{hair:'bald',stache:1},A:{hair:'curl',glass:1,vest:0,shirt:'#E9E2D
 // раскадровка состояний
 const SEG=[];if(D.v2){stage=()=>{};let ln='kitchen',st={},pr={};D.segs.forEach(z=>{if(z.scene){ln=z.scene;st={};pr={}}
  const a={};for(const k in st)a[k]={...st[k]};const mv=z.mv||{};
- for(const k in mv){if(!'TBLAMZ'.includes(k)){pr={...pr,[k]:mv[k]};continue}const m=mv[k];if(!a[k])a[k]={x:m.from??m.x??500,y:m.from==null?(m.y||0):0};if(m.from!=null)a[k].x=m.from}
+ for(const k in mv){if(!'TBLAMZS'.includes(k)){pr={...pr,[k]:mv[k]};continue}const m=mv[k];if(!a[k])a[k]={x:m.from??m.x??500,y:m.from==null?(m.y||0):0};if(m.from!=null)a[k].x=m.from}
  const b={};for(const k in a){const m=mv[k]||{};b[k]={...a[k],pose:m.pose??(m.x!=null&&m.from==null&&!m.pose?null:a[k].pose),...m};if(m.pose===undefined&&m.x!=null)b[k].pose=null;if(m.hold===undefined)b[k].hold=a[k].hold;if(m.emo===undefined)b[k].emo=null;if(m.y===undefined)b[k].y=m.x!=null?0:a[k].y;
   const dx=Math.abs(b[k].x-a[k].x);b[k].dur=dx?Math.min(dx/(m.run?V.run:CATS[k]?V.cat:V.man),Math.max(.4,z.end-z.s-.05)):0;if(m.seat===undefined&&m.x!=null)b[k].seat=0;b[k].jump=(b[k].y!=a[k].y)}
- SEG.push({...z,loc:ln,a,b,pr});st={};for(const k in b)if(!(mv[k]&&mv[k].exit)){st[k]={x:b[k].x,y:b[k].y,pose:b[k].pose,hold:b[k].hold,seat:b[k].seat}}});}
+ SEG.push({...z,loc:ln,a,b,pr});st={};for(const k in b)if(!(mv[k]&&mv[k].exit)){st[k]={x:b[k].x,y:b[k].y,pose:b[k].pose,hold:b[k].hold,seat:b[k].seat,wear:b[k].wear}}});}
 function pos(z,k,T){const a=z.a[k],b=z.b[k],t=T-z.s;let p=b.dur?cl(t/b.dur):1,x=a.x+(b.x-a.x)*p,y=b.y,mov=b.dur&&p<1;
  if(b.jump){const d=Math.max(.38,Math.min(b.dur||.42,.6)),s0=b.dur?Math.max(0,b.dur-d):.05,q=cl((t-s0)/d);y=a.y+(b.y-a.y)*q+Math.sin(q*Math.PI)*170;if(!b.dur)x=b.x}
  return{x,y,mov,dir:Math.sign(b.x-a.x)||0}}
@@ -89,7 +89,8 @@ function actor(z,k,T,m){const b=z.b[k],q=pos(z,k,T),sp=z.w==k,oth=Object.keys(z.
  else{const s=.95;g.scale(s,s);g.translate(0,sit?-598:-690);man({T,...LOOK[k],mouth:sp?m:0,emo,look:b.look??.7,la,ra,sit,walk:q.mov?ph:null,run,hold:hold?()=>hold(150+70*(1-Math.abs(ra))+45,330-300*Math.max(0,ra)):null})}
  g.restore()}
 function camAt(z,T){const W=LOC[z.loc].w,t=T-z.s,cm=z.cam||'wide',id=cm[0],ks=Object.keys(z.b);let x,y,zm;
- if('TBLAMZ'.includes(id)&&z.b[id]){const q=pos(z,id,T),lie=z.b[id].pose=='lie';x=q.x+(lie?60:0);zm=cm[1]=='2'?1.45+.4*out(t/.28):1.28+.016*t;y=CATS[id]?FL-q.y-330:lie?FL-q.y-160:FL-q.y-(z.b[id].pose=='sit'?470:560);x+=cm[1]=='2'?0:70*(z.b[id].face||0)}
+ if('TBLAMZS'.includes(id)&&z.b[id]){const q=pos(z,id,T),lie=z.b[id].pose=='lie';x=q.x+(lie?60:0);zm=cm[1]=='2'?1.45+.4*out(t/.28):1.28+.016*t;y=CATS[id]?FL-q.y-330:lie?FL-q.y-160:FL-q.y-(z.b[id].pose=='sit'?470:560);x+=cm[1]=='2'?0:70*(z.b[id].face||0)}
+ else if(cm=='tree'){x=z.pr.tree-90;y=FL-500;zm=1.12+.03*t}
  else{const xs=ks.map(k=>pos(z,k,T).x).filter(v=>v>-100&&v<W+100),lo=Math.min(...xs),hi=Math.max(...xs);x=xs.length?(lo+hi)/2:W/2;zm=Math.min(1.12,Math.max(.84,1080/((hi-lo)+620)))+.008*t;y=940}
  x+=Math.sin(T*.7)*8;y+=Math.sin(T*.9)*6;const hw=540/zm;x=W<2*hw?W/2:Math.max(hw,Math.min(W-hw,x));const up=860/zm;y=Math.max(up,Math.min(1920-1060/zm,y));return[x,y,zm]}
 function draw2(T){let i=0;while(i<SEG.length-1&&SEG[i].end<=T)i++;const z=SEG[i],t=Math.max(0,T-z.s),m=z.w&&T<z.e?(D.env[Math.round(T*30)]||0):0;g.setTransform(1,0,0,1,0,0);

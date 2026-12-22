@@ -16,6 +16,9 @@ while t<D['end']-.6:
     if n%2==0: add(t,piz(73.42*2**(bs[(n//2)%8]/12)*(1.189 if day(t) else 1),.5),.30)
     if n%4==2: x=T(.05);add(t,np.diff(rng.standard_normal(len(x)+1))*np.exp(-90*x),.05)
     n+=1;t+=q
+if any((z.get('mv') or {}).get('xmas') for z in D.get('segs',[])): # бубенцы в новогодних сериях
+    t=0
+    while t<D['end']-.6: x=T(.09);h=np.diff(np.diff(rng.standard_normal(len(x)+2)));add(t,h*np.exp(-45*x),.028);add(t+.125,h*np.exp(-60*x),.014);t+=.25
 fx=np.zeros_like(m);mus,m=m,fx
 for i,l in enumerate(D['lines']):
     s=l['s'];sh=l['shot']
@@ -59,7 +62,7 @@ for z in D.get('segs',[]):
     s=z['s']
     if z.get('scene'): P={};x=T(.3);add(s-.12,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.3)**2,.6)
     for k,m_ in (z.get('mv') or {}).items():
-        if k not in 'TBLAMZ': continue
+        if k not in 'TBLAMZS': continue
         old=P.get(k,{'x':m_.get('from',m_.get('x',0)),'y':0});a=m_.get('from',old['x']);b=m_.get('x',a);y=m_.get('y',0 if 'x' in m_ else old['y'])
         run=m_.get('run');sp=900 if run else 480 if k in 'BM' else 430;d=min(abs(b-a)/sp,z['end']-s);st=.185 if run else .3;n=0
         while n*st<d: add(s+n*st,thud(.16 if k in 'BM' else .28));n+=1
@@ -67,6 +70,8 @@ for z in D.get('segs',[]):
         P[k]={'x':b,'y':y}
     if z.get('sfx')=='door':
         for k in(0,.16,.32): add(s+k,thud(1.1))
+    if z.get('sfx')=='poof': x=T(.5);add(s,np.convolve(rng.standard_normal(len(x)),np.ones(6)/6,'same')*np.exp(-9*x),1.3);[add(s+.05+j*.05,piz(1318*2**(j*2/12),.35),.3) for j in range(6)]
+    if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
 wr('music.wav',mus);wr('fx.wav',fx)
