@@ -24,6 +24,8 @@
 3. `python3 engine/film.py test`, посмотреть `build/sheet.jpg` (можно указать секунды: `test 12 30.5`).
 4. `./make.sh epNN` → `videos/epNN.mp4` (сам скачает модели голосов). Рендер 3 минут идёт около 5 минут, запускать с большим таймаутом.
 
+5. `./publish.sh epNN`: выкладывает видео в ветку `media` и печатает прямую ссылку для Metricool. В `main` видео не коммитить, иначе репозиторий разрастётся.
+
 Новые места добавляются в `LOC`, предметы в `ITEM`, позы в `actor` в `engine/stage.js`; новые герои в `LOOK` и `engine/cast.json`.
 
 Голоса: Supertonic 3 (OpenRAIL-M), проверка GigaAM. Шрифт Unbounded (OFL). Музыка и звуки синтезированы кодом.
