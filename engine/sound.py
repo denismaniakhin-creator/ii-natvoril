@@ -20,6 +20,17 @@ if any((z.get('mv') or {}).get('xmas') for z in D.get('segs',[])): # бубен�
     t=0
     while t<D['end']-.6: x=T(.09);h=np.diff(np.diff(rng.standard_normal(len(x)+2)));add(t,h*np.exp(-45*x),.028);add(t+.125,h*np.exp(-60*x),.014);t+=.25
 fx=np.zeros_like(m);mus,m=m,fx
+def thudk(): x=T(.12);return np.sin(2*np.pi*95*x)*np.exp(-30*x)+.35*rng.standard_normal(len(x))*np.exp(-80*x)
+# ночная засада ("night":1): музыка почти стихает, слышны сердце и часы
+nt=0;ne=np.ones(len(mus))
+for z in D.get('segs',[]):
+    if z.get('scene'): nt=(z.get('mv') or {}).get('night',0)
+    if nt:
+        a_,b_=int(z['s']*sr),int(z['end']*sr);ne[a_:b_]=.10;t=z['s']+.1
+        while t<z['end']-.1:
+            for q_,v_ in((0,.45 if z.get('w') else .9),(.17,.3 if z.get('w') else .6)): x=T(.16);add(t+q_,np.sin(2*np.pi*(62-40*x)*x)*np.exp(-22*x),v_)
+            x=T(.02);add(t+.42,np.diff(rng.standard_normal(len(x)+1))*np.exp(-260*x),.30);t+=.84
+ne=np.convolve(ne,np.ones(4410)/4410,'same');mus*=ne
 on=0 # шум воды, пока в сцене "water"
 for z in D.get('segs',[]):
     if z.get('scene'): on=(z.get('mv') or {}).get('water',0)
@@ -58,6 +69,16 @@ for i,l in enumerate(D['lines']):
             for j in range(o.get('n',3)): add(s+.5+j*o.get('step',.28),w,.7)
         if k in('hero','flash'): x=T(.6);add(s,np.sin(2*np.pi*(150-80*x)*x)*np.exp(-6*x),.8);[add(s+.02,piz(293.66*r_,.7),.35) for r_ in(1,1.19,1.5)]
         if k=='stars': [add(s+.35+j*.12,piz(700+j*90,.2),.3) for j in range(o.get('n',1))]
+        if k=='mug': # затвор фотоаппарата и вспышка
+            for q_,v_ in((0,.6),(.075,.4)): x=T(.045);add(s+q_,(np.diff(rng.standard_normal(len(x)+1))*np.exp(-95*x)+.8*np.sin(2*np.pi*210*x)*np.exp(-70*x)),v_)
+            x=T(.55);add(s+.05,np.sin(2*np.pi*(5200+2600*x)*x)*np.exp(-6*x)*.10,.5)
+            if o.get('stamp'): x=T(.2);add(s+.78,np.sin(2*np.pi*85*x)*np.exp(-20*x)+.5*rng.standard_normal(len(x))*np.exp(-45*x),.45)
+        if k=='cctv':
+            for q_ in(0,.14): x=T(.09);add(s+.06+q_,np.sin(2*np.pi*1900*x)*np.minimum(1,(.09-x)*60),.22)
+            r=.35
+            while r<l['end']-s-.2: x=T(.11);add(s+r,np.convolve(rng.standard_normal(len(x)),np.ones(5)/5,'same')*np.sin(np.pi*x/.11)**2*(1+.6*np.sin(2*np.pi*48*x)),.85);r+=.34
+        if k=='rewind':
+            u=o.get('dur',.55);x=T(u);add(s,np.sign(np.sin(2*np.pi*(700*x+1500*x*x)))*.16*(.6+.4*np.sin(2*np.pi*31*x))+.25*np.diff(rng.standard_normal(len(x)+1)),.75);add(s+u,thudk(),1.0);add(s+u+.32,piz(1568,.5),.55);add(s+u+.42,piz(2093,.6),.5)
         if k=='cert': x=T(.2);add(s+1.02,np.sin(2*np.pi*80*x)*np.exp(-20*x)+.5*rng.standard_normal(len(x))*np.exp(-45*x),1.1)
         if k=='clicks':
             for j in range(int(o.get('dur',1.8)*12)): x=T(.035);add(s+.25+j/12,(np.diff(rng.standard_normal(len(x)+1))*np.exp(-140*x)+.6*np.sin(2*np.pi*(700+j*18)*x)*np.exp(-90*x)),.45)
@@ -83,6 +104,11 @@ for z in D.get('segs',[]):
     if z.get('sfx')=='buzz': x=T(.34);add(max(s,z['end']-.42),np.tanh(3*np.sin(2*np.pi*155*x))*np.minimum(1,(.34-x)*14)*(np.abs(x-.15)>.03),.30)
     if z.get('sfx')=='click': [add(s+k,thud(.5)[:1400]+np.diff(rng.standard_normal(1401))*np.exp(-np.arange(1400)/160)*.7,1.2) for k in(0,.09)]
     if z.get('sfx')=='rip': x=T(1.0);add(s+.15,np.diff(rng.standard_normal(len(x)+1))*(.35+.65*(np.sin(2*np.pi*23*x)>0))*np.sin(np.pi*x),.55);add(s+1.1,thud(1.2))
+    if z.get('sfx')=='clang': x=T(1.1);add(s+.02,sum(np.sin(2*np.pi*f_*x)*np.exp(-d_*x)*v_ for f_,d_,v_ in((412,7,1),(987,9,.8),(1531,11,.6),(2270,14,.45),(3340,18,.3))),.24);add(s+.02,thud(.6))
+    if z.get('sfx')=='sting': [add(s+.02,piz(f_,1.1),.62) for f_ in(110,155.56,220,311.13)];x=T(.5);add(s+.02,np.sin(2*np.pi*(90-50*x)*x)*np.exp(-6*x),.9)
+    if z.get('sfx')=='fridge': add(s,thud(.9));x=T(1.0);add(s+.03,np.convolve(rng.standard_normal(len(x)),np.ones(14)/14,'same')*np.exp(-4*x),.55);x=T(max(.3,z['end']-s));add(s+.05,np.sin(2*np.pi*98*x)*.5+np.sin(2*np.pi*196*x)*.25,.10);r=.35
+    if z.get('sfx')=='fridge':
+        while r<z['end']-s-.1: x=T(.11);add(s+r,np.convolve(rng.standard_normal(len(x)),np.ones(5)/5,'same')*np.sin(np.pi*x/.11)**2,.9);r+=.3
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())

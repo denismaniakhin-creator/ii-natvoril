@@ -68,7 +68,7 @@ const SEG=[];if(D.v2){stage=()=>{};let ln='kitchen',st={},pr={};D.segs.forEach(z
  for(const k in mv){if(!'TBLAMZSDGK'.includes(k)){pr={...pr,[k]:mv[k]};continue}const m=mv[k];if(!a[k])a[k]={x:m.from??m.x??500,y:m.from==null?(m.y||0):0};if(m.from!=null)a[k].x=m.from}
  const b={};for(const k in a){const m=mv[k]||{};b[k]={...a[k],pose:m.pose??(m.x!=null&&m.from==null&&!m.pose?null:a[k].pose),...m};if(m.pose===undefined&&m.x!=null)b[k].pose=null;if(m.hold===undefined)b[k].hold=a[k].hold;if(m.emo===undefined)b[k].emo=null;if(m.y===undefined)b[k].y=m.x!=null?0:a[k].y;
   const dx=Math.abs(b[k].x-a[k].x);b[k].dur=dx?Math.min(dx/(m.run?V.run:CATS[k]?V.cat:V.man),Math.max(.4,z.end-z.s-.05)):0;if(m.seat===undefined&&m.x!=null)b[k].seat=0;b[k].jump=(b[k].y!=a[k].y)}
- SEG.push({...z,loc:ln,a,b,pr});st={};for(const k in b)if(!(mv[k]&&mv[k].exit)){st[k]={x:b[k].x,y:b[k].y,pose:b[k].pose,hold:b[k].hold,seat:b[k].seat,wear:b[k].wear,tub:b[k].tub}}});}
+ SEG.push({...z,loc:ln,a,b,pr});st={};for(const k in b)if(!(mv[k]&&mv[k].exit)){st[k]={x:b[k].x,y:b[k].y,pose:b[k].pose,hold:b[k].hold,seat:b[k].seat,wear:b[k].wear,tub:b[k].tub,hide:b[k].hide,helm:b[k].helm,shade:b[k].shade}}});}
 function pos(z,k,T){const a=z.a[k],b=z.b[k],t=T-z.s;let p=b.dur?cl(t/b.dur):1,x=a.x+(b.x-a.x)*p,y=b.y,mov=b.dur&&p<1;
  if(b.jump){const d=Math.max(.38,Math.min(b.dur||.42,.6)),s0=b.dur?Math.max(0,b.dur-d):.05,q=cl((t-s0)/d);y=a.y+(b.y-a.y)*q+Math.sin(q*Math.PI)*170;if(!b.dur)x=b.x}
  return{x,y,mov,dir:Math.sign(b.x-a.x)||0}}

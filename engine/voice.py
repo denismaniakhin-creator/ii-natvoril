@@ -64,5 +64,5 @@ A=np.tanh(A*1.3)/1.3
 w=wave.open(B+'/voice.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(A,-1,1)*32000).astype('<i2').tobytes())
 h=SR//30;env=[round(float(min(1,np.sqrt(np.mean(A[i*h:(i+1)*h]**2))*4.6)),2) for i in range(int(END*30)+2)]
 lines=[dict(s=z['s'],end=z['end'],shot=('ins:'+z['ins']['t'] if isinstance(z.get('ins'),dict) else z.get('ins') or z['cam'])) for z in G]
-open(B+'/data.js','w').write('const D='+json.dumps(dict(v2=1,title=ep['title'],vote=ep['vote'],end=END,lines=lines,segs=G,caps=caps,env=env),ensure_ascii=False))
+open(B+'/data.js','w').write('const D='+json.dumps(dict(v2=1,title=ep['title'],vote=ep['vote'],votepic=ep.get('votepic'),voteemo=ep.get('voteemo'),share=ep.get('share'),end=END,lines=lines,segs=G,caps=caps,env=env),ensure_ascii=False))
 print(END)

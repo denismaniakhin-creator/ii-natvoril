@@ -15,10 +15,15 @@ if D['caps'][0][0]>.3: E.append('голос начинается позже 0,3 
 if D['segs'][0]['end']>2.2: E.append('первый кадр дольше 2 с, нужна смена раньше')
 if len(ep['title'].split())>4: E.append('заголовок длиннее 4 слов')
 if 'КОТ' not in ep['title'].upper(): W.append('в заголовке нет кота')
-if not 60<=D['end']<=100: E.append(f"длина {D['end']} с, надо 60-100")
+short=ep.get('format')=='short' # короткая серия (проверка с 24.12.2026): один вопрос до конца, 30-45 с
+if short:
+    if not 30<=D['end']<=46: E.append(f"длина {D['end']} с, у короткой серии надо 30-45")
+elif not 60<=D['end']<=100: E.append(f"длина {D['end']} с, надо 60-100")
 if f.get('scene') in('living','bedroom') : W.append('первая сцена тёмная')
 ins=[z['ins']['t'] for z in D['segs'] if isinstance(z.get('ins'),dict)]
-if not 5<=len(ins)<=8 or len(set(ins))<4: E.append(f'вставок {len(ins)}, видов {len(set(ins))}; надо 5-8 и от 4 видов')
+if short:
+    if not 3<=len(ins)<=6 or len(set(ins))<3: E.append(f'вставок {len(ins)}, видов {len(set(ins))}; у короткой серии надо 3-6 и от 3 видов')
+elif not 5<=len(ins)<=8 or len(set(ins))<4: E.append(f'вставок {len(ins)}, видов {len(set(ins))}; надо 5-8 и от 4 видов')
 r=0
 for it in L:
     still=isinstance(it,list) and len(it)<5 and it[2]=='wide'
