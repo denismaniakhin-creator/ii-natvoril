@@ -58,6 +58,10 @@ for i,l in enumerate(D['lines']):
             for j in range(o.get('n',3)): add(s+.5+j*o.get('step',.28),w,.7)
         if k in('hero','flash'): x=T(.6);add(s,np.sin(2*np.pi*(150-80*x)*x)*np.exp(-6*x),.8);[add(s+.02,piz(293.66*r_,.7),.35) for r_ in(1,1.19,1.5)]
         if k=='stars': [add(s+.35+j*.12,piz(700+j*90,.2),.3) for j in range(o.get('n',1))]
+        if k=='cert': x=T(.2);add(s+1.02,np.sin(2*np.pi*80*x)*np.exp(-20*x)+.5*rng.standard_normal(len(x))*np.exp(-45*x),1.1)
+        if k=='clicks':
+            for j in range(int(o.get('dur',1.8)*12)): x=T(.035);add(s+.25+j/12,(np.diff(rng.standard_normal(len(x)+1))*np.exp(-140*x)+.6*np.sin(2*np.pi*(700+j*18)*x)*np.exp(-90*x)),.45)
+            add(s+.3+o.get('dur',1.8),piz(1046,.6),.5)
         if k=='think': add(s,piz(1318,.3),.25);add(s+.12,piz(1760,.35),.22)
 # шаги, прыжки, двери
 def thud(g=1): x=T(.09);return g*(np.sin(2*np.pi*95*x)*np.exp(-38*x)+.3*rng.standard_normal(len(x))*np.exp(-90*x))
