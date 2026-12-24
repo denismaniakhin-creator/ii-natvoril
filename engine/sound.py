@@ -7,7 +7,7 @@ def piz(f,d=.32):
     t=T(d);return sum(np.sin(2*np.pi*f*k*t)*np.exp(-(9+5*k)*t)/k for k in(1,2,3,4))*np.minimum(1,t*600)
 sc=[(z['s'],z['scene']) for z in D.get('segs',[]) if z.get('scene')]
 def day(t):
-    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday')
+    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha')
 mel=[0,None,3,None,7,6,3,None,0,None,-2,None,3,2,-5,None];mel2=[5,None,8,None,12,11,8,None,7,None,5,3,2,None,-1,None];bs=[0,7,0,7,5,0,7,-5]
 q=.25;n=0;t=0
 while t<D['end']-.6:
@@ -95,7 +95,7 @@ for z in D.get('segs',[]):
     s=z['s']
     if z.get('scene'): P={};x=T(.3);add(s-.06,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.3)**2,.28)
     for k,m_ in (z.get('mv') or {}).items():
-        if k not in 'TBLAMZSDGK': continue
+        if k not in 'TBLAMZSDGKR': continue
         old=P.get(k,{'x':m_.get('from',m_.get('x',0)),'y':0});a=m_.get('from',old['x']);b=m_.get('x',a);y=m_.get('y',0 if 'x' in m_ else old['y'])
         run=m_.get('run');sp=900 if run else 480 if k in 'BMD' else 430;d=min(abs(b-a)/sp,z['end']-s);st=.185 if run else .3;n=0
         while n*st<d: add(s+n*st,thud(.16 if k in 'BMD' else .28));n+=1
@@ -117,6 +117,9 @@ for z in D.get('segs',[]):
     if z.get('sfx')=='fridge': add(s,thud(.9));x=T(1.0);add(s+.03,np.convolve(rng.standard_normal(len(x)),np.ones(14)/14,'same')*np.exp(-4*x),.55);x=T(max(.3,z['end']-s));add(s+.05,np.sin(2*np.pi*98*x)*.5+np.sin(2*np.pi*196*x)*.25,.10);r=.35
     if z.get('sfx')=='fridge':
         while r<z['end']-s-.1: x=T(.11);add(s+r,np.convolve(rng.standard_normal(len(x)),np.ones(5)/5,'same')*np.sin(np.pi*x/.11)**2,.9);r+=.3
+    if z.get('sfx')=='dig': # лопата: скрежет и шлепок снега
+        r=0
+        while r<z['end']-s-.25: x=T(.2);add(s+r,np.convolve(rng.standard_normal(len(x)),np.ones(4)/4,'same')*np.sin(np.pi*x/.2)**2,.75);x=T(.14);add(s+r+.27,np.convolve(rng.standard_normal(len(x)),np.ones(22)/22,'same')*np.exp(-26*x),1.6);r+=.42
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
