@@ -35,6 +35,10 @@ on=0 # шум воды, пока в сцене "water"
 for z in D.get('segs',[]):
     if z.get('scene'): on=(z.get('mv') or {}).get('water',0)
     if on: n_=int((z['end']-z['s'])*sr);w=np.convolve(rng.standard_normal(n_+40),np.ones(9)/9,'same')[:n_];add(z['s'],w*(1+.35*np.sin(2*np.pi*3.1*np.arange(n_)/sr)),.10)
+on=0 # мотор, пока во дворе автобус ("bus")
+for z in D.get('segs',[]):
+    if z.get('scene'): on=(z.get('mv') or {}).get('bus',0)
+    if on: x=np.arange(int((z['end']-z['s'])*sr))/sr;add(z['s'],(np.tanh(1.6*np.sin(2*np.pi*46*x+.6*np.sin(2*np.pi*11*x)))+.35*np.sin(2*np.pi*92*x))*(.8+.2*np.sin(2*np.pi*11*x)),.085)
 for i,l in enumerate(D['lines']):
     s=l['s'];sh=l['shot']
     if sh in('T2','B2'):
@@ -104,6 +108,10 @@ for z in D.get('segs',[]):
     if z.get('sfx')=='buzz': x=T(.34);add(max(s,z['end']-.42),np.tanh(3*np.sin(2*np.pi*155*x))*np.minimum(1,(.34-x)*14)*(np.abs(x-.15)>.03),.30)
     if z.get('sfx')=='click': [add(s+k,thud(.5)[:1400]+np.diff(rng.standard_normal(1401))*np.exp(-np.arange(1400)/160)*.7,1.2) for k in(0,.09)]
     if z.get('sfx')=='rip': x=T(1.0);add(s+.15,np.diff(rng.standard_normal(len(x)+1))*(.35+.65*(np.sin(2*np.pi*23*x)>0))*np.sin(np.pi*x),.55);add(s+1.1,thud(1.2))
+    if z.get('sfx')=='case': add(s+.01,thud(1.0));x=T(.25);add(s+.03,np.convolve(rng.standard_normal(len(x)),np.ones(10)/10,'same')*np.exp(-16*x),.6);[add(s+.12+q_,np.sin(2*np.pi*1900*T(.05))*np.exp(-60*T(.05)),.25) for q_ in(0,.07)]
+    if z.get('sfx')=='party': x=T(.62);add(s+.02,np.tanh(2.2*np.sin(2*np.pi*(430+240*np.minimum(1,x*4))*x))*np.minimum(1,x*30)*np.exp(-2.2*x),.26);[add(s+.1+j*.09,piz(1318*2**(j%5*2/12),.3),.22) for j in range(12)]
+    if z.get('sfx')=='horn':
+        for q_ in(0,.26): x=T(.2);add(s+q_,(np.tanh(2*np.sin(2*np.pi*349*x))+np.tanh(2*np.sin(2*np.pi*440*x)))*np.minimum(1,(.2-x)*30)*np.minimum(1,x*60),.16)
     if z.get('sfx')=='clang': x=T(1.1);add(s+.02,sum(np.sin(2*np.pi*f_*x)*np.exp(-d_*x)*v_ for f_,d_,v_ in((412,7,1),(987,9,.8),(1531,11,.6),(2270,14,.45),(3340,18,.3))),.24);add(s+.02,thud(.6))
     if z.get('sfx')=='sting': [add(s+.02,piz(f_,1.1),.62) for f_ in(110,155.56,220,311.13)];x=T(.5);add(s+.02,np.sin(2*np.pi*(90-50*x)*x)*np.exp(-6*x),.9)
     if z.get('sfx')=='fridge': add(s,thud(.9));x=T(1.0);add(s+.03,np.convolve(rng.standard_normal(len(x)),np.ones(14)/14,'same')*np.exp(-4*x),.55);x=T(max(.3,z['end']-s));add(s+.05,np.sin(2*np.pi*98*x)*.5+np.sin(2*np.pi*196*x)*.25,.10);r=.35
