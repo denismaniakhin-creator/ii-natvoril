@@ -7,7 +7,7 @@ def piz(f,d=.32):
     t=T(d);return sum(np.sin(2*np.pi*f*k*t)*np.exp(-(9+5*k)*t)/k for k in(1,2,3,4))*np.minimum(1,t*600)
 sc=[(z['s'],z['scene']) for z in D.get('segs',[]) if z.get('scene')]
 def day(t):
-    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha','road','cabin')
+    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha','road','cabin','gate')
 mel=[0,None,3,None,7,6,3,None,0,None,-2,None,3,2,-5,None];mel2=[5,None,8,None,12,11,8,None,7,None,5,3,2,None,-1,None];bs=[0,7,0,7,5,0,7,-5]
 q=.25;n=0;t=0
 while t<D['end']-.6:
@@ -30,6 +30,9 @@ for z in D.get('segs',[]):
         while t<z['end']-.1:
             for q_,v_ in((0,.45 if z.get('w') else .9),(.17,.3 if z.get('w') else .6)): x=T(.16);add(t+q_,np.sin(2*np.pi*(62-40*x)*x)*np.exp(-22*x),v_)
             x=T(.02);add(t+.42,np.diff(rng.standard_normal(len(x)+1))*np.exp(-260*x),.30);t+=.84
+for z in D.get('segs',[]): # "hush":1 в mv кадра: музыка обрывается, остаётся ветер
+    if (z.get('mv') or {}).get('hush'):
+        a_,b_=int(z['s']*sr),int(z['end']*sr);ne[a_:b_]=.02;x=np.arange(b_-a_)/sr;add(z['s'],np.convolve(rng.standard_normal(len(x)+90),np.ones(45)/45,'same')[:len(x)]*(.7+.5*np.sin(2*np.pi*.9*x)),.9)
 ne=np.convolve(ne,np.ones(4410)/4410,'same');mus*=ne
 on=0 # шум воды, пока в сцене "water"
 for z in D.get('segs',[]):
@@ -78,6 +81,9 @@ for i,l in enumerate(D['lines']):
             for j in range(n): add(s+.25+j/16,tick(420*(1+1.4*j/n),.06),.30)
             x=T(.9);add(s+.4,np.convolve(rng.standard_normal(len(x)),np.ones(8)/8,'same')*np.sin(np.pi*x/.9)**2,.7)
         if k in('board','fork'): [add(s+.25+j*.24,piz(784*(1+j*.25),.3),.38) for j in range(3 if k=='board' else 2)]
+        if k=='fine': add(s+.55,piz(1046,.35),.45);add(s+.63,piz(1568,.45),.45);x=T(.18);add(s+.97,np.sin(2*np.pi*90*x)*np.exp(-22*x)+.4*rng.standard_normal(len(x))*np.exp(-50*x),.8)
+        if k=='count':
+            for q_ in [c for c in D['caps'] if s-.02<=c[0]<l['end']]: x=T(.5);add(q_[0],np.sin(2*np.pi*(150-60*x)*x)*np.exp(-8*x),.9);add(q_[0]+.01,piz(880,.45),.45)
         if k=='push': add(s+.08,piz(1046,.3),.5);add(s+.2,piz(1568,.4),.5)
         if k=='price' and o.get('old'): add(s+.95,piz(1318,.4),.45)
         if k=='days':
@@ -120,6 +126,10 @@ for z in D.get('segs',[]):
     if z.get('sfx')=='click': [add(s+k,thud(.5)[:1400]+np.diff(rng.standard_normal(1401))*np.exp(-np.arange(1400)/160)*.7,1.2) for k in(0,.09)]
     if z.get('sfx')=='rip': x=T(1.0);add(s+.15,np.diff(rng.standard_normal(len(x)+1))*(.35+.65*(np.sin(2*np.pi*23*x)>0))*np.sin(np.pi*x),.55);add(s+1.1,thud(1.2))
     if z.get('sfx')=='case': add(s+.01,thud(1.0));x=T(.25);add(s+.03,np.convolve(rng.standard_normal(len(x)),np.ones(10)/10,'same')*np.exp(-16*x),.6);[add(s+.12+q_,np.sin(2*np.pi*1900*T(.05))*np.exp(-60*T(.05)),.25) for q_ in(0,.07)]
+    if z.get('sfx')=='cash': add(s+.02,thud(.8));[add(s+.03+q_,piz(f_,.5),.42) for q_,f_ in((0,2093),(.07,2637),(.15,3136))];x=T(.16);add(s+.02,np.diff(rng.standard_normal(len(x)+1))*np.exp(-34*x),.45)
+    if z.get('sfx')=='pass':
+        for q_ in(.10,.24,.62,.76): x=T(.09);add(s+q_,np.sin(2*np.pi*(1760 if q_ in(.10,.62) else 2217)*x)*np.minimum(1,(.09-x)*60)*np.minimum(1,x*200),.26)
+    if z.get('sfx')=='choir': x=T(max(1.5,z['end']-s+.5));e_=np.minimum(1,x*6)*np.exp(-1.1*np.maximum(0,x-.7));add(s,sum(np.sin(2*np.pi*f_*x+.5*np.sin(2*np.pi*5.2*x))/n_ for f_,n_ in((523.25,1),(659.25,1.2),(783.99,1.3),(1046.5,1.6)))*e_,.13);[add(s+.1+j*.07,piz(2093*2**([0,4,7,12,16][j]/12),.6),.16) for j in range(5)]
     if z.get('sfx')=='party': x=T(.62);add(s+.02,np.tanh(2.2*np.sin(2*np.pi*(430+240*np.minimum(1,x*4))*x))*np.minimum(1,x*30)*np.exp(-2.2*x),.26);[add(s+.1+j*.09,piz(1318*2**(j%5*2/12),.3),.22) for j in range(12)]
     if z.get('sfx')=='horn':
         for q_ in(0,.26): x=T(.2);add(s+q_,(np.tanh(2*np.sin(2*np.pi*349*x))+np.tanh(2*np.sin(2*np.pi*440*x)))*np.minimum(1,(.2-x)*30)*np.minimum(1,x*60),.16)
