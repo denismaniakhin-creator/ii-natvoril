@@ -7,7 +7,7 @@ def piz(f,d=.32):
     t=T(d);return sum(np.sin(2*np.pi*f*k*t)*np.exp(-(9+5*k)*t)/k for k in(1,2,3,4))*np.minimum(1,t*600)
 sc=[(z['s'],z['scene']) for z in D.get('segs',[]) if z.get('scene')]
 def day(t):
-    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha')
+    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha','road','cabin')
 mel=[0,None,3,None,7,6,3,None,0,None,-2,None,3,2,-5,None];mel2=[5,None,8,None,12,11,8,None,7,None,5,3,2,None,-1,None];bs=[0,7,0,7,5,0,7,-5]
 q=.25;n=0;t=0
 while t<D['end']-.6:
@@ -39,6 +39,12 @@ on=0 # мотор, пока во дворе автобус ("bus")
 for z in D.get('segs',[]):
     if z.get('scene'): on=(z.get('mv') or {}).get('bus',0)
     if on: x=np.arange(int((z['end']-z['s'])*sr))/sr;add(z['s'],(np.tanh(1.6*np.sin(2*np.pi*46*x+.6*np.sin(2*np.pi*11*x)))+.35*np.sin(2*np.pi*92*x))*(.8+.2*np.sin(2*np.pi*11*x)),.085)
+on=0 # дача едет ("go" в cabin, "hutx" в road): ветер и гул полозьев
+for z in D.get('segs',[]):
+    q_=z.get('mv') or {}
+    if z.get('scene'): on=0
+    if 'go' in q_ or 'hutx' in q_: on=1 if q_.get('go',1) else 0
+    if on: n_=int((z['end']-z['s'])*sr);w=np.convolve(rng.standard_normal(n_+60),np.ones(30)/30,'same')[:n_];x=np.arange(n_)/sr;add(z['s'],w*(1+.4*np.sin(2*np.pi*1.7*x))+.10*np.sin(2*np.pi*58*x+2*np.sin(2*np.pi*7*x)),.30)
 for i,l in enumerate(D['lines']):
     s=l['s'];sh=l['shot']
     if sh in('T2','B2'):
@@ -67,6 +73,11 @@ for i,l in enumerate(D['lines']):
             while r<l['end']-s-.3:
                 for j in range(5): add(s+r+j*.09,piz(1175 if j%2 else 932,.12),.30)
                 r+=.72
+        if k=='speed':
+            n=int(o.get('dur',1.1)*16)
+            for j in range(n): add(s+.25+j/16,tick(420*(1+1.4*j/n),.06),.30)
+            x=T(.9);add(s+.4,np.convolve(rng.standard_normal(len(x)),np.ones(8)/8,'same')*np.sin(np.pi*x/.9)**2,.7)
+        if k in('board','fork'): [add(s+.25+j*.24,piz(784*(1+j*.25),.3),.38) for j in range(3 if k=='board' else 2)]
         if k=='push': add(s+.08,piz(1046,.3),.5);add(s+.2,piz(1568,.4),.5)
         if k=='price' and o.get('old'): add(s+.95,piz(1318,.4),.45)
         if k=='days':
@@ -120,6 +131,8 @@ for z in D.get('segs',[]):
     if z.get('sfx')=='dig': # лопата: скрежет и шлепок снега
         r=0
         while r<z['end']-s-.25: x=T(.2);add(s+r,np.convolve(rng.standard_normal(len(x)),np.ones(4)/4,'same')*np.sin(np.pi*x/.2)**2,.75);x=T(.14);add(s+r+.27,np.convolve(rng.standard_normal(len(x)),np.ones(22)/22,'same')*np.exp(-26*x),1.6);r+=.42
+    if z.get('sfx')=='creak': x=T(.8);add(s+.05,np.tanh(3*np.sin(2*np.pi*(95*x+50*x*x)+3*np.sin(2*np.pi*13*x)))*np.sin(np.pi*x/.8),.30);add(s+.75,thud(1.3))
+    if z.get('sfx')=='slide': x=T(max(.4,z['end']-s));add(s,np.convolve(rng.standard_normal(len(x)),np.ones(7)/7,'same')*np.minimum(1,x*5),.55);[add(s+.1+j*.09,piz(1318*2**(-j/12),.2),.2) for j in range(9)]
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
