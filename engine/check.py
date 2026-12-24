@@ -1,5 +1,5 @@
 # Проверка серии по ошибкам, найденным в статистике 22.12.2026. python3 engine/check.py episodes/epNN.json (после voice.py)
-import sys,json,re
+import sys,json,re,os
 ep=json.load(open(sys.argv[1]));D=json.loads(open('build/data.js').read()[8:]);L=ep['lines'];E=[];W=[]
 num=lambda s:int(re.sub(r'\D','',str(s)) or 0)
 raw=json.dumps(ep,ensure_ascii=False)
@@ -15,7 +15,8 @@ if D['caps'][0][0]>.3: E.append('голос начинается позже 0,3 
 if D['segs'][0]['end']>2.2: E.append('первый кадр дольше 2 с, нужна смена раньше')
 if len(ep['title'].split())>4: E.append('заголовок длиннее 4 слов')
 if 'КОТ' not in ep['title'].upper(): W.append('в заголовке нет кота')
-short=ep.get('format')=='short' # короткая серия (проверка с 24.12.2026): один вопрос до конца, 30-45 с
+short=ep.get('format')=='short' # короткая серия: один вопрос до конца, 30-45 с. С ep14 все серии такие, так Денис решил 24.12.2026
+if int(re.search(r'ep(\d+)',os.path.basename(sys.argv[1])).group(1))>=14 and not short: E.append('с 24.12.2026 серии короткие: добавь "format":"short" и уложись в 30-45 с')
 if short:
     if not 30<=D['end']<=46: E.append(f"длина {D['end']} с, у короткой серии надо 30-45")
 elif not 60<=D['end']<=100: E.append(f"длина {D['end']} с, надо 60-100")
