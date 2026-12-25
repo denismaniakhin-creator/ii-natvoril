@@ -119,6 +119,10 @@ for i,l in enumerate(D['lines']):
         if k=='clicks':
             for j in range(int(o.get('dur',1.8)*12)): x=T(.035);add(s+.25+j/12,(np.diff(rng.standard_normal(len(x)+1))*np.exp(-140*x)+.6*np.sin(2*np.pi*(700+j*18)*x)*np.exp(-90*x)),.45)
             add(s+.3+o.get('dur',1.8),piz(1046,.6),.5)
+        if k=='munch': # коза жуёт договор
+            u=o.get('dur',1.3);r=.15
+            while r<u+.15: x=T(.13);add(s+r,np.convolve(np.diff(rng.standard_normal(len(x)+4)),np.ones(3)/3,'same')[:len(x)]*np.exp(-22*x)*(.5+.5*np.sin(2*np.pi*41*x)),1.5);add(s+r,.35*thudk());r+=.2
+            add(s+u+.12,piz(1046,.4),.45);add(s+u+.22,piz(1568,.5),.45)
         if k=='think': add(s,piz(1318,.3),.25);add(s+.12,piz(1760,.35),.22)
 # шаги, прыжки, двери
 def thud(g=1): x=T(.09);return g*(np.sin(2*np.pi*95*x)*np.exp(-38*x)+.3*rng.standard_normal(len(x))*np.exp(-90*x))
@@ -127,7 +131,7 @@ for z in D.get('segs',[]):
     s=z['s']
     if z.get('scene'): P={};x=T(.3);add(s-.06,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.3)**2,.28)
     for k,m_ in (z.get('mv') or {}).items():
-        if k not in 'TBLAMZSDGKRU': continue
+        if k not in 'TBLAMZSDGKRUC': continue
         old=P.get(k,{'x':m_.get('from',m_.get('x',0)),'y':0});a=m_.get('from',old['x']);b=m_.get('x',a);y=m_.get('y',0 if 'x' in m_ else old['y'])
         run=m_.get('run');sp=900 if run else 480 if k in 'BMD' else 430;d=min(abs(b-a)/sp,z['end']-s);st=.185 if run else .3;n=0
         while n*st<d: add(s+n*st,thud(.16 if k in 'BMD' else .28));n+=1
@@ -162,6 +166,8 @@ for z in D.get('segs',[]):
     if z.get('sfx')=='crick': # пусто: сверчок в тишине
         r=.12
         while r<z['end']-s-.15: x=T(.13);add(s+r,np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*38*x)>0)*np.sin(np.pi*x/.13),.20);r+=.30
+    if z.get('sfx')=='meh': # коза: блеяние
+        x=T(.85);f_=250-40*x;ph=2*np.pi*np.cumsum(f_*(1+.05*np.sin(2*np.pi*8.5*x)))/sr;w=sum(np.sin(k*ph)*a_ for k,a_ in((1,.5),(2,.8),(3,1),(4,.8),(5,.35),(6,.4),(8,.2)));add(s+.18,w*(.55+.45*np.sin(2*np.pi*8.5*x))*np.minimum(1,x*18)*np.minimum(1,(.85-x)*6),.17);add(s+.02,thud(1.0))
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
