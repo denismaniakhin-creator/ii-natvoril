@@ -30,9 +30,9 @@ for z in D.get('segs',[]):
         while t<z['end']-.1:
             for q_,v_ in((0,.45 if z.get('w') else .9),(.17,.3 if z.get('w') else .6)): x=T(.16);add(t+q_,np.sin(2*np.pi*(62-40*x)*x)*np.exp(-22*x),v_)
             x=T(.02);add(t+.42,np.diff(rng.standard_normal(len(x)+1))*np.exp(-260*x),.30);t+=.84
-for z in D.get('segs',[]): # "hush":1 в mv кадра: музыка обрывается, остаётся ветер
+for z in D.get('segs',[]): # "hush":1 в mv кадра: музыка обрывается, остаётся ветер (число меньше 1 делает ветер тише, под репликой 0.12)
     if (z.get('mv') or {}).get('hush'):
-        a_,b_=int(z['s']*sr),int(z['end']*sr);ne[a_:b_]=.02;x=np.arange(b_-a_)/sr;add(z['s'],np.convolve(rng.standard_normal(len(x)+90),np.ones(45)/45,'same')[:len(x)]*(.7+.5*np.sin(2*np.pi*.9*x)),.9)
+        a_,b_=int(z['s']*sr),int(z['end']*sr);ne[a_:b_]=.02;x=np.arange(b_-a_)/sr;add(z['s'],np.convolve(rng.standard_normal(len(x)+90),np.ones(45)/45,'same')[:len(x)]*(.7+.5*np.sin(2*np.pi*.9*x)),.9*min(1,float(z['mv']['hush'])))
 ne=np.convolve(ne,np.ones(4410)/4410,'same');mus*=ne
 on=0 # шум воды, пока в сцене "water"
 for z in D.get('segs',[]):
@@ -42,6 +42,14 @@ on=0 # мотор, пока во дворе автобус ("bus")
 for z in D.get('segs',[]):
     if z.get('scene'): on=(z.get('mv') or {}).get('bus',0)
     if on: x=np.arange(int((z['end']-z['s'])*sr))/sr;add(z['s'],(np.tanh(1.6*np.sin(2*np.pi*46*x+.6*np.sin(2*np.pi*11*x)))+.35*np.sin(2*np.pi*92*x))*(.8+.2*np.sin(2*np.pi*11*x)),.085)
+on=0 # дрель за стеной ("drill": сила 0..1), под репликами тише
+for z in D.get('segs',[]):
+    q_=z.get('mv') or {}
+    if z.get('scene'): on=0
+    on=q_.get('drill',on)
+    if on:
+        n_=int((z['end']-z['s'])*sr);x=np.arange(n_)/sr;rv=np.minimum(1,x*7+.35) if q_.get('drill')==1 else np.ones(n_);ph=2*np.pi*np.cumsum(118*rv+5*np.sin(2*np.pi*3.3*x))/sr
+        w=np.tanh(2.6*np.sin(ph)+1.2*np.sin(2.01*ph)+.8*np.sin(5.03*ph))+.55*np.convolve(rng.standard_normal(n_+4),np.ones(3)/3,'same')[:n_]*(.6+.4*np.sin(ph*.5));add(z['s'],w*np.minimum(1,x*40)*np.minimum(1,(n_/sr-x)*40+.2),(.42 if not z.get('w') else .10)*min(1,on+.25))
 on=0 # дача едет ("go" в cabin, "hutx" в road): ветер и гул полозьев
 for z in D.get('segs',[]):
     q_=z.get('mv') or {}
@@ -70,7 +78,9 @@ for i,l in enumerate(D['lines']):
         if k=='receipt':
             for j in range(int((.5+.3*len(o.get('rows',[])))*22)): x=T(.03);add(s+j/22,np.diff(rng.standard_normal(len(x)+1))*np.exp(-60*x),.16)
         if k=='chat':
-            for j,q in enumerate(o.get('msgs',[])): add(s+.35+j*o.get('gap',.75),piz(740 if q[0]=='me' else 988,.18),.5)
+            for j,q in enumerate(o.get('msgs',[])):
+                t_=s+.35+j*o.get('gap',.75)-o.get('t0',0)
+                if s-.01<=t_<l['end']: [add(t_+a_,piz(f_,.2),.5) for a_,f_ in ([(0,740)] if q[0]=='me' else [(0,523),(.09,392)] if q[0]=='sys' else [(0,988)])]
         if k=='call':
             r=0
             while r<l['end']-s-.3:
@@ -100,6 +110,11 @@ for i,l in enumerate(D['lines']):
             while r<l['end']-s-.2: x=T(.11);add(s+r,np.convolve(rng.standard_normal(len(x)),np.ones(5)/5,'same')*np.sin(np.pi*x/.11)**2*(1+.6*np.sin(2*np.pi*48*x)),.85);r+=.34
         if k=='rewind':
             u=o.get('dur',.55);x=T(u);add(s,np.sign(np.sin(2*np.pi*(700*x+1500*x*x)))*.16*(.6+.4*np.sin(2*np.pi*31*x))+.25*np.diff(rng.standard_normal(len(x)+1)),.75);add(s+u,thudk(),1.0);add(s+u+.32,piz(1568,.5),.55);add(s+u+.42,piz(2093,.6),.5)
+        if k=='track':
+            n=len(o.get('rows',[]));[add(s+.3+j*o.get('step',.3),piz(700+j*70,.2),.4) for j in range(n)];x=T(.22);add(s+.44+(n-1)*o.get('step',.3),np.sin(2*np.pi*80*x)*np.exp(-20*x)+.5*rng.standard_normal(len(x))*np.exp(-45*x),1.1)
+        if k=='quiet':
+            for j in range(9): x=T(.03);add(s+.7+j*.047,np.diff(rng.standard_normal(len(x)+1))*np.exp(-120*x),.6)
+            x=T(.3);add(s+1.12,np.sin(2*np.pi*(120-90*x)*x)*np.exp(-13*x)+.5*rng.standard_normal(len(x))*np.exp(-40*x),1.2);add(s+1.14,piz(196,.8),.5);add(s+1.14,piz(207.6,.8),.5)
         if k=='cert': x=T(.2);add(s+1.02,np.sin(2*np.pi*80*x)*np.exp(-20*x)+.5*rng.standard_normal(len(x))*np.exp(-45*x),1.1)
         if k=='clicks':
             for j in range(int(o.get('dur',1.8)*12)): x=T(.035);add(s+.25+j/12,(np.diff(rng.standard_normal(len(x)+1))*np.exp(-140*x)+.6*np.sin(2*np.pi*(700+j*18)*x)*np.exp(-90*x)),.45)
@@ -143,6 +158,10 @@ for z in D.get('segs',[]):
         while r<z['end']-s-.25: x=T(.2);add(s+r,np.convolve(rng.standard_normal(len(x)),np.ones(4)/4,'same')*np.sin(np.pi*x/.2)**2,.75);x=T(.14);add(s+r+.27,np.convolve(rng.standard_normal(len(x)),np.ones(22)/22,'same')*np.exp(-26*x),1.6);r+=.42
     if z.get('sfx')=='creak': x=T(.8);add(s+.05,np.tanh(3*np.sin(2*np.pi*(95*x+50*x*x)+3*np.sin(2*np.pi*13*x)))*np.sin(np.pi*x/.8),.30);add(s+.75,thud(1.3))
     if z.get('sfx')=='slide': x=T(max(.4,z['end']-s));add(s,np.convolve(rng.standard_normal(len(x)),np.ones(7)/7,'same')*np.minimum(1,x*5),.55);[add(s+.1+j*.09,piz(1318*2**(-j/12),.2),.2) for j in range(9)]
+    if z.get('sfx')=='ding': add(s+.02,piz(1318.5,.9),.62);add(s+.34,piz(1046.5,1.1),.62)
+    if z.get('sfx')=='crick': # пусто: сверчок в тишине
+        r=.12
+        while r<z['end']-s-.15: x=T(.13);add(s+r,np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*38*x)>0)*np.sin(np.pi*x/.13),.20);r+=.30
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
