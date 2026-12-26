@@ -6,7 +6,7 @@
 "votepic": ["T", "Z"],
 "voteemo": ["shock", "happy"],
 "share": "Отправь тому, чья тёща печёт пирожки",
-"cover": {"scene": "kitchen", "text": ["КТО СЪЕЛ", "ОЛИВЬЕ?!"], "who": [{"k": "T", "x": 1490, "y": 440, "s": 1.35, "wear": "pea", "look": -0.8}, {"k": "B", "x": 500, "y": 1130, "s": 1.7, "emo": "angry", "look": 0.7, "la": 0.2, "ra": 0.9}]},
+"cover": {"scene": "kitchen", "bg": ["#FF7A3D", "#FFC62E"], "sun": [1400, 420], "text": ["ПРОПАЛО 5 КГ", "ОЛИВЬЕ!"], "tw": 1180, "tx": 700, "who": [{"k": "T", "x": 1480, "y": 470, "s": 1.45, "wear": "pea", "look": -0.8}, {"k": "B", "x": 470, "y": 1130, "s": 1.75, "emo": "angry", "look": 0.8, "la": 0.2, "ra": 0.9}], "circle": [1570, 420, 105, 90], "arrow": [965, 300, 1450, 432], "badge": {"text": ["УЛИКА"], "x": 985, "y": 175, "s": 0.82, "r": -0.08}},
 "lines": [
   {"scene": "kitchen", "mv": {"xmas": 1, "table": ["basin"], "B": {"x": 620, "y": 190, "emo": "angry"}, "T": {"x": 245, "wear": "pea", "emo": "shock"}, "L": {"x": 1010, "emo": "angry"}}},
   ["B", "Кто съел тазик оливье?!", "B2", "angry", {"sfx": "clang"}],
