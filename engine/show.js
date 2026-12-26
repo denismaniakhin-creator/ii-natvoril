@@ -582,3 +582,29 @@ INS.munch=(o,T,t)=>{g.fillStyle=grad(0,0,0,1920,[[0,'#F6B25A'],[1,'#D9674A']]);g
  for(let i=0;i<14;i++){const p=(t*1.6+i/14)%1;if(u<1)at(930-560*k+Math.cos(i*2.4)*p*240,930+p*p*420-p*120,1,T*6+i,()=>S(RR(-13,-9,26,18,3),'#FFFDF2',5))}
  at(540,1500,1,0,()=>{S(RR(-400,-92,800,184,34),'#2A1A22',12);tx('ДОЛГ',-350,30,58,'#FFD9CC',0,'left');tx(fmt(o.from*(1-ez(u)))+' руб.',356,34,fit(fmt(o.from)+' руб.',440,92),u<1?'#FFD35A':'#9FEBDD',0,'right')})};
 {const f=actor;actor=function(z,k,T,m){if(k=='C')z.b.C.face=1;return f(z,k,T,m)}} // лента козы не должна зеркалиться
+// ---------- серия 19: коза ест долги всего дома, а кот сидит на копире
+// подъезд: "copier":705 (x), кот на нём "B":{"x":705,"y":372,"pose":"sit"}; "scan":1 работает, "lid":1 крышка открывается и видны копии; "qx":990 откуда начинается очередь ("queue":1)
+const sheet=(x,y,r,s=1,mark)=>at(x,y,s,r,()=>{S(RR(-62,-84,124,168,5),'#FFFDF2',7);S(P('M-42 -30L40 -30M-42 -6L30 -6M-42 18L40 18M-42 42L10 42'),null,6,'#AEB6C4');box('#D6413C',-42,-66,84,18);if(mark)at(4,20,1,-.35,()=>{S(RR(-62,-22,124,44,6),null,6,'#2F62B0');tx('КОПИЯ',0,13,30,'#2F62B0',0)})});
+function copier(x,T,st){const u=since('lid',T),k=u<0?0:ez(u/.3),sw=(T*.8)%1,on=st.scan||0;at(x,FL,1,0,()=>{soft(0,8,220,22,'rgba(35,8,40,.32)');
+ [-130,130].forEach(q=>S(EL(q,-6,20,16),'#2A1A22',7));const n=u<0?3+(on?Math.floor(T*2)%3:0):14;S(P('M168 -178L262 -196L262 -172L168 -150Z'),'#C5CBD6',8);for(let i=0;i<n;i++)at(216,-196-i*9,1,-.18+.05*Math.sin(i*2.3),()=>S(RR(-58,-6,116,11,3),'#FFFDF2',5));
+ if(on&&u<0){const w=(T*1.9)%1;at(150+70*w,-214-n*9,1,-.18,()=>S(RR(-58,-6,116*w,11,3),'#FFFDF2',5))}
+ const b=RR(-172,-330,344,322,20);S(b,'#E3E7EE',12);hatch(b,()=>{box('#C5CBD6',-180,-120,360,130);box('rgba(40,20,70,.16)',110,-340,80,340);box('rgba(255,255,255,.7)',-160,-320,16,300)});S(b,null,12);[-96,-44].forEach(y=>{S(RR(-130,y-4,220,38,8),'#D5DAE4',8);S(P(`M-50 ${y+14}L10 ${y+14}`),null,8)});
+ S(RR(-140,-296,150,56,10),'#24304F',8);for(let i=0;i<3;i++)S(P(`M${-124} ${-280+i*13}L${-60+((i*37)%50)} ${-280+i*13}`),null,5,'#8FE3B0');S(EL(52,-268,17,17),Math.sin(T*9)>-.2?'#5BE38A':'#2C8C56',7);S(EL(102,-268,13,13),'#FFD35A',6);
+ const gl=k>0?1:.35+.65*on;S(RR(-168,-346,336,20,6),'#BFF5D6',7);const gx=-150+300*(sw<.5?sw*2:2-sw*2);halo(gx,-338,150,'150,255,200',.75*gl);S(RR(gx-34,-344,68,14,6),'#FFFFFF',0);
+ if(k>0){for(let i=0;i<9;i++){g.save();g.translate(0,-346);g.rotate(-.9+i*.225+.03*Math.sin(T*2+i));g.fillStyle=`rgba(170,255,205,${(i%2?.30:.15)*k})`;g.fill(P('M-10 0L10 0L70 -1200L-70 -1200Z'));g.restore()}
+  at(-168,-346,1,-1.18*k,()=>S(RR(0,-34,340,36,10),'#F3F5F9',11));for(let i=0;i<7;i++){const v=(T*.55+i/7)%1,a=i*2.4;sheet(-20+Math.sin(a+v*3)*(60+170*v),-370-v*560,Math.sin(a+T*2)*.5,.75*Math.sin(Math.min(1,v*5)*1.57)*(1-Math.max(0,v-.8)*5),1)}}
+ else S(RR(-180,-384,360,40,12),'#F3F5F9',11)})}
+{const f=LOC.stairs.back;LOC.stairs.back=(T,st)=>{const q=st.queue;f(T,st.qx?{...st,queue:0}:st);if(q&&st.qx){g.save();g.beginPath();g.rect(0,-900,LOC.stairs.w,3800);g.clip();g.translate(st.qx-690,0);queueFlat(T);g.restore()}if(st.copier)copier(st.copier,T,st)}}
+// очередь на ровном полу с договорами в руках
+function queueFlat(T){for(let i=6;i>=0;i--){const x=690+i*128,s=.80,o=QD[i%7],b=Math.sin(T*2.6+i*1.7);soft(x,FL+6,120,14,'rgba(35,8,40,.28)');at(x+b*5,FL-690*s-Math.max(0,b)*9,s,b*.025,()=>{g.scale(-1,1);man({T:T+i*.9,...o,emo:i%3==1?'shock':'happy',look:.6,bk:1+i*.31,la:.05,ra:.75+.16*Math.sin(T*6+i),or:1,nod:Math.max(0,Math.sin(T*3+i))*.05,hold:()=>sheet(262,96-46*Math.sin(T*6+i),.2,.95)})})}}
+// на столе кухни ещё "loans" стопка договоров и "cash" деньги
+{const f=table;table=function(x,T,it){f(x,T,it);if(!Array.isArray(it))return;at(x,1194,1,0,()=>{if(it.includes('loans'))for(let i=0;i<11;i++)at(-60+Math.sin(i*2.1)*9,-8-i*15,1,Math.sin(i*1.7)*.05,()=>{S(RR(-112,-8,224,16,3),'#FFFDF2',6);if(i%3==1)box('#D6413C',-100,-3,40,7)});
+  if(it.includes('cash'))[[150,-14],[262,-10],[206,-58]].forEach((q,i)=>at(q[0],q[1],1,[-.05,.07,0][i],()=>{S(RR(-62,-24,124,44,6),'#7CC48A',8);S(RR(-18,-26,36,48,2),'#FFF3DC',6);S(P('M-50 -8L-28 -8M30 -8L50 -8'),null,5,'#3F8A55')}))})}}
+// {"t":"copies","title":"ДОМ ДОЛЖЕН КОТУ","rows":[["Кредиты","4 100 000"]],"to":9000000}: копир печатает долги, сумма бежит вверх
+INS.copies=(o,T,t)=>cardIn(t,640,-.012,()=>{for(let i=0;i<10;i++){const p=ez((t-.05-i*.07)/.25);if(p>0)sheet((i%2?1:-1)*(330+((i*53)%90))*p,-330+((i*173)%640),(i%2?.22:-.22)+Math.sin(T*2+i)*.05,1.25*p,1)}
+ S(RR(-380,-400,760,760,14),'#FFFDF2',13);box('#2F62B0',-373,-393,746,140);tx(o.title,0,-298,fit(o.title,680,76),'#FFF6E3');o.rows.forEach((r,i)=>{const u=ez((t-.3-i*.22)/.2);if(u<=0)return;g.globalAlpha=u;const y=-160+i*98;tx(r[0],-330,y,fit(r[0],300,46),'#4A3843',0,'left');tx(r[1],330,y,fit(r[1],320,48),'#D6413C',0,'right');S(P(`M-330 ${y+28}L330 ${y+28}`),null,4,'#D8CDBE');g.globalAlpha=1});
+ const k=ez((t-.4)/(o.dur||1.1)),e=k>=1?1+.05*Math.sin(T*8):1;at(0,240,e,0,()=>{S(RR(-340,-84,680,164,28),'#2A1A22',11);tx(fmt(o.to*k)+' руб.',0,28,fit(fmt(o.to)+' руб.',600,92),'#FFD35A')});
+ const y=-390+((t*.9)%1)*740;g.fillStyle='rgba(120,255,185,.42)';g.fillRect(-373,y,746,26);g.fillStyle='rgba(120,255,185,.16)';g.fillRect(-373,y-60,746,60)});
+// меню козы: {"t":"menu","title":"СТОЛОВАЯ «РОЗА»","rows":[["Съесть кредит","500 руб."]],"foot":"..."}, грифельная доска, до 3 строк
+INS.menu=(o,T,t)=>cardIn(t,640,.015,()=>{const n=o.rows.length,H=270+n*118;at(0,-330,.62,0,()=>goat({T,emo:'happy',look:0,la:.9,ra:.9,mouth:0}));S(RR(-420,-250,840,H,26),'#A8713F',13);S(RR(-388,-218,776,H-64,12),'#2C4A42',9);tx(o.title,0,-120,fit(o.title,700,74),'#FFD35A',12);
+ o.rows.forEach((r,i)=>{const u=ez((t-.2-i*.2)/.2);if(u<=0)return;g.globalAlpha=u;const y=-24+i*110;tx(r[0],-356,y,fit(r[0],440,46),'#FFF6E3',0,'left');tx(r[1],356,y,fit(r[1],240,52),i==n-1?'#FF9B8A':'#9FEBDD',0,'right');S(P(`M-356 ${y+30}L356 ${y+30}`),null,3,'rgba(255,255,255,.28)');g.globalAlpha=1})});

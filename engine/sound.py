@@ -90,7 +90,7 @@ for i,l in enumerate(D['lines']):
             n=int(o.get('dur',1.1)*16)
             for j in range(n): add(s+.25+j/16,tick(420*(1+1.4*j/n),.06),.30)
             x=T(.9);add(s+.4,np.convolve(rng.standard_normal(len(x)),np.ones(8)/8,'same')*np.sin(np.pi*x/.9)**2,.7)
-        if k in('board','fork'): [add(s+.25+j*.24,piz(784*(1+j*.25),.3),.38) for j in range(3 if k=='board' else 2)]
+        if k in('board','fork','menu'): [add(s+.25+j*.24,piz(784*(1+j*.25),.3),.38) for j in range(2 if k=='fork' else 3)]
         if k=='fine': add(s+.55,piz(1046,.35),.45);add(s+.63,piz(1568,.45),.45);x=T(.18);add(s+.97,np.sin(2*np.pi*90*x)*np.exp(-22*x)+.4*rng.standard_normal(len(x))*np.exp(-50*x),.8)
         if k=='count':
             for q_ in [c for c in D['caps'] if s-.02<=c[0]<l['end']]: x=T(.5);add(q_[0],np.sin(2*np.pi*(150-60*x)*x)*np.exp(-8*x),.9);add(q_[0]+.01,piz(880,.45),.45)
@@ -123,6 +123,11 @@ for i,l in enumerate(D['lines']):
             u=o.get('dur',1.3);r=.15
             while r<u+.15: x=T(.13);add(s+r,np.convolve(np.diff(rng.standard_normal(len(x)+4)),np.ones(3)/3,'same')[:len(x)]*np.exp(-22*x)*(.5+.5*np.sin(2*np.pi*41*x)),1.5);add(s+r,.35*thudk());r+=.2
             add(s+u+.12,piz(1046,.4),.45);add(s+u+.22,piz(1568,.5),.45)
+        if k=='copies': # копир печатает
+            n=int(o.get('dur',1.1)*16)
+            for j in range(n): add(s+.4+j/16,tick(700*(1+.7*j/n),.06),.25)
+            for q_ in(.05,.55,1.05): x=T(.42);add(s+q_,np.sin(2*np.pi*(240+420*x)*x)*np.sin(np.pi*x/.42)*.22+np.convolve(rng.standard_normal(len(x)),np.ones(9)/9,'same')*np.sin(np.pi*x/.42)**2*.6,.6)
+            add(s+.45+n/16,piz(1046,.5),.5);add(s+.53+n/16,piz(1568,.6),.45)
         if k=='think': add(s,piz(1318,.3),.25);add(s+.12,piz(1760,.35),.22)
 # шаги, прыжки, двери
 def thud(g=1): x=T(.09);return g*(np.sin(2*np.pi*95*x)*np.exp(-38*x)+.3*rng.standard_normal(len(x))*np.exp(-90*x))
@@ -168,6 +173,9 @@ for z in D.get('segs',[]):
         while r<z['end']-s-.15: x=T(.13);add(s+r,np.sin(2*np.pi*4300*x)*(np.sin(2*np.pi*38*x)>0)*np.sin(np.pi*x/.13),.20);r+=.30
     if z.get('sfx')=='meh': # коза: блеяние
         x=T(.85);f_=250-40*x;ph=2*np.pi*np.cumsum(f_*(1+.05*np.sin(2*np.pi*8.5*x)))/sr;w=sum(np.sin(k*ph)*a_ for k,a_ in((1,.5),(2,.8),(3,1),(4,.8),(5,.35),(6,.4),(8,.2)));add(s+.18,w*(.55+.45*np.sin(2*np.pi*8.5*x))*np.minimum(1,x*18)*np.minimum(1,(.85-x)*6),.17);add(s+.02,thud(1.0))
+    if z.get('sfx')=='copy': # каретка копира туда и обратно
+        for q_,d_ in((.02,1),(.5,-1)): x=T(.44);add(s+q_,(np.sin(2*np.pi*(260+d_*260*x)*x)*.3+np.convolve(rng.standard_normal(len(x)),np.ones(9)/9,'same')*.8)*np.sin(np.pi*x/.44)**2,.7)
+        add(s,thud(.7))
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
