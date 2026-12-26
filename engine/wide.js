@@ -10,7 +10,7 @@ if(location.hash=='#wide'){
  function camW(z,T){const W=LOC[z.loc].w,e=EXT(z.loc),t=T-z.s,cm=z.cam||'wide',id=cm[0],zmin=VW/(W+2*e)+.004,mc=z.mv&&z.mv.wcam;let x,y,k;
   const base=k=>{const H=VH/k;return H>1090?FL+130-H/2:FL-960+H/2},tall=(x,k)=>Object.keys(z.b).some(j=>!CATS[j]&&!z.b[j].inbus&&Math.abs(pos(z,j,T).x-x)<VW/2/k+150); // рядом стоит человек: голову ему не срезать
   if(mc){x=mc[0];y=mc[1];k=mc[2]+.008*t}
-  else if('TBLAMZSDGKRUC'.includes(id)&&z.b[id]){const q=pos(z,id,T),b=z.b[id],cat_=!!CATS[id],two=cm[1]=='2';k=two?(cat_?1.42:1.30)+.24*out(t/.28)+.01*t:(cat_?1.36:1.24)+.014*t;x=q.x+(two?0:110*(b.face||0));y=FL-q.y-(cat_?300:b.pose=='lie'?160:b.pose=='sit'?500:590);if(cat_&&tall(x,k)){k=two?1.10+.12*out(t/.28)+.008*t:1.10+.012*t;y=base(k)}}
+  else if('TBLAMZSDGKRUCF'.includes(id)&&z.b[id]){const q=pos(z,id,T),b=z.b[id],cat_=!!CATS[id],two=cm[1]=='2';k=two?(cat_?1.42:1.30)+.24*out(t/.28)+.01*t:(cat_?1.36:1.24)+.014*t;x=q.x+(two?0:110*(b.face||0));y=FL-q.y-(cat_?300:b.pose=='lie'?160:b.pose=='sit'?500:590);if(cat_&&tall(x,k)){k=two?1.10+.12*out(t/.28)+.008*t:1.10+.012*t;y=base(k)}}
   else if(id=='@'){const a=cm.slice(1).split(',').map(Number);const near=a[2]>=1.45;x=a[0];k=near?1.45:mm(a[2]*(a[2]<.7?1.26:1.42),.74,1.25);if(!near&&tall(x,k))k=Math.min(k,1.12);k+=Math.min(.012,a[3]??.012)*t;y=near?a[1]+40:base(k)}
   else{const xs=Object.keys(z.b).map(k=>pos(z,k,T).x).filter(v=>v>-e&&v<W+e),lo=Math.min(...xs),hi=Math.max(...xs);x=xs.length?(lo+hi)/2:W/2;k=mm(VW/((hi-lo)+900),.98,1.08)+.008*t;y=base(k)}
   if(ZOOM){const [zx,zy,zk,u]=ZOOM;x+=(zx-x)*u;y+=(zy-y)*u;k+=(zk-k)*u}
