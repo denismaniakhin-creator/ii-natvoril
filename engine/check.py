@@ -52,6 +52,10 @@ if n>=7:
     elif votes.total(af) is None and ep.get('unread'): W.append(f'комментарии к {af} не прочитаны, вариант выбрал автор')
     elif votes.total(af) is None: E.append(f'в viewers.json нет записи {af}: сначала прочитать комментарии')
     elif votes.winner(af) and votes.winner(af)!=ch: E.append(f'зрители {af} выбрали {votes.winner(af)}, а серия продолжает {ch}')
+cov=ep.get('cover') # обложка у каждой серии, так Денис решил 27.12.2026
+if n>=21:
+    if not cov: E.append('нет обложки: добавь поле "cover" (README, раздел «Обложки»)')
+    elif len(cov.get('text',[]))!=2 or any(len(t)>16 for t in cov['text']): E.append('текст обложки: две строки, каждая до 16 знаков')
 if re.search(r'вы (выбрали|решили|проголосовали)|(выбрали|решили) зрители|зрители (выбрали|решили)|по вашим голосам',raw,re.I) and not(af and votes.winner(af)): E.append('сказано, что выбрали зрители, а голосов за победителя нет')
 for z in D['segs']:
     o=z.get('ins')

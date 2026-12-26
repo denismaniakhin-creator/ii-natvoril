@@ -1,4 +1,5 @@
 {"title":"КОТ НЕ ПУСКАЕТ ДОМОЙ","format":"short","after":"ep15","chosen":2,"unread":true,"vote":["В ПОДЪЕЗДЕ|ЗАТО ТИШИНА","ДОМА|ДРЕЛЬ ДО МАРТА"],"votepic":["T","A"],"voteemo":["calm","happy"],"share":"Отправь соседу с дрелью",
+"cover":{"scene": "stairs", "sx": 120, "bg": ["#0E7C86", "#FFB02E"], "sun": [560, 960], "ba": 0.72, "text": ["КОТ НЕ ПУСКАЕТ", "ДОМОЙ!"], "who": [{"k": "T", "x": 815, "y": 1090, "s": 1.12, "look": -0.7, "la": 0.5, "ra": -0.35, "hold": "bag"}, {"k": "B", "x": 350, "y": 1650, "s": 1.42, "emo": "smug", "wear": "cap", "mouth": 0.5, "look": 0.5, "la": -0.1, "ra": 0.8, "noTail": 1}], "front": ["quietSign(815,1455,1.62,548,T,false)"], "circle": [815, 1476, 176, 88], "arrow": [495, 1700, 668, 1562], "badge": {"text": ["ПРИЧИНА", "ТУТ!"], "x": 290, "y": 1590, "s": 0.8, "r": -0.08}},
 "lines":[
 {"scene":"stairs","mv":{"xmas":1,"quiet":548,"ny48":1,"B":{"x":415,"y":0,"pose":"sit","wear":"cap","emo":"smug","face":1},"T":{"x":1010,"emo":"shock","hold":"bag"}}},
 ["B","С долгами в новый год нельзя!","@600,1010,1.12,0.12","smug",{"sfx":"clang"}],
