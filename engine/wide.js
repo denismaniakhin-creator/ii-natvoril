@@ -28,7 +28,7 @@ if(location.hash=='#wide'){
  scr=(z,k,T)=>{const q=pos(z,k,T),y=FL-q.y-(CATS[k]?560:z.b[k].pose=='sit'||z.b[k].pose=='table'?760:850);return[960+(q.x-CAM[0])*CAM[2],540+(y-CAM[1])*CAM[2]]};
  {let s=INS.think.toString();[['Math.max(330,Math.min(750,','Math.max(330,Math.min(1590,'],['(q[0]>540?-150:150)','(q[0]>960?-430:430)'],['Math.max(330,up-170)','Math.max(215,up-170)']].forEach(r=>{if(!s.includes(r[0]))console.error('think: нет '+r[0]);s=s.replace(r[0],r[1])});INS.think=eval('('+s+')')}
  // куда ставить вертикальную вставку: масштаб и какая её точка попадает в центр экрана
- const FIT={mug:[.92,930],receipt:[.80,790],chat:[.74,800],wanted:[.74,770],cctv:0,hero:0,think:0,push:[.85,560],munch:[.70,860]},card=(t,f)=>{const m=FIT[t]===undefined?[.80,745]:FIT[t];g.save();if(m){g.translate(960,540);g.scale(m[0],m[0]);g.translate(-540,-m[1])}f();g.restore()};
+ const FIT={mug:[.92,930],calc:[.72,790],receipt:[.80,790],chat:[.74,800],wanted:[.74,770],cctv:0,hero:0,think:0,push:[.85,560],munch:[.70,860]},card=(t,f)=>{const m=FIT[t]===undefined?[.80,745]:FIT[t];g.save();if(m){g.translate(960,540);g.scale(m[0],m[0]);g.translate(-540,-m[1])}f();g.restore()};
  const say=(s,w,k=1)=>{const f=fit(s,1500,58);at(960,1016,k,0,()=>tx(s,0,0,f,COL[w]||'#fff',18))};
  const scene=(z,T,t,m)=>{const cam=camW(z,T),[cx,cy,zm]=cam,L=LOC[z.loc],e=EXT(z.loc);CAM=[cx,cy,zm];let hx=0,hy=0;if((z.cam||'')[1]=='2'&&t<.35||(z.sfx=='door'||z.sfx=='slam')&&t<.5){const p=Math.exp(-7*t)*13;hx=Math.sin(T*70)*p;hy=Math.cos(T*83)*p}else if(z.pr.drill){hx=Math.sin(T*91)*6*z.pr.drill;hy=Math.cos(T*77)*8*z.pr.drill}
   g.save();g.translate(960+hx,540+hy);g.scale(zm,zm);if(L.tilt)g.rotate(L.tilt(T,z.pr));g.translate(-cx,-cy);const bi=loc(z.loc);
@@ -38,7 +38,7 @@ if(location.hash=='#wide'){
   Object.keys(z.b).sort((u,v)=>(z.b[u].pose=='lie'?-1:0)-(z.b[v].pose=='lie'?-1:0)||!!CATS[u]-!!CATS[v]).forEach(k=>actor(z,k,T,m));L.front&&L.front(T,z.pr);
   if(z.pr.xmas){g.save();g.translate(-e,0);garland(T,L.w+2*e);g.restore()}if(z.pr.kit){const o=LW;LW=1.15;kittens(T);LW=o}
   dark(z.loc,T);const G=LG[z.loc][0];g.save();g.globalCompositeOperation='multiply';g.drawImage(G,1,0,1,G.height,-1400,0,1400,1920);g.drawImage(G,G.width-2,0,1,G.height,L.w,0,1400,1920);g.restore();
-  if(z.pr.night){nightOv(z,T,L.w);g.fillStyle='rgba(7,9,46,.76)';g.fillRect(-1400,-900,1400,3720);g.fillRect(L.w,-900,1400,3720)}g.restore();
+  if(z.pr.night){nightOv(z,T,L.w);g.fillStyle='rgba(7,9,46,.76)';g.fillRect(-1400,-900,1400,3720);const nx=Math.min(L.w,1504);g.fillRect(nx,-900,L.w-nx+1400,3720)}g.restore();
   const vg=g.createRadialGradient(960,520,560,960,520,1250);vg.addColorStop(0,'rgba(40,10,50,0)');vg.addColorStop(1,'rgba(40,10,50,.34)');g.fillStyle=vg;g.fillRect(0,0,VW,VH)};
  const shot=(T,plain)=>{let i=0;while(i<SEG.length-1&&SEG[i].end<=T)i++;const z=SEG[i],t=Math.max(0,T-z.s),d=z.end-z.s,m=z.w&&T<z.e?(D.env[Math.round(T*30)]||0):0;g.setTransform(1,0,0,1,0,0);const I=z.ins&&typeof z.ins=='object'?z.ins:null,rw=I&&I.t=='rewind';
   if(!(I&&FULL[I.t]))scene(z,T,t,m);
