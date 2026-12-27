@@ -136,7 +136,7 @@ draw2=function(T){let i=0;while(i<SEG.length-1&&SEG[i].end<=T)i++;const z=SEG[i]
  if(z.label&&!PLAIN&&t<2.2&&T>2.6){const p=spring(t)*(1-cl((t-1.9)/.3));at(540,300,Math.max(.001,p),-.03,()=>{const f=fit(z.label,820,62);g.font=`900 ${f}px U`;const w=g.measureText(z.label).width;S(RR(-w/2-46,-62,w+92,124,24),'#FFD35A',11);tx(z.label,0,f*.36,f,INK)})}
  const v=g.createLinearGradient(0,1240,0,1920);v.addColorStop(0,'rgba(30,8,40,0)');v.addColorStop(1,'rgba(30,8,40,.38)');g.fillStyle=v;g.fillRect(0,1240,1080,680);
  const te=Math.min(2.6,Math.max(1.8,SEG[0].end+.05));if(T<te&&!(I&&FULL[I.t])){const p=T<.1?1:1-out((T-te+.25)/.25),q=D.title.split(' '),h=Math.ceil(q.length/2);[q.slice(0,h).join(' '),q.slice(h).join(' ')].forEach((s,k)=>at(540,196+k*108-(1-p)*500,1,-.02,()=>{const f=fit(s,880,86);tx(s,0,0,f,k?'#FFD35A':'#FFF6E3',22)}))}
- const cc=D.caps.find(q=>T>=q[0]&&T<q[1]);if(cc){const f=fit(cc[2],860,64),k=.94+.06*out((T-cc[0])/.09);at(520,I&&I.t=='hero'?250:1430,k,0,()=>tx(cc[2],0,0,f,({B:'#FFDD78',L:'#FFB3D1',A:'#B9EFC0',M:'#FFC08A',Z:'#D9B8FF',S:'#FFB0A0',D:'#A6DCFF',G:'#9FEBDD',I:'#FFC6E8',K:'#FFCF9A',R:'#FFA98F',U:'#A9CBFF',C:'#FFE9C9',E:'#FF9FC0'})[z.w]||'#fff',18))}};
+ const cc=D.caps.find(q=>T>=q[0]&&T<q[1]);if(cc){const f=fit(cc[2],860,64),k=.94+.06*out((T-cc[0])/.09);at(520,I&&I.t=='hero'?250:1430,k,0,()=>tx(cc[2],0,0,f,({B:'#FFDD78',L:'#FFB3D1',A:'#B9EFC0',M:'#FFC08A',Z:'#D9B8FF',S:'#FFB0A0',D:'#A6DCFF',G:'#9FEBDD',I:'#FFC6E8',K:'#FFCF9A',R:'#FFA98F',U:'#A9CBFF',C:'#FFE9C9',E:'#FF9FC0',P:'#B8F5FF'})[z.w]||'#fff',18))}};
 
 // очередь дедов в подъезде: "queue":1 в mv сцены stairs, камера "queue" едет вдоль неё
 const QD=[{hair:'bald',stache:'#C9B08A',vest:0,shirt:'#C9695A',sleeve:'#C9695A',cuff:'#8E3F38',pants:'#4A4A5E'},{hair:'curl',hc:'#CFCBD8',glass:1,vest:0,shirt:'#E9E2D0',robe:'#7A5BA8',sleeve:'#7A5BA8',pants:'#C9B79A'},{hair:'none',beard:1,stache:'#FFFAF2',brow:'#EDE8F2',vest:0,shirt:'#5F8F4E',sleeve:'#5F8F4E',cuff:'#3E6A34',cap:1,pants:'#5A4636'},{hair:'bald',vest:0,shirt:'#F2E7D2',dots:'#5B8FC4',sleeve:'#F2E7D2',pants:'#6A4B5E',glass:1},{hair:'crew',band:'#7A4FB5',hc:'#E6E2EC',stache:'#E6E2EC',vest:0,shirt:'#E0A23C',sleeve:'#E0A23C',pants:'#3F5C8C'},{hair:'curl',hc:'#8E8794',stache:'#8E8794',vest:0,shirt:'#3E7CB1',sleeve:'#3E7CB1',belt:'#3A2430',pants:'#4A4A5E'},{hair:'none',beard:1,stache:'#F3E9DA',brow:'#D9D2DE',vest:0,shirt:'#B5446E',sleeve:'#B5446E',pants:'#46618F'}];
@@ -740,3 +740,56 @@ function yardRoom(x,T,st){const off=st.off?ez(since('off',T)/.12):0;g.save();g.t
  if(off)box(`rgba(24,20,80,${.42*off})`,-1500,-400,5000,2700);g.restore()}
 const YK=[[800,1,QP[1],'mug'],[1010,1,QD[1],'bowl'],[1210,1,QD[3],'mug'],[60,0,QD[4],'pies']];
 {const f=LOC.winter.back;LOC.winter.back=(T,st)=>{f&&f(T,st);if(st.room)yardRoom(st.room,T,st)}}
+
+// ---------- серия 24: люк под диваном и профессор Пяткин из квартиры 44
+const SK=[['#E2574C','#FFE7A0'],['#3E7CB1','#FFFFFF'],['#6BBF73','#FFF3B0'],['#7A4FB5','#F7B6D8'],['#F2A23C','#7A2E3A'],['#2B2735','#7BD0C6'],['#F06FA4','#FFFFFF']];
+function sock(x,y,s,r=0,k=0){at(x,y,s,r,()=>{const [a,b]=SK[k%7],p=P('M-34 -84L34 -84L34 8Q36 26 58 34Q92 44 88 72Q82 96 44 94L-6 88Q-36 82 -34 40Z');S(p,a,10);hatch(p,()=>{for(let i=0;i<3;i++)S(P(`M-50 ${-34+i*30}L50 ${-34+i*30}`),null,13,b);S(EL(84,76,30,30),b,0);S(EL(-26,76,24,26),b,0);g.fillStyle='rgba(40,10,60,.18)';g.fill(P('M14 -90L60 -90L60 20L14 30Z'))});S(p,null,10);S(RR(-41,-98,82,30,9),b,9)})}
+ITEM.sock=(x,y)=>sock(x+8,y+62,1.0,.12,0);
+// волосы профессора: белые, во все стороны
+function mane(o,T){const c='#F4F1FA';[-1,1].forEach(q=>{let d=`M${q*112} -150`;for(let i=0;i<=8;i++){const a=-1.05+i*.27,r=i%2?196:292+Math.sin(T*4+i+q)*9;d+=`L${q*(Math.cos(a)*r*.98)} ${Math.sin(a)*r*.86-22}`}d+=`L${q*150} 92Q${q*160} -40 ${q*112} -150Z`;const p=P(d);S(p,c,9);S(P(`M${q*176} -90L${q*232} -128M${q*184} -30L${q*250} -40M${q*180} 26L${q*236} 48`),null,6,'#C9C2DA')});
+ const w=Math.sin(T*3)*8;S(P(`M-54 -176Q${-70+w} -262 ${-22+w} -286Q-30 -236 -4 -210Q${6+w} -276 ${58+w} -276Q32 -228 54 -176Q0 -198 -54 -176Z`),c,9)}
+function labcoat(o,T){S(P('M-220 -20L-46 -20L-26 180L-34 480L-230 480Z'),'#FFFFFF',9);S(P('M220 -20L46 -20L26 180L34 480L230 480Z'),'#FFFFFF',9);S(P('M-96 -20L-40 -20L-26 170L-112 96Z'),'#DDE6F2',8);S(P('M96 -20L40 -20L26 170L112 96Z'),'#DDE6F2',8);
+ S(RR(70,214,86,76,8),'#EAF0F8',7);sock(112,196,.44,.05,3);S(P('M-120 320L-54 320'),null,8,'#B9C6D8');[250,330,410].forEach(y=>S(EL(-46,y,10,10),'#7FA8D8',6))}
+LOOK.P={hair:'none',mane:1,lab:1,vest:0,shirt:'#F2A23C',dots:'#FFE1A0',sleeve:'#FFFFFF',cuff:'#DDE6F2',pants:'#4A5C86',shoe:'#7A4FB5',brow:'#F4F1FA',stache:'#F4F1FA',iris:'#2F7FC4',skin:'#F2BE96',lid:'#D99A78',glass:1,gt:'rgba(120,240,230,.26)',gf:'#1E9C96'};
+// люк в полу пустой гостиной: в mv сцены bare "hatch":0 закрыт, 1 открывается, из него бьёт свет (центр x1030, y1590)
+{const f=LOC.bare.back;LOC.bare.back=(T,st)=>{f(T,st);if(st.hatch!=null)floorHatch(T,st.hatch?ez(since('hatch',T)/.45):0)}}
+function floorHatch(T,k,X=1030){
+ S(P(`M${X-206} 1530L${X+206} 1530L${X+250} 1664L${X-250} 1664Z`),'#4B2D22',12);
+ if(k>0){const h=P(`M${X-176} 1546L${X+176} 1546L${X+212} 1648L${X-212} 1648Z`);S(h,'#1E1440',9);hatch(h,()=>{soft(X,1650,210,90,'rgba(120,240,230,.75)');soft(X,1660,120,50,'rgba(255,255,220,.8)')});
+  const b=g.createLinearGradient(0,1600,0,560);b.addColorStop(0,`rgba(150,250,235,${.62*k})`);b.addColorStop(1,'rgba(150,250,235,0)');g.fillStyle=b;g.fill(P(`M${X-176} 1600L${X-420} 560L${X+420} 560L${X+176} 1600Z`));for(let i=0;i<14;i++){const u=(T*.22+i*.137)%1;soft(X+Math.sin(i*2.3+T)*(150+u*190),1590-u*900,6+i%3*3,6+i%3*3,`rgba(255,255,255,${.85*(1-u)})`)}
+  S(P(`M${X-206} 1530L${X+206} 1530L${X+216} ${1530-190*k}L${X-216} ${1530-190*k}Z`),'#A9714A',12);S(P(`M${X-120} ${1530-10*k}L${X-124} ${1530-184*k}M${X+20} ${1530-10*k}L${X+20} ${1530-184*k}`),null,7)}
+ else{const l=P(`M${X-190} 1540L${X+190} 1540L${X+230} 1654L${X-230} 1654Z`);S(l,'#A9714A',11);hatch(l,()=>{[-120,0,120].forEach(q=>S(P(`M${X+q*.84} 1536L${X+q} 1658`),null,7));g.fillStyle='rgba(255,240,205,.22)';g.fill(P(`M${X-190} 1540L${X-90} 1540L${X-120} 1654L${X-230} 1654Z`))});S(EL(X,1604,40,18),null,24);S(EL(X,1604,40,18),null,12,'#F2C24B');[-150,150].forEach(q=>S(RR(X+q-28,1530,56,24,6),'#8C95A8',8))}}
+// квартира 44 под люком: лаборатория. "pk":"TB" кто смотрит вниз из люка (вниз головой, до двух), "fall":1 падает носок, "ring":1 блеск кольца
+const LABZ=T=>SEG.find(q=>q.s<=T&&q.end>T)||SEG[SEG.length-1];
+LOC.lab={w:1700,glow:[[850,300,1100,'190,255,240',.5],[330,1000,420,'255,226,140',.4]],make:w=>{for(let x=0;x<w;x+=110){box((x/110)%2?'#4A5AA6':'#5264B2',x,0,110,FL)}
+  box('#33407E',0,1180,w,300);S(P(`M0 1180L${w} 1180`),null,12);for(let x=30;x<w;x+=170)S(RR(x,1216,136,220,10),'#3D4B90',8);
+  box('#6A4A7E',0,FL-30,w,460);for(let r=0;r<6;r++)for(let c=0;c<12;c++)if((r+c)%2)box('#7B5992',c*150-30,FL-30+r*78,150,78);S(P(`M0 ${FL-30}L${w} ${FL-30}`),null,12);
+  // потолок в разрезе и проём люка
+  box('#D9DDF2',0,0,w,170);box('#A9714A',0,0,w,46);S(P(`M0 46L${w} 46M0 170L${w} 170`),null,11);box('#FFE9B8',610,-10,480,190);S(P('M610 -10L610 184M1090 -10L1090 184'),null,20);S(RR(586,150,40,40,6),'#F2C24B',9);S(RR(1074,150,40,40,6),'#F2C24B',9);
+  // пятно от потопа
+  g.fillStyle='rgba(180,150,90,.40)';g.fill(P('M1180 120Q1260 60 1380 96Q1500 80 1520 130Q1460 168 1340 160Q1220 172 1180 120Z'));
+  // доска с формулами
+  S(RR(1190,560,430,390,12),'#C98A4F',13);S(RR(1216,586,378,338,6),'#23564A',9);tx('1 НОЧЬ',1405,672,58,'#F4FFF6',0);tx('= 1 НОСОК',1405,748,54,'#FFE7A0',0);S(P('M1250 780L1560 780'),null,6,'#BFE6D2');tx('ПАРЫ НЕТ!',1405,850,50,'#FF9C8A',0);tx('ПОЧЕМУ?',1405,908,38,'#F4FFF6',0);
+  // тумба с кольцом
+  S(RR(212,1150,236,330,10),'#F4F0E2',12);S(RR(190,1120,280,46,10),'#FFFDF4',11);S(RR(222,1206,216,112,8),'#F2C24B',9);tx('КОЛЬЦО',330,1254,34,INK,0);tx('САТУРНА',330,1300,32,'#A3283A',0)},
+ back:(T,st)=>{const z=LABZ(T),t=T-z.s;
+  // верёвки с носками
+  [[300,1,0],[470,-1,4]].forEach(([y,dir,o])=>{const Y=x=>y+90*4*(x/1700)*(1-x/1700);let d=`M0 ${y}`;for(let x=50;x<=1700;x+=50)d+=`L${x} ${Y(x)}`;S(P(d),null,11);S(P(d),null,5,'#F4E7C0');for(let i=0;i<13;i++){const x=70+i*130+(o?50:0);if(o==0&&x>560&&x<1140)continue;if(o&&x>1150)continue;S(RR(x-9,Y(x)-18,18,40,5),'#C98A4F',6);sock(x-4,Y(x)+66,.62,Math.sin(T*2+i+o)*.10,i+o)}});
+  // стеклянный колпак и кольцо
+  const b=.5+.5*Math.sin(T*4);at(330,1040,1,Math.sin(T*1.4)*.05,()=>{S(EL(0,12,50,46),null,32);S(EL(0,12,50,46),null,19,'#FFD35A');S(P('M-24 -46L0 -76L24 -46L0 -26Z'),'#9BEBFF',8)});S(P('M226 1120L226 1010Q226 900 330 900Q434 900 434 1010L434 1120Z'),'rgba(200,245,255,.22)',9);S(P('M254 1090L254 1010Q258 950 300 930'),null,11,'rgba(255,255,255,.85)');
+  if(st.ring)for(let i=0;i<8;i++){const a=i*TAU/8+T*.8;S(P(`M${330+Math.cos(a)*140} ${1030+Math.sin(a)*140}L${330+Math.cos(a)*(176+20*b)} ${1030+Math.sin(a)*(176+20*b)}`),null,13,'#FFE14D')}
+  // телескоп смотрит в потолок
+  S(P('M1230 1180L1130 1480M1230 1180L1330 1480M1230 1180L1236 1480'),null,30);S(P('M1230 1180L1130 1480M1230 1180L1330 1480M1230 1180L1236 1480'),null,15,'#C98A4F');at(1218,1130,1,-.30,()=>{S(RR(-46,-250,92,330,16),'#F2A23C',12);S(RR(-60,-300,120,66,14),'#FFD35A',11);S(RR(-30,76,60,62,10),'#2B2735',10);S(P('M-26 -220L-26 60'),null,13,'rgba(255,255,255,.55)')});
+  // корзина с находками
+  S(EL(1530,1390,110,44),'#6B4630',10);[[1470,1350,0,1],[1530,1326,.3,2],[1590,1352,-.3,4],[1500,1376,.6,6],[1566,1380,.1,3]].forEach(q=>sock(q[0],q[1],.72,q[2],q[3]));S(P('M1412 1390L1648 1390L1620 1530L1440 1530Z'),'#C98A4F',11);S(P('M1420 1430L1640 1430M1430 1476L1630 1476'),null,8);
+  // свет из люка
+  const l=g.createLinearGradient(0,170,0,1500);l.addColorStop(0,'rgba(255,240,180,.55)');l.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=l;g.fill(P('M620 176L1080 176L1290 1500L430 1500Z'));
+  // кто смотрит вниз
+  [...(st.pk||'')].forEach((k,i,A)=>{const x=A.length>1?(i?965:735):850,sp=z.w==k,m=sp&&T<z.e?(D.env[Math.round(T*30)]||0):0,emo=sp?z.emo:(st.pe||'shock'),dr=ez(t/.25);
+   if(CATS[k])at(x,20-120*(z.scene?1-dr:0),.60,Math.PI+Math.sin(T*2+i)*.04,()=>cat({T,...CATS[k],mouth:m,emo,look:0,la:-.4,ra:-.4,noTail:1}));else at(x,112-120*(z.scene?1-dr:0),.60,Math.PI+Math.sin(T*2+i)*.04,()=>man({T,...LOOK[k],mouth:m,emo,look:0,noArms:1}))})},
+ front:(T,st)=>{if(!st.fall)return;const t=since('fall',T),y=200+1500*t*t*1.4;if(y<930)sock(850,y,1.15,t*7,0)}};
+// каталог находок: {"t":"exhib","title":"УПАЛО С НЕБА","rows":[["sock","Носки","412"],["rem","Пульты","9"],["rain","Дождь","1"]],"foot":"..."}
+INS.exhib=(o,T,t)=>cardIn(t,650,-.02,()=>{S(RR(-430,-520,860,950,34),'#F6EFD9',13);S(RR(-430,-520,860,150,34),'#1E9C96',13);tx(o.title,0,-416,fit(o.title,760,84),'#FFFDF4',14);
+ o.rows.forEach((r,i)=>{const y=-250+i*236,p=spring(t-.30-i*.42);S(RR(-390,y-104,780,210,22),'#FFFDF4',9);S(RR(-374,y-88,190,178,16),['#CDEBF7','#FFE1B8','#D9D2F2'][i],7);if(r[0]=='sock'){sock(-300,y-4,.80,Math.sin(T*3)*.12,0)}if(r[0]=='rem')at(-280,y,1,.2,()=>{S(RR(-34,-76,68,152,16),'#2B2735',9);S(EL(0,-50,12,12),'#E2574C',5);for(let k=0;k<6;k++)S(EL(k%2?14:-14,-18+(k/2|0)*28,8,8),'#C9D3E6',0)});if(r[0]=='rain'){S(P('M-344 -10Q-356 -56 -310 -54Q-290 -88 -254 -62Q-214 -64 -220 -22Q-222 0 -250 0L-324 0Q-344 0 -344 -10Z'.replace(/(-?\d+) (-?\d+)/g,(_,a,b)=>a+' '+(+b+y-6))),'#8FA9D8',8);for(let k=0;k<4;k++){const u=(T*1.6+k*.27)%1;S(P(`M${-326+k*30} ${y+8+u*50}l-8 22`),null,10,'#3E7CB1')}}
+  tx(r[1],-150,y+18,fit(r[1],260,54),'#4A3843',0,'left');if(p>0)at(270,y+6,p,-.05,()=>tx(r[2],0,30,fit(r[2],210,104),'#D8343A',0))});
+ if(o.foot)tx(o.foot,0,396,fit(o.foot,760,38),'#8A7480',0)});
