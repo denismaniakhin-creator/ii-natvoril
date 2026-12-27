@@ -132,6 +132,9 @@ for i,l in enumerate(D['lines']):
         if k=='calc': # калькулятор: клавиши и итог
             for j in range(9): add(s+.2+j*.085,tick(1250 if j%3 else 1500,.05),.36);add(s+.2+j*.085,.25*thudk())
             [add(s+1.05+q_,piz(f_,.5),.5) for q_,f_ in((0,1046),(.09,1568))]
+        if k=='qnum': # талон: печать и два сигнала
+            for j in range(9): x=T(.03);add(s+.05+j/24,np.diff(rng.standard_normal(len(x)+1))*np.exp(-60*x),.3)
+            [add(s+q_,piz(f_,.35),.45) for q_,f_ in((.45,880),(.80,659))]
         if k=='prize':
             for j in range(16): add(s+.35+j*.055,tick(900+j*70,.06),.28)
             [add(s+1.25+q_,piz(f_,.7),.5) for q_,f_ in((0,784),(.09,988),(.18,1175),(.27,1568))]
@@ -185,6 +188,9 @@ for z in D.get('segs',[]):
         add(s,thud(.7))
     if z.get('sfx')=='bang': # тяжёлый стук в дверь
         for q_ in(.05,.33,.61): x=T(.3);add(s+q_,np.sin(2*np.pi*(95*x-60*x*x))*np.exp(-14*x),1.5);add(s+q_,thud(1.2))
+    if (z.get('mv') or {}).get('cnt'): # пересчёт родни, тик на каждого
+        for j in range(30): add(s+j*.045,piz(620*(1+j/40),.06),.26)
+        add(s+1.37,piz(1318,.6),.5)
     if z.get('sfx')=='tins': # лавина консервных банок
         x=T(.5);add(s,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.5)**2,.8)
         for j in range(26):
