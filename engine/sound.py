@@ -197,6 +197,8 @@ for z in D.get('segs',[]):
         x=T(.5);add(s,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.5)**2,.8)
         for j in range(26):
             q_=.18+j*.05+.02*rng.random();f0_=900+700*rng.random();x=T(.22);add(s+q_,(np.sin(2*np.pi*f0_*x)+.6*np.sin(2*np.pi*f0_*2.37*x)+.3*np.sin(2*np.pi*f0_*3.9*x))*np.exp(-26*x),.17);add(s+q_,thudk(),.22)
+    if z.get('sfx')=='sneeze': # чих за люком: вдох и «пчхи»
+        x=T(.32);add(s+.02,np.convolve(rng.standard_normal(len(x)),np.ones(6)/6,'same')*(x/.32)**2,.55);x=T(.34);add(s+.40,(np.diff(rng.standard_normal(len(x)+1))*.8+np.tanh(3*np.sin(2*np.pi*(330-420*x)*x))*.35)*np.exp(-11*x),1.0);add(s+.42,thud(1.3));add(s+.62,thud(1.0))
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())

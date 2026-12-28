@@ -839,3 +839,64 @@ INS.todo=(o,T,t)=>{g.fillStyle=grad(0,0,1080,1920,[[0,'#DCEBF2'],[1,'#A9C4D6']])
  at(540,820,1.12*(spring(t)||.01),-.035+.012*Math.sin(T*3),()=>{const n=o.rows.length,H=330+n*120;S(P(`M-390 -470L390 -470L390 ${H-560}L320 ${H-470}L-390 ${H-470}Z`),'#FFF3B0',13);S(P(`M390 ${H-560}L320 ${H-560}L320 ${H-470}Z`),'#E9D27A',10);tx(o.title,0,-330,fit(o.title,700,76),'#D8343A',0);
   o.rows.forEach((r,i)=>{const p=ez((t-.25-i*.26)/.2);if(p<=0)return;g.globalAlpha=p;const y=-220+i*120;S(RR(-350,y-22,54,54,8),'#FFFDF4',8);tx(r[0],-270,y+24,fit(r[0],300,52),INK,0,'left');tx(r[1],350,y+24,fit(r[1],270,56),'#2C4270',0,'right');g.globalAlpha=1});if(o.foot)tx(o.foot,-30,H-520,fit(o.foot,600,40),'#8A6A3A',0);
   at(0,-470,1,.1,()=>{S(EL(0,20,40,33),'#E2574C',8);[[-46,-16],[-18,-42],[18,-42],[46,-16]].forEach(q=>S(EL(q[0],q[1],15,20),'#E2574C',7))})})};FULL.todo=1;
+
+// ---------- серия 27: ракета изнутри (сцена ship), невесомость, багажный люк, вид снаружи (сцена space)
+// невесомость: в сцене ship герои плавают сами (ставить им "y":90-160); "rot":3.14 у героя переворачивает его вверх ногами
+{const f=actor;actor=(z,k,T,m)=>{if(z.loc!='ship')return f(z,k,T,m);const q=pos(z,k,T),b=z.b[k],h=k.charCodeAt(0),py=FL-q.y-(CATS[k]?270:470);g.save();g.translate(q.x,py+Math.sin(T*1.7+h)*16);g.rotate((b.rot||0)+Math.sin(T*1.15+h)*.06);g.translate(-q.x,-py);f(z,k,T,m);g.restore()}}
+const starsAt=(T,n,x0,y0,w,h)=>{for(let i=0;i<n;i++){g.globalAlpha=.35+.6*Math.abs(Math.sin(T*1.6+i*1.3));S(EL(x0+(i*197.3)%w,y0+(i*311.7)%h,3+i%3*2,3+i%3*2),i%7?'#FFFFFF':'#FFE27A',0)}g.globalAlpha=1};
+function porthole(x,y,r,T,k,st){S(EL(x,y,r+46,r+46),'#D9DEE8',13);for(let i=0;i<10;i++){const a=i*TAU/10;S(EL(x+Math.cos(a)*(r+24),y+Math.sin(a)*(r+24),8,8),'#8C95A8',4)}g.save();g.clip(EL(x,y,r,r));g.fillStyle=grad(0,y-r,0,y+r,[[0,'#231A5C'],[1,'#5A3AA0']]);g.fillRect(x-r,y-r,2*r,2*r);
+ g.save();g.translate(-((T*26)%60),0);starsAt(T,26,x-r,y-r,2*r+60,2*r);g.restore();if(k)at(x+20,y+20,.62+.02*Math.sin(T),Math.sin(T*.8)*.08,()=>planetT(T));else at(x-30,y+r*.95,1,T*.03,()=>{S(EL(0,0,r*.85,r*.85),'#4FA3DD',10);[[-50,-70,60,34],[60,-30,50,60],[-30,60,80,40]].forEach(q=>S(EL(...q),'#6BBF73',0))});
+ const u=st.toss?since('toss',T)-.55-(k?.35:0):-1;if(u>0&&u<.6)at(x+(1-u/.3)*-(r+80)*-1,y-20,.8,T*7,()=>ITEM.suitcase(0,-110));
+ g.restore();S(EL(x,y,r,r),null,13);S(P(`M${x-r*.7} ${y-r*.25}Q${x-r*.6} ${y-r*.7} ${x-r*.15} ${y-r*.8}`),null,12,'rgba(255,255,255,.75)')}
+// золотая цепь «Э» прищемлена багажным люком: улика с первого кадра
+function chainE(x,y,s,T){at(x,y,s,.10+Math.sin(T*2.1)*.07,()=>{S(P('M-70 -34L30 -46L64 2L30 52L-70 40Z'),'#D1265E',10);S(P('M18 -44L52 2L18 50'),null,13,'#FFD35A');for(let i=0;i<9;i++){const u=i/8;S(EL(50+Math.sin(u*2.6)*46,16+u*120,15,12),'#FFD35A',7)}at(74,176,1,Math.sin(T*2.6)*.12,()=>{S(EL(0,0,52,52),'#FFD35A',10);S(EL(0,0,38,38),null,5,'#C98A1A');tx('Э',0,21,58,'#8E5A1A',0)})})}
+function bagDoor(T,st,x=430,y=1080){const u=st.bagopen?ez(since('bagopen',T)/.30):0,j=st.thump?Math.sin(T*64)*9*(Math.sin(T*17)>-.2?1:0):0;S(EL(x,y,318,318),'#8C95A8',14);S(EL(x,y,272,272),u?'#FFE9A8':'#3A3546',12);
+ if(u){g.save();g.clip(EL(x,y,266,266));for(let i=0;i<9;i++)at(x,y,1,i*TAU/9+T*.3,()=>{g.fillStyle='rgba(255,255,255,.45)';g.fill(P('M0 0L-46 -420L46 -420Z'))});g.restore()}
+ g.save();if(u)g.clip(EL(x,y,272,272));at(x+j-560*u,y,1,-u*2.2,()=>{const p=EL(0,0,268,268);S(p,'#F2B43C',13);hatch(p,()=>{g.fillStyle='rgba(120,50,10,.22)';g.fill(P('M60 -300L300 -300L300 300L-40 300Z'));g.fillStyle='rgba(255,255,255,.35)';g.fill(P('M-230 -120Q-160 -240 -30 -250L-60 -200Q-150 -180 -190 -90Z'))});S(p,null,13);for(let i=0;i<8;i++){const a=i*TAU/8+.4;S(EL(Math.cos(a)*226,Math.sin(a)*226,15,15),'#D9DEE8',7)}
+  S(EL(0,56,92,92),null,44);S(EL(0,56,92,92),null,24,'#D8343A');[0,1,2].forEach(i=>at(0,56,1,i*TAU/3+.3+(st.thump?Math.sin(T*30)*.1:0),()=>{S(P('M0 0L0 -84'),null,36);S(P('M0 0L0 -84'),null,18,'#D8343A')}));S(EL(0,56,30,30),'#FFD35A',9);S(RR(-172,-176,344,96,16),'#FFFDF4',10);tx('БАГАЖ',0,-104,68,INK,0)});g.restore();
+ S(EL(x,y,272,272),null,12);if(!u&&!st.nc)chainE(x+262+j,y+60,1,T);
+ if(st.thump)for(let i=0;i<6;i++){const a=-.9+i*.36;S(P(`M${x+Math.cos(a)*350} ${y+Math.sin(a)*350}L${x+Math.cos(a)*(400+20*Math.sin(T*30+i))} ${y+Math.sin(a)*(400+20*Math.sin(T*30+i))}`),null,18,'#FFE14D')}}
+function sofaMini(x,y,s,r){at(x,y,s,r,()=>{S(RR(-340,-170,680,330,60),'#4E7C6B',14);S(RR(-390,-40,130,230,44),'#5E917E',14);S(RR(260,-40,130,230,44),'#5E917E',14);S(RR(-280,70,560,130,30),'#67A08B',13);S(P('M0 76L0 196'),null,8)})}
+// "bagopen":1 люк открыт, родня с диваном выплывает по всей ракете
+const KF=[[1010,560,-.35,QP[0],'pies'],[1330,470,.5,QD[1],'mug'],[1640,600,-.6,QP[1],0],[1950,470,.35,QD[3],'gift'],[1960,1130,-.3,QD[6],'bowl'],[1580,1190,.4,QD[4],0],[730,640,.75,QD[5],'towel']];
+function floatKin(T){const u=since('bagopen',T);if(u<0)return;const go=(t0,x,y)=>{const v=1-Math.exp(-3.4*Math.max(0,u-t0));return[430+(x-430)*v,1080+(y-1080)*v,v]};
+ {const [x,y,v]=go(.12,1420,840);if(u>.12)sofaMini(x,y+Math.sin(T*1.2)*18,.25+.60*v,-.18+(1-v)*2+Math.sin(T*.9)*.06)}
+ KF.forEach((k,i)=>{const t0=.08+i*.10;if(u<t0)return;const [x,y,v]=go(t0,k[0],k[1]);at(x,y+Math.sin(T*1.5+i*1.9)*20,.22+.34*v,k[2]+(1-v)*5+Math.sin(T*1.1+i)*.10,()=>{g.translate(0,-150);man({T:T+i*.9,...k[3],party:i%2==0,emo:['happy','calm','happy'][i%3],look:Math.sin(T+i)*.7,bk:1+i*.31,la:.8+.2*Math.sin(T*7+i),ra:.4,ol:1,walk:T*5+i,hold:k[4]?()=>ITEM[k[4]](232,225):null})})});
+ for(let i=0;i<9;i++){const [x,y,v]=go(.2+i*.05,760+i*150,420+(i*263)%900);if(u>.2+i*.05)at(x,y+Math.sin(T*1.3+i)*24,.62,T*.8+i,()=>tin(0,0,1))}}
+LOC.ship={w:2200,glow:[[820,620,1250,'255,232,180',.45],[1650,760,900,'205,225,255',.35]],make:w=>{for(let x=0;x<w;x+=220){box((x/220)%2?'#E7EEF2':'#D8E4EC',x,0,220,FL);S(P(`M${x} 0L${x} ${FL}`),null,7,'#A9BCCB');[330,560,1290,1420].forEach(y=>S(EL(x+26,y,8,8),'#A9BCCB',4))}
+  box('#D8343A',0,1220,w,86);box('#FFFDF4',0,1306,w,26);S(P(`M0 1220L${w} 1220M0 1332L${w} 1332`),null,9);
+  box('#8FA3B5',0,FL-30,w,460);for(let x=0;x<w;x+=110)for(let r=0;r<5;r++)S(RR(x+18,FL+6+r*82,74,40,12),'#74889B',6);S(P(`M0 ${FL-30}L${w} ${FL-30}`),null,13);
+  S(P(`M0 250Q400 290 800 250T1600 250T${w+200} 250`),null,34);S(P(`M0 250Q400 290 800 250T1600 250T${w+200} 250`),null,17,'#3FA37C');
+  // кресло «эконом» и шлюз
+  S(RR(1700,1010,60,440,20),'#5C6170',11);S(RR(1560,1190,260,90,30),'#7A4FB5',12);S(RR(1740,900,110,370,40),'#8E62CC',12);S(RR(1752,850,90,90,26),'#FFFDF4',9);S(P('M1600 1280L1600 1460M1790 1280L1790 1460'),null,26);S(P('M1600 1280L1600 1460M1790 1280L1790 1460'),null,12,'#8C95A8');
+  S(EL(2070,1010,118,150),'#8C95A8',12);S(EL(2070,1010,88,118),'#2B2735',10);S(RR(1986,790,170,70,12),'#FFD35A',9);tx('ШЛЮЗ',2071,840,44,INK,0)},
+ back:(T,st)=>{porthole(1400,700,170,T,0,st);porthole(1850,620,140,T,1,st);bagDoor(T,st);
+  // табло веса
+  const kg=st.kg??2112,on=Math.sin(T*9)>-.5;S(P('M800 590L860 590'),null,20);S(RR(806,590,430,214,26),'#2B2735',13);S(RR(828,612,386,170,14),'#15131B',6);tx('ВЕС БАГАЖА',1021,656,40,'#FFD35A',0);tx(fmt(kg)+' КГ',1021,752,fit(fmt(kg)+' КГ',350,84),on?'#FF5A4B':'#E0483C',0);
+  // мелочи в невесомости
+  [[640,430,0],[1230,980,1],[1560,440,2]].forEach(([x,y,i])=>at(x+Math.sin(T*.7+i)*36,y+Math.sin(T*1.1+i*2)*30,.9,T*.5+i*2,()=>i==1?tin(0,40,.9):i?sock(0,0,.7,0,1):mug(0,0,'#E2574C',1)));
+  if(st.toss){const u=since('toss',T);if(u<.5){const v=u/.5;at(1500+570*v,960+50*v,1-.35*v,v*6,()=>ITEM.suitcase(0,-110))}}
+  if(st.bagopen)floatKin(T)}};
+// вид снаружи: ракета, под ней на крюке багажный вагон с роднёй; "near":0..1 планета Толя ближе, "who" не нужен: в окнах сидят T, B и E, говорить могут без записи в mv
+const SPZ=T=>SEG.find(q=>q.s<=T&&q.end>T)||SEG[SEG.length-1];
+function winHead(k,x,y,r,s,T,o={}){const z=SPZ(T),sp=z.w==k,m=sp&&T<z.e?(D.env[Math.round(T*30)]||0):0,emo=sp?z.emo:o.emo||'calm';S(EL(x,y,r+26,r+26),'#FFD35A',12);g.save();g.clip(EL(x,y,r,r));box('#BFE6F2',x-r,y-r,2*r,2*r);CATS[k]?at(x,y+r*1.55,s,Math.sin(T*2)*.03,()=>cat({T,...CATS[k],cw:o.cw,mouth:m,emo,look:o.look||0,la:-.2,ra:-.2,noTail:1})):at(x,y+r*.72,s,Math.sin(T*2)*.03,()=>man({T,...LOOK[k],mouth:m,emo,look:o.look||0,noArms:1}));g.restore();S(EL(x,y,r,r),null,12);S(P(`M${x-r*.8} ${y-r*.2}Q${x-r*.7} ${y-r*.7} ${x-r*.25} ${y-r*.86}`),null,12,'rgba(255,255,255,.8)')}
+LOC.space={w:1500,day:1,glow:[[620,800,1300,'255,240,215',.25]],make:w=>{g.fillStyle=grad(0,0,0,1920,[[0,'#2A1F78'],[.55,'#5636A6'],[1,'#B0479E']]);g.fillRect(0,0,w,1920)},
+ back:(T,st)=>{g.save();g.translate(0,(T*70)%400);starsAt(T,130,-400,-1200,2300,3300);g.restore();const n=vary('near',T,0);at(1190-60*n,250+60*n,.95+.75*n,Math.sin(T*.7)*.07,()=>planetT(T));
+  const X=600+Math.sin(T*1.1)*10,W=Math.sin(T*1.6)*.035;
+  // пламя
+  [-1,1].forEach(k=>at(X+k*236,870,1,k*-.10,()=>{const f=200+Math.sin(T*37+k)*46;S(P(`M-46 0Q${Math.sin(T*22)*24} ${f*1.5} 46 0Z`),'#FF7A1A',11);S(P(`M-24 0Q0 ${f*.8} 24 0Z`),'#FFE14D',0)}));
+  // крюк и вагон
+  at(X,850,1,W,()=>{S(P('M0 0L0 236'),null,38);S(P('M0 0L0 236'),null,20,'#8C95A8');[50,110,170].forEach(y=>S(EL(0,y,26,20),'#D9DEE8',8));S(RR(-58,86,116,66,12),'#D8343A',10);
+   sofaMini(-215,196,.42,-.06);S(P('M-390 262Q-215 60 -40 262'),null,15);S(P('M-390 262Q-215 60 -40 262'),null,6,'#FFD35A');S(P('M70 250Q80 130 220 130Q360 130 370 250Z'),'#FF7A1A',11);tx('ПАРАШЮТ',220,218,40,'#FFFDF4',10);
+   const p=RR(-450,240,900,470,70);S(p,'#F2B43C',14);hatch(p,()=>{g.fillStyle='rgba(120,50,10,.20)';g.fillRect(-460,590,920,140);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(-460,262,920,28)});S(p,null,14);
+   const v=RR(-390,300,780,250,60);S(v,'#BFE6F2',13);g.save();g.clip(v);box('#FFE9B8',-400,290,800,280);[[-290,QD[1],0],[-120,QP[0],1],[290,QP[1],2],[-205,QD[3],3]].forEach(([x,q,i])=>at(x,520+Math.sin(T*3+i*2)*12+(i==3?-60:0),.44,Math.sin(T*2+i)*.07,()=>man({T:T+i,...q,party:i%2==0,emo:i%2?'calm':'happy',look:Math.sin(T+i),la:.9,ol:1,ra:0})));
+   {const z=SPZ(T),sp=z.w=='E',m=sp&&T<z.e?(D.env[Math.round(T*30)]||0):0;at(110,520,.56,Math.sin(T*2.4)*.05,()=>man({T,...LOOK.E,mouth:m,emo:sp?z.emo:'happy',look:0,la:.8+.2*Math.sin(T*8),ra:.2,ol:1,pop:9}))}g.restore();S(v,null,13);
+   S(RR(-300,582,600,96,16),'#FFFDF4',10);tx('БАГАЖ 2 100 КГ',0,650,56,'#D8343A',0)});
+  // ракета
+  [-1,1].forEach(k=>S(P(`M${X+k*190} 560Q${X+k*350} 640 ${X+k*330} 890L${X+k*150} 850Z`),'#D8343A',13));const p=P(`M${X-210} 860Q${X-300} 260 ${X} -120Q${X+300} 260 ${X+210} 860Z`);S(p,'#FFFDF4',14);hatch(p,()=>{box('#D8343A',X-320,-160,640,250);box('#3566B0',X-320,790,640,34);g.fillStyle='rgba(40,20,90,.13)';g.fill(P(`M${X+90} -160L${X+340} -160L${X+340} 900L${X+130} 900Z`))});S(p,null,14);
+  winHead('T',X,300,148,.66,T,{emo:'shock'});winHead('B',X,640,116,.50,T,{emo:'smug',cw:'cap'})}};
+// напольные весы: {"t":"weigh","from":2112,"to":2100,"title":"ЧЕМОДАН ВЫКИНУТ","foot":"легче на 12 кг"}
+INS.weigh=(o,T,t)=>cardIn(t,620,-.015,()=>{const k=ez((t-.45)/.7),v=Math.round(o.from+(o.to-o.from)*k),sh=Math.sin(T*40)*3*(k>0&&k<1);S(RR(-420,330,840,120,30),'#5C6170',13);S(RR(-60,150,120,200,10),'#8C95A8',12);S(EL(0,-110,360,360),'#FFFDF4',15);S(EL(0,-110,318,318),null,8,'#D9DEE8');
+ for(let i=0;i<=20;i++){const a=-2.2+i*.22,r=i%5?290:268;S(P(`M${Math.sin(a)*r} ${-110-Math.cos(a)*r}L${Math.sin(a)*312} ${-110-Math.cos(a)*312}`),null,i%5?7:13,i>14?'#D8343A':INK)}
+ at(0,-110,1,1.62-.05*k+Math.sin(T*9)*.02*(1-k*.5),()=>{S(P('M-14 40L0 -262L14 40Z'),'#D8343A',9);S(EL(0,0,34,34),'#2B2735',8)});
+ S(RR(-262+sh,20,524,150,22),'#15131B',11);tx(fmt(v)+' КГ',sh,126,fit(fmt(v)+' КГ',450,96),'#FF5A4B',0);tx(o.title||'',0,-528,fit(o.title||' ',800,74),'#FFD35A',20);if(o.foot)at(0,410,spring(t-1.0)||.01,0,()=>tx(o.foot,0,0,fit(o.foot,740,56),'#FFFDF4',0))});
