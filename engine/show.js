@@ -938,3 +938,13 @@ INS.replay=()=>{};{const base=draw2;draw2=function(T){const z=SEG.find(q=>T>=q.s
  at(540,236,spring(t-.02)||.01,-.03,()=>{const s=I.text||'БЕЗ ПИСКА',f=fit(s,620,78);g.font=`900 ${f}px U`;const w=g.measureText(s).width;S(RR(-w/2-104,-76,w+154,150,26),'#3FA37C',12);S(P('M-14 -26L-42 0L-14 26M14 -26L-14 0L14 26'.replace(/(-?\d+) (-?\d+)/g,(_,a,c)=>(+a-w/2-44)+' '+c)),null,14,'#FFFFFF');tx(s,24,f*.36,f,'#FFFFFF')});
  const u=b?t-(b[0]-o0):t-.8;if(u>0)at(540,1240,spring(u)||.01,-.05+.01*Math.sin(T*5),()=>{const f=fit(I.word,790,180);for(let i=0;i<8;i++){const a=i*TAU/8+T*.7;at(Math.cos(a)*430,Math.sin(a)*150-50,.6+.2*Math.sin(T*6+i),a,()=>S(P('M0 -34L9 -9L34 0L9 9L0 34L-9 9L-34 0L-9 -9Z'),'#FFE14D',6))}tx(I.word,0,0,f,'#FFE14D',36)});
  const cc=D.caps.find(v=>T>=v[0]&&T<v[1]);if(cc&&!(u>0)){const f=fit(cc[2],860,64);at(520,1430,1,0,()=>tx(cc[2],0,0,f,'#FFDD78',18))}}}
+// ---------- серия 29: кот запикивает одно слово и берёт за это деньги
+// пульт кота: красная кнопка вспыхивает ровно под писк (улика с первого кадра). Предмет "pult", на обложке pult(x,y,s,r,1)
+function pult(x,y,s,r,on){at(x,y,s,r,()=>{const p=RR(-50,-128,100,212,26);S(p,'#4A4560',10);hatch(p,()=>{g.fillStyle='rgba(255,255,255,.16)';g.fillRect(-50,-128,26,212)});S(p,null,10);S(P('M0 -128L0 -166'),null,9);S(EL(0,-172,11,11),on?'#FF3B30':'#8C95A8',6);
+ if(on)soft(0,-66,95,95,'rgba(255,48,38,.55)');S(EL(0,-66,34,34),on?'#FF4A3A':'#B5262C',9);S(EL(-10,-78,9,8),'rgba(255,255,255,.75)',0);[[-22,6],[22,6],[-22,44],[22,44]].forEach((q,i)=>S(RR(q[0]-14,q[1]-11,28,22,7),['#FFD35A','#8CC98A','#6FC7F2','#F391B4'][i],5));
+ if(on)[1,2].forEach(i=>[-1,1].forEach(k=>S(P(`M${k*(20+i*20)} ${-186-i*12}Q${k*(34+i*22)} -172 ${k*(20+i*20)} ${-158+i*12}`),null,9,'#FF3B30')))})}
+ITEM.pult=(x,y)=>pult(x+6,y-30,1.0,.10,BLP);
+// настройки фильтра: {"t":"filter","title":"ФИЛЬТР «ТИШИНА»","rows":[["Мат",0],["Храп",0],["Слово «БОРИС»",1]],"foot":"..."}, до 4 строк, включается последняя с 1; реплика от 1,8 с
+INS.filter=(o,T,t)=>cardIn(t,620,-.015,()=>{const n=o.rows.length,H=300+n*150;S(RR(-420,-430,840,H+(o.foot?110:20),44),'#FFF8E6',13);S(RR(-420,-430,840,150,44),'#4A4560',13);tx(o.title,0,-328,fit(o.title,740,74),'#FFD35A');
+ o.rows.forEach((q,i)=>{const y=-196+i*150,k=q[1]?ez((t-.55)/.22):0;if(q[1]){S(RR(-392,y-62,784,128,24),mix('#FFF8E6','#FFD9D2',k),k>.5?9:0,'#D8343A')}tx(q[0],-360,y+20,fit(q[0],500,56),INK,0,'left');S(RR(210,y-38,150,80,40),mix('#B9BCC8','#E5352B',k),9);S(EL(250+72*k,y+2,30,30),'#FFFFFF',8)});
+ if(o.foot)tx(o.foot,0,-430+H+50,fit(o.foot,740,48),'#D8343A',0)});
