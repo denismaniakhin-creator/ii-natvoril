@@ -900,3 +900,41 @@ INS.weigh=(o,T,t)=>cardIn(t,620,-.015,()=>{const k=ez((t-.45)/.7),v=Math.round(o
  for(let i=0;i<=20;i++){const a=-2.2+i*.22,r=i%5?290:268;S(P(`M${Math.sin(a)*r} ${-110-Math.cos(a)*r}L${Math.sin(a)*312} ${-110-Math.cos(a)*312}`),null,i%5?7:13,i>14?'#D8343A':INK)}
  at(0,-110,1,1.62-.05*k+Math.sin(T*9)*.02*(1-k*.5),()=>{S(P('M-14 40L0 -262L14 40Z'),'#D8343A',9);S(EL(0,0,34,34),'#2B2735',8)});
  S(RR(-262+sh,20,524,150,22),'#15131B',11);tx(fmt(v)+' КГ',sh,126,fit(fmt(v)+' КГ',450,96),'#FF5A4B',0);tx(o.title||'',0,-528,fit(o.title||' ',800,74),'#FFD35A',20);if(o.foot)at(0,410,spring(t-1.0)||.01,0,()=>tx(o.foot,0,0,fit(o.foot,740,56),'#FFFDF4',0))});
+
+// ---------- серия 28: «кот матерится», а это пищит слуховой аппарат. Слово в [скобках] запикивается (engine/voice.py)
+const bleepAt=T=>(D.bleeps||[]).some(b=>T>=b[0]&&T<b[1]);
+// чёрная плашка на рту говорящего; текст не зеркальный при любом повороте героя
+function censor(x,y,s){const a=g.getTransform().a<0?-1:1;at(x,y,s,0,()=>{g.scale(a,1);const w=1+.04*Math.sin(TT*60);S(RR(-176*w,-50,352*w,100,12),'#15131B',12,'#FFFFFF');tx('ПИ-И-ИП',0,21,58,'#FFFFFF',0)})}
+// слуховой аппарат за ухом: лампочка вспыхивает ровно тогда, когда «матерятся» (улика с первого кадра). "aid":1 в mv сцены, "aid":2 новая батарейка
+function aidDev(T){const a=g.getTransform().a<0?-1:1;g.save();g.scale(a,1);S(P('M160 24Q146 2 164 -26'),null,20);S(P('M160 24Q146 2 164 -26'),null,9,'#CFE9F7');const p=P('M158 -30Q184 -74 218 -44Q242 -4 218 44Q204 60 194 42Q208 4 192 -20Q180 -34 168 -20Z');S(p,'#4C7FC4',9);S(P('M178 -40Q200 -48 212 -24'),null,7,'rgba(255,255,255,.65)');
+ const on=AID==2?1:BLP?1.5:.55+.45*Math.sin(T*7),c=AID==2?'75,208,106':'255,48,38';if(on>.6)soft(214,8,34*on,34*on,`rgba(${c},.45)`);S(EL(214,8,11+3*on,11+3*on),AID==2?'#4BD06A':on>.6?'#FF3B30':'#8E2A2A',6);g.restore()}
+{const f=actor;actor=(z,k,T,m)=>{const b=BLP;if(b&&z.w==k)BLP=2;AID=k=='T'?(z.pr.aid||0):0;GAG=k=='B'?(z.pr.gag||0):0;f(z,k,T,m);AID=0;GAG=0;BLP=b}}
+{const f=draw2;draw2=T=>{BLP=bleepAt(T)?1:0;f(T);BLP=0}}
+ITEM.wurst=(x,y)=>wurst(x+10,y-20,1.15,.12);
+// банка для штрафов за мат
+ITEM.swear=(x,y)=>at(x+16,y-60,1.08,.04,()=>{S(RR(-92,-108,184,226,34),'rgba(207,233,247,.85)',11);[[-40,70,.3],[26,78,-.2],[-6,44,.1],[40,34,.5]].forEach(q=>at(q[0],q[1],1,q[2],()=>{S(RR(-44,-22,88,44,6),'#8CC98A',6);S(EL(0,0,13,13),'#D6F0C8',4)}));S(RR(-100,-138,200,46,12),'#E2574C',10);S(RR(-34,-124,68,14,7),'#2A1A22',0);S(RR(-84,-66,168,96,10),'#FFFDF4',9);tx('ЗА МАТ',0,-24,fit('ЗА МАТ',142,36),'#D8343A',0);tx('100 руб.',0,14,30,INK,0);S(P('M-72 -96L-72 -20'),null,9,'rgba(255,255,255,.8)')});
+// салатница: "table":["salad"] с оливье, предмет salad0 пустая
+function salad(full){S(P('M-134 -70L134 -70Q124 4 66 16L-66 16Q-124 4 -134 -70Z'),'#BFE3F4',10);if(full){S(P('M-126 -70Q-104 -146 0 -152Q104 -146 126 -70Q0 -48 -126 -70Z'),'#F7F1DC',9);[[-70,-92,'#7DBB3C'],[-34,-122,'#F08A3C'],[6,-96,'#7DBB3C'],[40,-128,'#7DBB3C'],[74,-94,'#F08A3C'],[-8,-134,'#F2A6B4'],[-94,-78,'#F2A6B4'],[34,-82,'#F2A6B4']].forEach(q=>S(EL(q[0],q[1],11,11),q[2],5));S(P('M-6 -150Q-40 -196 -4 -200Q16 -196 0 -150Q40 -190 48 -166Q46 -146 0 -150Z'),'#5FA35A',7)}else{S(P('M-126 -70Q0 -46 126 -70Q0 -96 -126 -70Z'),'#E4F4FB',7);[[-30,-68,'#7DBB3C'],[44,-66,'#F7F1DC']].forEach(q=>S(EL(q[0],q[1],9,7),q[2],4))}S(P('M-104 -40Q-96 -14 -70 -4'),null,9,'rgba(255,255,255,.85)')}
+{const f=table;table=(x,T,it,...r)=>{const A=Array.isArray(it)?it:null;f(x,T,A?A.filter(k=>k!='salad'&&k!='salad0'):it,...r);[['salad',150,1],['salad0',-30,0]].forEach(q=>{if(A&&A.includes(q[0]))at(x+q[1],1194,.86,0,()=>{soft(4,12,130,18,'rgba(60,20,70,.22)');salad(q[2])})})}}
+ITEM.salad0=(x,y)=>at(x+14,y-34,1.05,.16,()=>salad(0));
+// ухо крупно: {"t":"aid","title":"СЛУХОВОЙ АППАРАТ","sub":"выдан после ракеты"}, лампочка мигает под звук "sfx":"lowbat"; реплика от 1,8 с
+FULL.aid=1;INS.aid=(o,T,t)=>{g.fillStyle=grad(0,0,1080,1920,[[0,'#FFD98A'],[1,'#F29A4A']]);g.fillRect(0,0,1080,1920);g.save();g.translate(700,860);for(let i=0;i<16;i++){g.rotate(TAU/16);g.fillStyle='rgba(255,255,255,.18)';g.fill(P('M0 0L-150 -1900L150 -1900Z'))}g.restore();
+ const zm=1+.05*t,bp=[.12,.52,.92,1.32].some(q=>t>=q&&t<q+.2);at(540,880,zm,Math.sin(T*2)*.01,()=>{
+  // щека, висок и седина
+  const f=P('M-620 -900L60 -900Q190 -560 150 -300Q250 60 130 420Q60 760 -120 1060L-620 1100Z');S(f,'#EDB184',16);hatch(f,()=>{g.fillStyle='rgba(110,35,60,.15)';g.fill(P('M20 -900L260 -900L260 1100L-160 1100Q120 500 20 -900Z'));g.fillStyle='rgba(225,80,80,.22)';g.beginPath();g.ellipse(-360,210,150,110,0,0,TAU);g.fill()});
+  S(P('M-330 -900Q-120 -760 -60 -560Q40 -640 30 -480Q110 -520 90 -360Q170 -380 130 -230Q70 -300 20 -290Q30 -390 -50 -380Q-40 -500 -130 -480Q-120 -640 -260 -660Z'),'#D9D7DE',14);
+  const e=P('M40 -230Q150 -330 270 -230Q360 -120 300 60Q270 150 190 220Q110 270 60 200Q20 130 40 30Z');S(e,'#F2BE96',16);S(P('M98 -150Q190 -230 246 -140Q290 -40 226 60Q180 120 150 160M120 -40Q180 -110 206 -30Q206 50 134 70'),null,13,'#B9734E');S(EL(128,20,26,34),'#7A3E32',9);
+  // сам аппарат
+  S(P('M128 14Q90 -90 120 -220'),null,40);S(P('M128 14Q90 -90 120 -220'),null,24,'#CFE9F7');const p=P('M104 -214Q190 -400 350 -262Q450 -110 350 100Q300 176 256 100Q322 -70 250 -184Q190 -262 138 -186Z');S(p,'#4C7FC4',16);hatch(p,()=>{g.fillStyle='rgba(255,255,255,.28)';g.fill(P('M120 -230Q200 -390 330 -270L300 -240Q210 -330 140 -200Z'))});S(p,null,16);
+  soft(356,-70,bp?150:64,bp?150:64,`rgba(255,48,38,${bp?.55:.22})`);S(EL(356,-70,bp?52:40,bp?52:40),bp?'#FF3B30':'#A3282A',13);S(EL(344,-84,12,12),'rgba(255,255,255,.8)',0);
+  if(bp)[1,2,3].forEach(i=>S(P(`M${392+i*36} ${-70-i*46}Q${430+i*48} -70 ${392+i*36} ${-70+i*46}`),null,20,'#FF3B30'))});
+ at(250,470,spring(t-.15)||.01,-.05,()=>{S(RR(-190,-92,360,184,26),'#FFFDF4',14);S(RR(170,-40,34,80,10),'#2B2735',9);S(RR(-166,-68,44,136,10),Math.sin(T*16)>-.2?'#FF3B30':'#F7B3AE',6);tx('1%',40,42,118,'#D8343A',0)});
+ at(540,1205,spring(t-.35)||.01,-.025,()=>{S(RR(-440,-104,880,210,30),'#2B2735',14);tx(o.title,0,-14,fit(o.title,790,82),'#FFD35A',0);tx(o.sub||'',0,66,fit(o.sub||' ',760,52),'#FFFDF4',0)})};
+// та же сцена ещё раз, но без писка: {"t":"replay","of":0,"word":"ЗОЛОТО!","text":"БЕЗ ПИСКА"}; of это номер реплики по порядку с нуля, текст и эмоция реплики те же
+INS.replay=()=>{};{const base=draw2;draw2=function(T){const z=SEG.find(q=>T>=q.s&&T<q.end)||SEG[SEG.length-1],I=z.ins;if(!I||I.t!='replay')return base(T);
+ const q=SEG.filter(v=>v.w)[I.of],t=T-z.s,o0=q.s+(q==SEG[0]?.2:0),b=(D.bleeps||[]).find(v=>v[0]>=q.s&&v[0]<q.end),B=D.bleeps,C=D.caps,TI=D.title,E=D.env,tt=Math.min(o0+t,q.end-.03);D.bleeps=[];D.caps=[];D.title='';D.env=E.slice(Math.round((T-tt)*30));PLAIN=1;base(tt);PLAIN=0;D.env=E;D.bleeps=B;D.caps=C;D.title=TI;g.setTransform(1,0,0,1,0,0);
+ g.save();g.globalCompositeOperation='soft-light';g.fillStyle='rgba(255,196,110,.55)';g.fillRect(0,0,1080,1920);g.restore();const vg=g.createRadialGradient(540,860,520,540,900,1200);vg.addColorStop(0,'rgba(120,50,10,0)');vg.addColorStop(1,'rgba(120,50,10,.42)');g.fillStyle=vg;g.fillRect(0,0,1080,1920);
+ if(t<.22)for(let i=0;i<7;i++){const y=(i*331+T*2300)%1920;g.fillStyle=i%2?'rgba(255,255,255,.40)':'rgba(20,10,40,.40)';g.fillRect(0,y,1080,14+i*7)}
+ at(540,236,spring(t-.02)||.01,-.03,()=>{const s=I.text||'БЕЗ ПИСКА',f=fit(s,620,78);g.font=`900 ${f}px U`;const w=g.measureText(s).width;S(RR(-w/2-104,-76,w+154,150,26),'#3FA37C',12);S(P('M-14 -26L-42 0L-14 26M14 -26L-14 0L14 26'.replace(/(-?\d+) (-?\d+)/g,(_,a,c)=>(+a-w/2-44)+' '+c)),null,14,'#FFFFFF');tx(s,24,f*.36,f,'#FFFFFF')});
+ const u=b?t-(b[0]-o0):t-.8;if(u>0)at(540,1240,spring(u)||.01,-.05+.01*Math.sin(T*5),()=>{const f=fit(I.word,790,180);for(let i=0;i<8;i++){const a=i*TAU/8+T*.7;at(Math.cos(a)*430,Math.sin(a)*150-50,.6+.2*Math.sin(T*6+i),a,()=>S(P('M0 -34L9 -9L34 0L9 9L0 34L-9 9L-34 0L-9 -9Z'),'#FFE14D',6))}tx(I.word,0,0,f,'#FFE14D',36)});
+ const cc=D.caps.find(v=>T>=v[0]&&T<v[1]);if(cc&&!(u>0)){const f=fit(cc[2],860,64);at(520,1430,1,0,()=>tx(cc[2],0,0,f,'#FFDD78',18))}}}

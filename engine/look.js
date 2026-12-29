@@ -1,5 +1,5 @@
 // Рисовка v3: тонкий контур, объём, руки с локтями и пальцами, игра, свет. Подключается после stage.js и заменяет старые функции.
-let LW=.7;const INK='#2A1A22';
+let LW=.7;const INK='#2A1A22';let BLP=0,AID=0,GAG=0; // BLP идёт писк (2 у того, кто говорит), AID слуховой аппарат (1 красный, 2 зелёный), GAG сосиска во рту у кота
 S=function(p,f,w=10,st=INK){if(f){g.fillStyle=f;g.fill(p)}if(w){g.lineWidth=w*LW;g.strokeStyle=st==O?INK:st;g.lineJoin='round';g.lineCap='round';g.stroke(p)}};
 limb=function(d,w,f){const p=P(d);g.lineCap='round';g.lineJoin='round';g.lineWidth=w+16*LW;g.strokeStyle=INK;g.stroke(p);g.lineWidth=w;g.strokeStyle=f;g.stroke(p)};
 const mix=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=h(a),y=h(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
@@ -86,6 +86,7 @@ function head(o,T,sk,m,e,bob){const sq=o.pop?1+.10*Math.exp(-6*o.pop)*Math.cos(2
  if(e=='shock')for(let i=0;i<3;i++){const k=(T*1.1+i*.34)%1;S(P(`M${184+i*22} ${-130+k*120+i*12}q-13 22 0 30q13 -8 0 -30Z`),'#9BD6F7',5)}
  if(e=='angry'&&!bl)at(120,-150,1+.12*Math.sin(T*14),0,()=>S(P('M-22 -8Q-6 -6 -8 -22M8 -22Q6 -6 22 -8M22 8Q6 6 8 22M-8 22Q-6 6 -22 8'),null,9,'#D6413C'));
  if(o.cry)[-1,1].forEach(q=>{const k=(T*1.3+q)%1;S(P(`M${q*70-12} 34Q${q*78} ${90+k*20} ${q*92} 170L${q*92+20} 160Q${q*96} 80 ${q*70+16} 30Z`),'#9BD6F7',5)});
+ if(AID)aidDev(T);if(BLP==2)censor(0,128,1);
  g.restore()}
 const CATHAT={}; // головные уборы кота, см. show.js
 // ---------- кот Борис (начало координат: низ, ступни на 0)
@@ -114,7 +115,8 @@ cat=function(o){const T=o.T,m=o.mouth||0,e=o.emo,F=o.F&&o.F!='#34303F'?o.F:'#3A3
   else S(P(e=='smug'?'M-34 88Q-8 100 0 76Q18 108 62 66':e=='angry'?'M-36 96Q0 70 36 96':'M-44 78Q-22 104 0 76Q22 104 44 78'),null,8);
   if(o.dog&&m<=.1&&e=='happy')S(P(`M-4 92Q-10 ${146+Math.sin(T*9)*6} 22 ${148+Math.sin(T*9)*6}Q50 ${144+Math.sin(T*9)*6} 42 92Z`),'#EC7488',8);
   const wh=Math.sin(T*3)*3;if(!o.dog)[-1,1].forEach(k=>S(P(`M${k*104} 56Q${k*170} ${40+wh} ${k*236} ${34+wh}M${k*106} 74Q${k*170} ${74+wh} ${k*240} ${82+wh}M${k*102} 92Q${k*160} ${104+wh} ${k*226} ${122+wh}`),null,4.5,'#FFF8EA'));
-  if(e=='shock')for(let i=0;i<2;i++){const k=(T*1.2+i*.5)%1;S(P(`M${206+i*22} ${-110+k*110}q-13 22 0 30q13 -8 0 -30Z`),'#9BD6F7',5)}})};
+  if(e=='shock')for(let i=0;i<2;i++){const k=(T*1.2+i*.5)%1;S(P(`M${206+i*22} ${-110+k*110}q-13 22 0 30q13 -8 0 -30Z`),'#9BD6F7',5)}
+  if(GAG)wurst(0,100+Math.sin(T*9)*2,1.42,.03);if(BLP==2)censor(0,102,1.08)})};
 LOOK.Z={hair:'bun',hc:'#8E86A6',vest:0,shirt:'#6B4A8E',sleeve:'#6B4A8E',cuff:'#E9C46A',belt:'#E9C46A',dots:'#8A68B0',pants:'#4A3A5E',shoe:'#7A2E3A',brow:'#6A6080',lash:1,lips:'#A3283A',ear:'#E9C46A',iris:'#3E7A5C',lid:'#B59AD6',glass:1};Object.assign(LOOK.T,{watch:1,pants:'#46618F',shoe:'#A65A48'});Object.assign(LOOK.A,{sleeve:'#4E7C6B',cuff:'#7FB09C',iris:'#3E7A5C',lid:'#D99A6C'});Object.assign(LOOK.L,{sleeve:'#C24E7C',shirt:'#C24E7C',dots:'#F7D3E0',belt:'#8C2F58',cuff:'#F7D3E0',shoe:'#F391B4',fluff:1,lash:1,lips:'#C2304A',ear:'#F2B25A',iris:'#3B6E9E',lid:'#8FB7D9',pants:'#E3A07A'});
 const RED='#D8343A',COAT={vest:0,shirt:RED,sleeve:RED,cuff:'#FFF8F0',fur:1,belt:'#3A2430',hat:1};const WEAR={santa:COAT,courier:{vest:0,shirt:'#F2B43C',sleeve:'#F2B43C',cuff:'#3A2430',cap:1}};CATS.D={F:'#C08147',F2:'#D9A268',dog:1};
 LOOK.S={...COAT,hair:'none',beard:1,stache:'#FFFAF2',brow:'#FFFFFF',pants:'#B0262E',shoe:'#3A2C38',iris:'#3B7FB0',lid:'#E9A98A',skin:'#F3BC93'};

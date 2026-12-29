@@ -199,6 +199,9 @@ for z in D.get('segs',[]):
             q_=.18+j*.05+.02*rng.random();f0_=900+700*rng.random();x=T(.22);add(s+q_,(np.sin(2*np.pi*f0_*x)+.6*np.sin(2*np.pi*f0_*2.37*x)+.3*np.sin(2*np.pi*f0_*3.9*x))*np.exp(-26*x),.17);add(s+q_,thudk(),.22)
     if z.get('sfx')=='sneeze': # чих за люком: вдох и «пчхи»
         x=T(.32);add(s+.02,np.convolve(rng.standard_normal(len(x)),np.ones(6)/6,'same')*(x/.32)**2,.55);x=T(.34);add(s+.40,(np.diff(rng.standard_normal(len(x)+1))*.8+np.tanh(3*np.sin(2*np.pi*(330-420*x)*x))*.35)*np.exp(-11*x),1.0);add(s+.42,thud(1.3));add(s+.62,thud(1.0))
+    if z.get('sfx')=='lowbat': # слуховой аппарат пищит: тот же тон, что и «мат»
+        for q_ in(.12,.52,.92,1.32): x=T(.2);add(s+q_,np.sin(2*np.pi*1000*x)*np.minimum(1,x*120)*np.minimum(1,(.2-x)*120),.20)
+    if z.get('sfx')=='newbat': add(s+.05,np.sin(2*np.pi*1900*T(.05))*np.exp(-60*T(.05)),.5);add(s+.07,thud(.5));[add(s+.30+j*.13,piz(f_,.8),.5) for j,f_ in enumerate((784,1046.5,1318.5))]
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
