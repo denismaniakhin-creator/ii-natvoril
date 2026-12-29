@@ -7,7 +7,7 @@ def piz(f,d=.32):
     t=T(d);return sum(np.sin(2*np.pi*f*k*t)*np.exp(-(9+5*k)*t)/k for k in(1,2,3,4))*np.minimum(1,t*600)
 sc=[(z['s'],z['scene']) for z in D.get('segs',[]) if z.get('scene')]
 def day(t):
-    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha','road','cabin','gate')
+    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha','road','cabin','gate','room','balk')
 mel=[0,None,3,None,7,6,3,None,0,None,-2,None,3,2,-5,None];mel2=[5,None,8,None,12,11,8,None,7,None,5,3,2,None,-1,None];bs=[0,7,0,7,5,0,7,-5]
 q=.25;n=0;t=0
 while t<D['end']-.6:
