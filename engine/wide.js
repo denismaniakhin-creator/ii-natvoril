@@ -29,7 +29,7 @@ if(location.hash=='#wide'){
  {let s=INS.think.toString();[['Math.max(330,Math.min(750,','Math.max(330,Math.min(1590,'],['(q[0]>540?-150:150)','(q[0]>960?-430:430)'],['Math.max(330,up-170)','Math.max(215,up-170)']].forEach(r=>{if(!s.includes(r[0]))console.error('think: нет '+r[0]);s=s.replace(r[0],r[1])});INS.think=eval('('+s+')')}
  {let s=INS.label.toString();[['M-200 -300L1300 -300L1300 2300L-200 2300Z','M-1500 -900L2600 -900L2600 2900L-1500 2900Z'],['M-200 ${i*260}L1300 ${i*260+90}','M-1500 ${i*260-78}L2600 ${i*260+168}']].forEach(r=>{if(!s.includes(r[0]))console.error('label: нет '+r[0]);s=s.replace(r[0],r[1])});INS.label=eval('('+s+')')} // полосы носка на всю ширину
  // куда ставить вертикальную вставку: масштаб и какая её точка попадает в центр экрана
- const FIT={mug:[.92,930],calc:[.72,790],receipt:[.80,790],chat:[.74,800],wanted:[.74,770],cctv:0,hero:0,think:0,news:[.70,745],push:[.85,560],munch:[.70,860]},card=(t,f)=>{const m=FIT[t]===undefined?[.80,745]:FIT[t];g.save();if(m){g.translate(960,540);g.scale(m[0],m[0]);g.translate(-540,-m[1])}f();g.restore()};
+ const FIT={aid:[.62,800],mug:[.92,930],calc:[.72,790],receipt:[.80,790],chat:[.74,800],wanted:[.74,770],cctv:0,hero:0,think:0,news:[.70,745],push:[.85,560],munch:[.70,860]},card=(t,f)=>{const m=FIT[t]===undefined?[.80,745]:FIT[t];g.save();if(m){g.translate(960,540);g.scale(m[0],m[0]);g.translate(-540,-m[1])}f();g.restore()};
  const say=(s,w,k=1)=>{const f=fit(s,1500,58);at(960,1016,k,0,()=>tx(s,0,0,f,COL[w]||'#fff',18))};
  const scene=(z,T,t,m)=>{const cam=camW(z,T),[cx,cy,zm]=cam,L=LOC[z.loc],e=EXT(z.loc);CAM=[cx,cy,zm];let hx=0,hy=0;if((z.cam||'')[1]=='2'&&t<.35||(z.sfx=='door'||z.sfx=='slam')&&t<.5){const p=Math.exp(-7*t)*13;hx=Math.sin(T*70)*p;hy=Math.cos(T*83)*p}else if(z.pr.drill){hx=Math.sin(T*91)*6*z.pr.drill;hy=Math.cos(T*77)*8*z.pr.drill}
   g.save();g.translate(960+hx,540+hy);g.scale(zm,zm);if(L.tilt)g.rotate(L.tilt(T,z.pr));g.translate(-cx,-cy);const bi=loc(z.loc);
@@ -41,7 +41,7 @@ if(location.hash=='#wide'){
   dark(z.loc,T);const G=LG[z.loc][0];g.save();g.globalCompositeOperation='multiply';g.drawImage(G,1,0,1,G.height,-1400,0,1400,1920);g.drawImage(G,G.width-2,0,1,G.height,L.w,0,1400,1920);g.restore();
   if(z.pr.night){nightOv(z,T,L.w);g.fillStyle='rgba(7,9,46,.76)';g.fillRect(-1400,-900,1400,3720);const nx=Math.min(L.w,1504);g.fillRect(nx,-900,L.w-nx+1400,3720)}g.restore();
   const vg=g.createRadialGradient(960,520,560,960,520,1250);vg.addColorStop(0,'rgba(40,10,50,0)');vg.addColorStop(1,'rgba(40,10,50,.34)');g.fillStyle=vg;g.fillRect(0,0,VW,VH)};
- const shot=(T,plain)=>{let i=0;while(i<SEG.length-1&&SEG[i].end<=T)i++;const z=SEG[i],t=Math.max(0,T-z.s),d=z.end-z.s,m=z.w&&T<z.e?(D.env[Math.round(T*30)]||0):0;g.setTransform(1,0,0,1,0,0);const I=z.ins&&typeof z.ins=='object'?z.ins:null,rw=I&&I.t=='rewind';
+ const shot=(T,plain)=>{let i=0;while(i<SEG.length-1&&SEG[i].end<=T)i++;const z=SEG[i],t=Math.max(0,T-z.s),d=z.end-z.s,m=z.w&&T<z.e?(D.env[Math.round(T*30)]||0):0;g.setTransform(1,0,0,1,0,0);const I=z.ins&&typeof z.ins=='object'?z.ins:null,rw=I&&(I.t=='rewind'||I.t=='replay');BLP=bleepAt(T)?1:0;
   if(!(I&&FULL[I.t]))scene(z,T,t,m);
   if(z.pr.recap){g.save();g.globalCompositeOperation='saturation';g.globalAlpha=.6;g.fillStyle='#808080';g.fillRect(0,0,VW,VH);g.globalAlpha=1;g.globalCompositeOperation='multiply';g.fillStyle='#FFE3BE';g.fillRect(0,0,VW,VH);g.restore();at(330,92,1,-.02,()=>{S(RR(-270,-46,540,92,20),'#FFF6E3',10);tx('В ПРОШЛОЙ СЕРИИ',0,16,fit('В ПРОШЛОЙ СЕРИИ',470,60),INK)})}
   if(I&&!rw){if(!FULL[I.t]&&!OVER[I.t])blurBg(ez((t+(I.t0||0))/.18));card(I.t,()=>INS[I.t]&&INS[I.t](I,T,t,d,z));g.setTransform(1,0,0,1,0,0)}
@@ -55,7 +55,12 @@ if(location.hash=='#wide'){
  // перемотка: "card":[x,y] вместо "world", если улика напечатана на вставке;
  // "scene" это номер сцены по порядку (или свойство сцены, по которому её найти), "at" время от её начала
  const heads=SEG.filter(z=>z.scene);
- draw2=T=>{const z=SEG.find(q=>T>=q.s&&T<q.end)||SEG[SEG.length-1],I=z.ins;if(!I||I.t!='rewind')return shot(T);
+ // повтор без писка в широком кадре: "of" считается по репликам фильма, а не короткой серии
+ const again=(T,z,I)=>{const q=SEG.filter(v=>v.w)[I.of],t=T-z.s,o0=q.s+(q==SEG[0]?.2:0),b=(D.bleeps||[]).find(v=>v[0]>=q.s&&v[0]<q.end),B=D.bleeps,E=D.env,tt=Math.min(o0+t,q.end-.03);D.bleeps=[];D.env=E.slice(Math.round((T-tt)*30));shot(tt,1);D.env=E;D.bleeps=B;g.setTransform(1,0,0,1,0,0);
+  g.save();g.globalCompositeOperation='soft-light';g.fillStyle='rgba(255,196,110,.55)';g.fillRect(0,0,VW,VH);g.restore();if(t<.22)for(let i=0;i<5;i++){const y=(i*331+T*2300)%VH;g.fillStyle=i%2?'rgba(255,255,255,.40)':'rgba(20,10,40,.40)';g.fillRect(0,y,VW,14+i*7)}
+  at(1490,96,spring(t-.02)||.01,.02,()=>{const s=I.text||'БЕЗ ПИСКА',f=fit(s,600,66);g.font=`900 ${f}px U`;const w=g.measureText(s).width;S(RR(-w/2-50,-70,w+100,140,26),'#3FA37C',12);tx(s,0,f*.36,f,'#FFFFFF')});
+  const u=b?t-(b[0]-o0):t-.8;if(u>0)at(960,930,spring(u)||.01,-.03,()=>tx(I.word,0,0,fit(I.word,1300,170),'#FFE14D',34));else{const cc=D.caps.find(v=>T>=v[0]&&T<v[1]);if(cc)say(cc[2],z.w)}};
+ draw2=T=>{const z=SEG.find(q=>T>=q.s&&T<q.end)||SEG[SEG.length-1],I=z.ins;if(I&&I.t=='replay')return again(T,z,I);if(!I||I.t!='rewind')return shot(T);
   const t=T-z.s,R=I.dur||.6,k=ez(t/R),h=typeof I.scene=='number'?heads[I.scene]:heads.filter(q=>q.s<z.s&&(q.loc==I.scene||q.pr[I.scene]!=null))[0],A=(h?h.s:0)+I.at,W=I.world,u=ez((t-R)/.4);
   if(k>=1&&W)ZOOM=[W[0],W[1],W[2],u];shot(k<1?(z.s-.04)+(A-(z.s-.04))*k:A+Math.min(.10,(t-R)*.05),1);ZOOM=null;g.setTransform(1,0,0,1,0,0);
   if(k<1){for(let i=0;i<5;i++){const y=(i*331+T*2300)%VH;g.fillStyle=i%2?'rgba(255,255,255,.34)':'rgba(20,10,40,.40)';g.fillRect(0,y,VW,14+i*7)}g.fillStyle='rgba(60,40,120,.22)';g.fillRect(0,0,VW,VH);[0,1].forEach(i=>S(P(`M${1040-i*160} 430L${880-i*160} 540L${1040-i*160} 650Z`),'#FFFFFF',14))}
