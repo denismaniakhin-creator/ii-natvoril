@@ -140,6 +140,10 @@ for i,l in enumerate(D['lines']):
             [add(s+1.25+q_,piz(f_,.7),.5) for q_,f_ in((0,784),(.09,988),(.18,1175),(.27,1568))]
         if k=='exhib': # каталог находок: три штампа
             for j in range(len(o.get('rows',[]))): add(s+.30+j*.42,thud(1.0) if 'thud' in globals() else .9*thudk());add(s+.32+j*.42,piz(660*(1+j*.25),.35),.42)
+        if k=='vows': # записки и печать
+            n_=len(o.get('rows',[]))
+            for j in range(n_): add(s+.14+j*.38,.8*thudk(),.8);add(s+.16+j*.38,piz(740*(1+j*.2),.3),.35)
+            add(s+.24+n_*.38,thudk(),1.6)
         if k=='think': add(s,piz(1318,.3),.25);add(s+.12,piz(1760,.35),.22)
 # шаги, прыжки, двери
 def thud(g=1): x=T(.09);return g*(np.sin(2*np.pi*95*x)*np.exp(-38*x)+.3*rng.standard_normal(len(x))*np.exp(-90*x))
@@ -148,7 +152,7 @@ for z in D.get('segs',[]):
     s=z['s']
     if z.get('scene'): P={};x=T(.3);add(s-.06,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.3)**2,.28)
     for k,m_ in (z.get('mv') or {}).items():
-        if k not in 'TBLAMZSDGKRUCFEPI': continue
+        if k not in 'TBLAMZSDGKRUCFEPIJ': continue
         old=P.get(k,{'x':m_.get('from',m_.get('x',0)),'y':0});a=m_.get('from',old['x']);b=m_.get('x',a);y=m_.get('y',0 if 'x' in m_ else old['y'])
         run=m_.get('run');sp=900 if run else 480 if k in 'BMD' else 430;d=min(abs(b-a)/sp,z['end']-s);st=.185 if run else .3;n=0
         while n*st<d: add(s+n*st,thud(.16 if k in 'BMD' else .28));n+=1
