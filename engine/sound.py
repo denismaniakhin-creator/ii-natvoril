@@ -203,6 +203,19 @@ for z in D.get('segs',[]):
         for q_ in(.12,.52,.92,1.32): x=T(.2);add(s+q_,np.sin(2*np.pi*1000*x)*np.minimum(1,x*120)*np.minimum(1,(.2-x)*120),.20)
     if z.get('sfx')=='newbat': add(s+.05,np.sin(2*np.pi*1900*T(.05))*np.exp(-60*T(.05)),.5);add(s+.07,thud(.5));[add(s+.30+j*.13,piz(f_,.8),.5) for j,f_ in enumerate((784,1046.5,1318.5))]
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
+on=0 # салют далеко за стеклом ("fw":1), тихо
+for z in D.get('segs',[]):
+    q_=z.get('mv') or {}
+    if z.get('scene'): on=0
+    on=q_.get('fw',on)
+    if on and not (isinstance(z.get('ins'),dict) and z['ins']['t']!='rewind'):
+        r=.15
+        while r<z['end']-z['s']-.1: x=T(.5);add(z['s']+r,np.convolve(rng.standard_normal(len(x)),np.ones(40)/40,'same')*np.exp(-9*x)*3+np.sin(2*np.pi*(75-40*x)*x)*np.exp(-10*x)*.6,.13);r+=.55+.3*rng.random()
+for z in D.get('segs',[]): # строки вставки "stuck"
+    o=z.get('ins')
+    if isinstance(o,dict) and o['t']=='stuck':
+        for j in range(len(o.get('rows',[]))): add(z['s']+.18+j*.36,piz(660*(1+j*.2),.3),.42);add(z['s']+.16+j*.36,thud(.8))
+        for j in range(5): add(z['s']+j*.5,np.sin(2*np.pi*1900*T(.03))*np.exp(-90*T(.03)),.35)
 def wr(n,a):
     a=np.clip(a[:N]*.9,-1,1);a[-9000:]*=np.linspace(1,0,9000);w=wave.open(B+'/'+n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype('<i2').tobytes())
 wr('music.wav',mus);wr('fx.wav',fx)
