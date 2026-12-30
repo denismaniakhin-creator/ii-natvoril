@@ -41,6 +41,7 @@ with sync_playwright() as p:
       if(C.bg){const [bx,by]=C.sun||[960,520];g.globalAlpha=.86;g.fillStyle=grad(0,0,1920,1080,[[0,C.bg[0]],[1,C.bg[1]]]);g.fillRect(0,0,1920,1080);g.globalAlpha=1;g.save();g.translate(bx,by);for(let i=0;i<16;i++){g.rotate(TAU/16);g.fillStyle='rgba(255,255,255,.17)';g.fill(P('M0 0L-150 -1700L150 -1700Z'))}g.restore()}
       const glow=(w,f)=>{g.save();g.shadowColor='#FFFFFF';g.shadowBlur=46;f();g.restore()};
       C.who.forEach(w=>at(w.x,w.y,w.s,w.r||0,()=>{const q={T,emo:w.emo||'shock',mouth:w.mouth??.85,look:w.look??0,la:w.la??.6,ra:w.ra??.6,pop:9};CATS[w.k]?cat({...q,...CATS[w.k]}):man({...q,...LOOK[w.k],...WEAR[w.wear]})}));
+      (C.front||[]).forEach(q=>eval(q));
       if(C.circle){const [x,y,a1,b1]=C.circle;S(EL(x,y,a1,b1),null,38,'#FFFFFF');S(EL(x,y,a1,b1),null,24,'#FF2A2A')}
       if(C.arrow){const [x1,y1,x2,y2]=C.arrow,r=Math.atan2(y2-y1,x2-x1),l=Math.hypot(x2-x1,y2-y1);at(x1,y1,1,r,()=>{const q=P(`M0 -30Q${l*.45} -70 ${l-100} -34L${l-112} -92L${l} 0L${l-112} 92L${l-100} 34Q${l*.45} 0 0 30Z`);S(q,null,40,'#FFFFFF');S(q,'#FF2A2A',12)})}
       if(C.badge){const b=C.badge;at(b.x,b.y,b.s||1,b.r??.1,()=>{let d='';for(let i=0;i<32;i++){const q=i*TAU/32,k=i%2?1:.86;d+=(i?'L':'M')+Math.cos(q)*250*k+' '+Math.sin(q)*170*k}S(P(d+'Z'),b.c||'#FF2A2A',14);b.text.forEach((v,i)=>tx(v,0,(i-(b.text.length-1)/2)*84+30,fit(v,340,b.text.length>1?84:120),i%2?'#FFE14D':'#FFFFFF',16))})}
