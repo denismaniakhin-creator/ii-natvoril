@@ -17,7 +17,7 @@ with sync_playwright() as p:
         s.save(R+'/build/sheet.jpg',quality=88);print(n,er[:3])
     else:
         # обложка (поле "cover" в файле серии) встаёт последними кадрами ролика: TikTok берёт обложку только из кадров видео (thumbnailOffset)
-        src=pg.evaluate('D.src||""');cov=None;CF=12
+        src=pg.evaluate('D.src||""');cov=None;CF=4 if pg.evaluate('D.fmt')=='mini' else 12 # в мини обложка мелькает 0,13 с, иначе она рвёт повтор
         if src and os.path.exists(R+'/'+src):
             import json;J=json.load(open(R+'/'+src));film=J.get('format')=='film'
             if 'cover9' in J or ('cover' in J and not film):

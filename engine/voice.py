@@ -85,7 +85,7 @@ for it in ep['lines']:
     for c,k in zip(ch,W): e=t+du*k/sum(W);caps.append([round(t,3),round(e,3),' '.join(c)]);t=e
     ins=xi or cam if xi or cam in('paper','deal','bowl','vote','lift0','lift','arkady','arkady0') else None
     z.update(w=w,emo=emo,cam=cam,ins=ins,sfx=xf,mv=mg(mv0,x4),s=round(T,3),e=round(T+du,3));G.append(z);T+=du+wt+.16+(.25 if cam.endswith('2') else 0)
-END=round(T+1.1,2)
+END=round(T+(.05 if ep.get('format')=='mini' else 1.1),2) # мини обрывается сразу, чтобы повтор начинался без паузы
 for i in range(len(G)): G[i]['end']=G[i+1]['s'] if i+1<len(G) else END
 G[0]['s']=0
 A=np.zeros(int((END+1)*SR),np.float32)
@@ -97,5 +97,5 @@ C_=np.tanh(C_*1.3)/1.3 # чистый голос: по нему двигаетс
 w=wave.open(B+'/voice.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(A,-1,1)*32000).astype('<i2').tobytes())
 h=SR//30;env=[round(float(min(1,np.sqrt(np.mean(C_[i*h:(i+1)*h]**2))*4.6)),2) for i in range(int(END*30)+2)]
 lines=[dict(s=z['s'],end=z['end'],shot=('ins:'+z['ins']['t'] if isinstance(z.get('ins'),dict) else z.get('ins') or z['cam'])) for z in G]
-open(B+'/data.js','w').write('const D='+json.dumps(dict(v2=1,src=os.path.relpath(os.path.abspath(sys.argv[1]),R),title=ep['title'],vote=ep['vote'],votepic=ep.get('votepic'),voteemo=ep.get('voteemo'),share=ep.get('share'),end=END,lines=lines,segs=G,caps=caps,env=env,bleeps=BL),ensure_ascii=False))
+open(B+'/data.js','w').write('const D='+json.dumps(dict(v2=1,src=os.path.relpath(os.path.abspath(sys.argv[1]),R),title=ep['title'],fmt=ep.get('format'),vote=ep.get('vote'),votepic=ep.get('votepic'),voteemo=ep.get('voteemo'),share=ep.get('share'),end=END,lines=lines,segs=G,caps=caps,env=env,bleeps=BL),ensure_ascii=False))
 print(END)

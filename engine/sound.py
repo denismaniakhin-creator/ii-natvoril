@@ -206,7 +206,23 @@ for z in D.get('segs',[]):
     if z.get('sfx')=='lowbat': # слуховой аппарат пищит: тот же тон, что и «мат»
         for q_ in(.12,.52,.92,1.32): x=T(.2);add(s+q_,np.sin(2*np.pi*1000*x)*np.minimum(1,x*120)*np.minimum(1,(.2-x)*120),.20)
     if z.get('sfx')=='newbat': add(s+.05,np.sin(2*np.pi*1900*T(.05))*np.exp(-60*T(.05)),.5);add(s+.07,thud(.5));[add(s+.30+j*.13,piz(f_,.8),.5) for j,f_ in enumerate((784,1046.5,1318.5))]
+    if z.get('sfx')=='crash': # полка: скрип, удар, звон, книги
+        x=T(.26);add(s,np.tanh(3*np.sin(2*np.pi*(170*x+260*x*x)+3*np.sin(2*np.pi*17*x)))*np.sin(np.pi*x/.26),.22)
+        x=T(.5);add(s+.60,np.sin(2*np.pi*(105*x-70*x*x))*np.exp(-9*x)+.6*rng.standard_normal(len(x))*np.exp(-26*x),1.5)
+        for j in range(9): x=T(.3);f0_=1700+2300*rng.random();add(s+.60+j*.035+.02*rng.random(),(np.sin(2*np.pi*f0_*x)+.5*np.sin(2*np.pi*f0_*1.61*x))*np.exp(-17*x),.16)
+        for j in range(4): add(s+.52+j*.09,thud(1.1))
+    if z.get('sfx')=='whistle': # свисток тренера
+        for q_,d_ in((.0,.16),(.21,.42)): x=T(d_);add(s+q_,np.sin(2*np.pi*(2350*x)+26*np.sin(2*np.pi*34*x))*np.minimum(1,x*90)*np.minimum(1,(d_-x)*60),.30);add(s+q_,np.diff(rng.standard_normal(len(x)+1))*np.minimum(1,(d_-x)*60),.05)
+    if z.get('sfx')=='tvon': # щелчок пульта и заставка телепередачи
+        add(s,thud(.5));x=T(.35);add(s+.03,np.sin(2*np.pi*(300+1500*x)*x)*np.exp(-9*x),.22);[add(s+.16+q_,piz(f_,.45),.42) for q_,f_ in((0,659),(.11,784),(.22,1046.5),(.36,784),(.47,1318.5))]
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
+for z in D.get('segs',[]): # счётчик на доске «итоги года»: перелистнулся и звякнул
+    q_=z.get('mv') or {}
+    if 'yn' in q_ and not z.get('scene') and q_['yn'] not in(3,4000): add(z['s']+.02,thud(.9));[add(z['s']+.05+j,piz(f_,.6),.60) for j,f_ in((0,1568),(.10,2093))]
+    elif q_.get('yb') and not z.get('scene'): x=T(.22);add(z['s']-.02,np.convolve(rng.standard_normal(len(x)),np.ones(8)/8,'same')*np.sin(np.pi*x/.22)**2,.55);add(z['s']+.12,thud(.6))
+    o=z.get('ins')
+    if isinstance(o,dict) and o['t']=='oath': add(z['s']+.02,thudk(),1.0);[add(z['s']+.14+j,piz(f_,.5),.45) for j,f_ in(((0,1046.5),(.09,1318.5),(.18,1568)) if o.get('year') else ((0,392),(.14,370)))]
+    if isinstance(o,dict) and o['t']=='ask': [add(z['s']+.10+j*.16,piz(660*(1+j*.33),.35),.45) for j in(0,1)]
 on=0 # салют далеко за стеклом ("fw":1), тихо
 for z in D.get('segs',[]):
     q_=z.get('mv') or {}

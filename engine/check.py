@@ -15,6 +15,25 @@ if D['caps'][0][0]>.3: E.append('голос начинается позже 0,3 
 if D['segs'][0]['end']>2.2: E.append('первый кадр дольше 2 с, нужна смена раньше')
 if len(ep['title'].split())>4: E.append('заголовок длиннее 4 слов')
 if 'КОТ' not in ep['title'].upper(): W.append('в заголовке нет кота')
+if ep.get('format')=='mini': # 31.12.2026: 16-26 с, одна шутка, понятна без прошлых серий, вопрос поверх живой сцены, повтор без паузы (README, «Формат мини»)
+    I=[z['ins']['t'] for z in D['segs'] if isinstance(z.get('ins'),dict)]
+    if not 14<=D['end']<=26: E.append(f"длина {D['end']} с, у мини надо 14-26")
+    say=' '.join(l[1] for l in L if isinstance(l,list))
+    if re.search(r'прошл\w+ сери|продолжени|серия|часть',say,re.I): E.append('в мини нельзя упоминать прошлые серии: ролик смотрят люди, которые видят канал впервые')
+    if re.search(r'руб|тысяч[иа]? руб',raw,re.I): W.append('в мини лучше без валюты: 9 из 10 зрителей TikTok в Украине')
+    if len(say.split())>62: E.append(f'слов {len(say.split())}, в мини до 62')
+    full=[t for t in I if t not in('ask','push','think','fan')]
+    if len(full)>2: E.append(f'карточек на весь экран {len(full)}, в мини до 2')
+    if any(z.get('cam')=='vote' or z.get('ins')=='vote' for z in D['segs']): E.append('в мини нет карточки выбора: вопрос ставь вставкой ask поверх живой сцены')
+    if I[-1:]!=['ask']: E.append('последний кадр мини это живая сцена с вопросом зрителю (вставка ask)')
+    for z in D['segs']:
+        if z['end']-z['s']>3.6: E.append(f"кадр {round(z['end']-z['s'],1)} с на {z['s']} с, в мини до 3,6")
+    c=ep.get('cover')
+    if not c: E.append('нет обложки')
+    elif len(c.get('text',[]))!=2 or any(len(t)>16 for t in c['text']): E.append('текст обложки: две строки, каждая до 16 знаков')
+    for x in W: print('внимание:',x)
+    for x in E: print('ОШИБКА:',x)
+    print('мини, длина',D['end'],'слов',len(say.split()),'вставки',I);sys.exit(1 if E else 0)
 short=ep.get('format')=='short' # короткая серия: один вопрос до конца, 30-45 с. С ep14 все серии такие, так Денис решил 24.12.2026
 if int(re.search(r'ep(\d+)',os.path.basename(sys.argv[1])).group(1))>=14 and not short: E.append('с 24.12.2026 серии короткие: добавь "format":"short" и уложись в 30-45 с')
 if short:

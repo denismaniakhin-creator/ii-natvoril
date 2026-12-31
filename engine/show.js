@@ -72,7 +72,7 @@ ITEM.gift=(x,y)=>at(x+6,y-30,.9,.05,()=>{S(RR(-70,-50,140,110,8),'#3FA37C',9);S(
 // ---------- актёр: жесты, реакция, вес
 const GEST=[t=>({la:.62,ra:.62,ol:1,or:1}),t=>({ra:.92,or:1,la:-.1}),t=>({hl:[-150,300],ra:.5,or:1}),t=>({la:.85,ol:1,ra:.1}),t=>({hr:[60,170],la:.35,ol:1}),t=>({la:.45,ra:.8,ol:1,or:1})];
 actor=function(z,k,T,m){const b=z.b[k],q=pos(z,k,T),t=T-z.s,sp=z.w==k&&T<z.e+.12,oth=Object.keys(z.b).filter(j=>j!=k),tgt=sp?oth.map(j=>pos(z,j,T)).sort((u,v)=>Math.abs(u.x-q.x)-Math.abs(v.x-q.x))[0]:z.w&&z.b[z.w]?pos(z,z.w,T):null;
- const face=q.mov?q.dir:b.face||(tgt?Math.sign(tgt.x-q.x)||1:1),emo=z.w==k?z.emo:(b.emo||'calm'),run=b.run,ph=T*(run?17:10.5),po=q.mov?null:b.pose,sit=po=='sit'||po=='table'||po=='drink'&&b.seat,cat_=!!CATS[k];
+ const face=q.mov?q.dir:b.face||(tgt?Math.sign(tgt.x-q.x)||1:1),emo=z.w==k?z.emo:(b.emo||'calm'),run=b.run,ph=T*(run?17:10.5),po=q.mov?null:b.pose,sit=po=='sit'||po=='table'||po=='drink'&&b.seat,cat_=!!CATS[k];HF=face;
  const id=SEG.indexOf(z),G=GEST[(id*7+(cat_?3:k.charCodeAt(0)))%GEST.length](t),on=sp?ez(t/.22):0,beat=Math.sin(T*6.3)*.05+(sp?m*.10:0);
  let o={la:-.05+on*((G.la??0)+beat),ra:on*((G.ra??0)+beat)},tilt=sp?Math.sin(T*2.7)*.025:0,dy=0,dx=0,sx=1,sy=1;if(on>.5){if(G.ol)o.ol=1;if(G.or)o.or=1}
  const L0=[-(195+70*(1-Math.abs(.05))),330],R0=[265,330],mixH=(A,B,e)=>[A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e];
@@ -91,7 +91,7 @@ actor=function(z,k,T,m){const b=z.b[k],q=pos(z,k,T),t=T-z.s,sp=z.w==k&&T<z.e+.12
  const hold=b.hold&&ITEM[b.hold];if(o.eat!=null&&!cat_){const u=o.eat;o.hr=[210-150*u,150-190*u]}
  for(const h of['hl','hr'])if(o[h]==null)delete o[h];
  g.save();g.translate(q.x+dx,FL-q.y+dy);if(q.y<=5||q.mov&&q.y<60){const s=1+dy/160;soft(-dx,8-dy,(cat_?125:175)*s,20*s,'rgba(35,8,40,.30)')}
- if(po=='lie'){g.translate(-90,-60);g.rotate(-Math.PI/2+Math.sin(T*1.4)*.008);if(cat_){g.rotate(Math.PI/2);g.translate(120,30);g.scale(.85,.85);cat({T,...CATS[k],mouth:sp?m:0,emo:z.w==k?emo:(b.emo||'happy'),look:0,la:-.3,ra:-.3})}else{g.scale(.95,.95);man({T,...LOOK[k],mouth:sp?m:0,emo:z.w==k?emo:(b.emo||'sleep'),look:0,noArms:1})}g.restore();return}
+ if(po=='lie'){g.translate(-90,-60);g.rotate(-Math.PI/2+Math.sin(T*1.4)*.008);if(cat_){g.rotate(Math.PI/2);g.translate(120,30);g.scale(.85,.85);cat({T,...CATS[k],mouth:sp?m:0,emo:z.w==k?emo:(b.emo||'happy'),look:0,la:-.3,ra:-.3})}else{g.scale(.95,.95);man({T,...LOOK[k],...(b.wear=='hatp'?WEAR.hatp:0),mouth:sp?m:0,emo:z.w==k?emo:(b.emo||'sleep'),look:0,noArms:1})}g.restore();return}
  if(sit&&b.seat)at(0,0,.8,0,stool);
  g.scale(face*sx,sy);g.rotate(tilt);const lk=sp?.6+.2*Math.sin(T*1.7):z.w&&z.b[z.w]?.8:Math.sin(T*.8+k.charCodeAt(0))*.7;
  if(cat_){g.scale(.86,.86);cat({T,...CATS[k],cw:b.wear,mouth:sp?m:0,emo,look:b.look??lk,...o,legs:q.mov||(!sit&&q.y<5)||po=='dance',walk:q.mov?ph:po=='dance'?T*8:null,run,hold:hold||null})}
@@ -135,7 +135,7 @@ draw2=function(T){let i=0;while(i<SEG.length-1&&SEG[i].end<=T)i++;const z=SEG[i]
  if(z.scene&&t<.3&&T>.5){const p=1-ez(t/.3);g.fillStyle=INK;g.beginPath();g.rect(0,0,1080,1920);g.arc(540,860,Math.max(0,1300*(1-p)),0,TAU,true);g.fill()}
  if(z.label&&!PLAIN&&t<2.2&&T>2.6){const p=spring(t)*(1-cl((t-1.9)/.3));at(540,300,Math.max(.001,p),-.03,()=>{const f=fit(z.label,820,62);g.font=`900 ${f}px U`;const w=g.measureText(z.label).width;S(RR(-w/2-46,-62,w+92,124,24),'#FFD35A',11);tx(z.label,0,f*.36,f,INK)})}
  const v=g.createLinearGradient(0,1240,0,1920);v.addColorStop(0,'rgba(30,8,40,0)');v.addColorStop(1,'rgba(30,8,40,.38)');g.fillStyle=v;g.fillRect(0,1240,1080,680);
- const te=Math.min(2.6,Math.max(1.8,SEG[0].end+.05));if(T<te&&!(I&&FULL[I.t])){const p=T<.1?1:1-out((T-te+.25)/.25),q=D.title.split(' '),h=Math.ceil(q.length/2);[q.slice(0,h).join(' '),q.slice(h).join(' ')].forEach((s,k)=>at(540,196+k*108-(1-p)*500,1,-.02,()=>{const f=fit(s,880,86);tx(s,0,0,f,k?'#FFD35A':'#FFF6E3',22)}))}
+ const te=Math.min(2.6,Math.max(1.8,SEG[0].end+.05));if(D.fmt!='mini'&&T<te&&!(I&&FULL[I.t])){const p=T<.1?1:1-out((T-te+.25)/.25),q=D.title.split(' '),h=Math.ceil(q.length/2);[q.slice(0,h).join(' '),q.slice(h).join(' ')].forEach((s,k)=>at(540,196+k*108-(1-p)*500,1,-.02,()=>{const f=fit(s,880,86);tx(s,0,0,f,k?'#FFD35A':'#FFF6E3',22)}))}
  const cc=D.caps.find(q=>T>=q[0]&&T<q[1]);if(cc){const f=fit(cc[2],860,64),k=.94+.06*out((T-cc[0])/.09);at(520,I&&I.t=='hero'?250:I&&I.t=='sitters'?1530:1430,k,0,()=>tx(cc[2],0,0,f,({B:'#FFDD78',L:'#FFB3D1',A:'#B9EFC0',M:'#FFC08A',Z:'#D9B8FF',S:'#FFB0A0',D:'#A6DCFF',G:'#9FEBDD',I:'#FFC6E8',K:'#FFCF9A',R:'#FFA98F',U:'#A9CBFF',C:'#FFE9C9',E:'#FF9FC0',P:'#B8F5FF'})[z.w]||'#fff',18))}};
 
 // очередь дедов в подъезде: "queue":1 в mv сцены stairs, камера "queue" едет вдоль неё
@@ -1053,3 +1053,66 @@ FULL.vows=1;INS.vows=(o,T,t)=>{g.fillStyle=grad(0,0,0,1920,[[0,'#FFC857'],[1,'#F
  const p=spring(t+.08)||.01;at(540,700,p,Math.sin(T*1.7)*.008,()=>{S(RR(-440,-470,880,1060,26),'#E9DFCB',11);S(RR(-440,-490,880,1050,26),'#FFFDF4',12);S(RR(-440,-490,880,200,26),'#D6413C',12);[-250,250].forEach(x=>S(RR(x-18,-540,36,110,16),'#8C8794',9));tx(o.title,0,-352,fit(o.title,780,92),'#FFF6E3',0);
   (o.rows||[]).forEach((r,i)=>{const u=t-.12-i*.38;if(u<=0)return;const c=['#FFE27A','#BDE7A8','#F9B8CF'][i%3];at((i%2?14:-14),-170+i*216,1+1.1*Math.exp(-12*u),(i%2?.022:-.026),()=>{S(RR(-385,-88,770,176,8),c,10);S(RR(-60,-112,120,40,4),'rgba(255,255,255,.75)',5);tx(r[0],-350,-22,46,'#7A4A58',0,'left');tx(r[1],-350,54,fit(r[1],700,72),INK,0,'left')})});
   const q=(t-.2-(o.rows||[]).length*.38)/.14;if(o.stamp&&q>0)at(20,452,1+1.5*(1-cl(q)),-.05,()=>{g.globalAlpha=cl(q);const f=fit(o.stamp,700,104);S(RR(-400,-92,800,180,22),'rgba(255,253,244,.90)',0);S(RR(-400,-92,800,180,22),null,24,'#D6262B');tx(o.stamp,0,f*.36,f,'#D6262B',0);g.globalAlpha=1})})};
+// ================= ФОРМАТ «МИНИ» (31.12.2026, "format":"mini"): 16-26 с, одна понятная всем шутка, без прошлых серий, без заголовка поверх кадра и без карточки выбора; вопрос 1 или 2 поверх живой сцены
+OVER.ask=1;
+// {"t":"ask","q":"КАК У ВАС?","a":"«ЩАС»","b":"«ПОТОМ»"} две таблички над живыми героями, y считается под интерфейс TikTok
+INS.ask=(o,T,t)=>{const y=o.y||300;if(o.q)at(540,y-96,spring(t+.05)||.01,-.02,()=>{const f=fit(o.q,860,70);tx(o.q,0,0,f,'#FFF6E3',22)});
+ [[o.a,'#1FA98A',-1],[o.b,'#E4463F',1]].forEach((r,i)=>{const p=spring(t-.10-i*.16);if(p<=0)return;at(540+r[2]*(1-p)*900,y+62+i*150,1+.02*Math.sin(T*7+i*2),r[2]*.012,()=>{S(RR(-430,-64,860,130,34),r[1],12);S(EL(-352,0,58,58),'#FFFDF4',11);tx(String(i+1),-352,30,82,INK);tx(r[0],64,fit(r[0],640,72)*.35,fit(r[0],640,72),'#FFFFFF',14)})})};
+// сколько секунд назад поменялось значение свойства сцены
+const chg=(key,T)=>{const z=SPZ(T);let i=SEG.indexOf(z);while(i>0&&!SEG[i].scene&&SEG[i-1].pr[key]===z.pr[key])i--;return T-SEG[i].s};
+// листок в руке не должен быть зеркальным: HF сторона, куда смотрит герой
+let HF=1;
+const paperIt=(x,y,s,L,c)=>at(x,y,s,.04,()=>{g.scale(HF,1);S(RR(-150,-190,300,380,10),'#FFFDF4',11);S(RR(-150,-190,300,74,10),c||'#E4463F',10);L.forEach((r,i)=>tx(r,0,i?-62+i*74:-138,fit(r,i?262:250,i?62:46),i?INK:'#FFF6E3',0));S(P('M-100 150Q-60 110 -30 150T40 146'),null,7,'#3E5FB0')});
+ITEM.oathT=(x,y)=>paperIt(x+34,y-70,.86,['ОБЕЩАЮ','БЕГАТЬ','с 1 января']);
+ITEM.oathL=(x,y)=>paperIt(x+34,y-70,.86,['ОБЕЩАЮ','ШУБУ','с 1 января'],'#7A4FB5');
+ITEM.oathB=(x,y)=>paperIt(x+34,y-70,.92,['ОБЕЩАЮ','КОРМИТЬ','КОТА'],'#1FA98A');
+// указка, пульт от телевизора, бокал
+ITEM.stickp=(x,y)=>at(x+4,y-4,1,-.75,()=>{S(P('M-40 0L250 0'),null,24);S(P('M-40 0L250 0'),null,11,'#D9A066');S(EL(254,0,13,13),'#E4463F',7)});
+const tvr=(x,y,s,on)=>at(x,y,s,.10,()=>{S(RR(-34,-104,68,190,20),'#2F3040',10);S(EL(0,-74,15,15),on?'#FF4D43':'#C5302B',6);if(on)soft(0,-74,40,40,'rgba(255,90,70,.35)');for(let r=0;r<3;r++)for(let c=0;c<2;c++)S(EL(-14+c*28,-32+r*32,9,9),'#E9EEF5',4);S(RR(-18,56,36,14,6),'#7BD0C6',4)});
+ITEM.tvr=(x,y)=>{const T=NOW;tvr(x+8,y-40,1.12,Math.sin(T*16)>0);for(let i=0;i<3;i++){const u=(T*1.6+i/3)%1;g.globalAlpha=1-u;S(P(`M${x-26-u*30} ${y-170-u*70}Q${x+10} ${y-206-u*86} ${x+46+u*30} ${y-166-u*70}`),null,9,'#FFE27A');g.globalAlpha=1}};
+ITEM.flute=(x,y)=>at(x+8,y-40,1.05,.06,()=>{S(P('M0 30L0 92M-34 96L34 96'),null,18);S(P('M0 30L0 92M-34 96L34 96'),null,8,'#DDEBF5');S(P('M-34 -96L34 -96Q34 20 0 36Q-34 20 -34 -96Z'),'rgba(235,246,255,.75)',9);S(P('M-31 -60L31 -60Q28 14 0 28Q-28 14 -31 -60Z'),'#FFD978',0);for(let i=0;i<5;i++){const u=(NOW*.9+i*.21)%1;soft(-12+i*6,16-u*70,4,4,'rgba(255,255,255,.9)')}});
+let NOW=0;{const f=draw2;draw2=T=>{NOW=T;f(T)}}
+// ---------- доска «итоги года» в гостиной: "yb":"title"|"now"|"done"|"talk", "yn": число (при смене перелистывается), центр x960
+function yearBoard(x,T,st){const k=st.yb,ty=chg('yb',T),tn=chg('yn',T),pp=spring(ty*1.3+.25);
+ [-215,215].forEach(q=>{S(P(`M${x+q} 1010L${x+q*1.16} ${FL}`),null,38);S(P(`M${x+q} 1010L${x+q*1.16} ${FL}`),null,22,'#8A5A3C')});soft(x,FL+4,330,20,'rgba(35,8,40,.28)');
+ S(RR(x-366,300,732,742,30),'#8A5A3C',13);const b=RR(x-332,334,664,674,14);S(b,'#FFFDF4',10);
+ hatch(b,()=>{const col={title:'#7B2FF7',now:'#E4463F',done:'#1FA98A',talk:'#2F62B0'}[k];box(col,x-340,326,680,150);g.fillStyle='rgba(255,255,255,.14)';for(let i=0;i<6;i++)g.fill(P(`M${x-340+i*130} 326L${x-280+i*130} 326L${x-330+i*130} 476L${x-390+i*130} 476Z`));
+  const head={title:'ИТОГИ ГОДА',now:'СКАЗАЛ «ЩАС»',done:'СДЕЛАЛ',talk:'ГОВОРИЛ'}[k];tx(head,x,430,fit(head,600,84),'#FFFDF4',14);
+  at(x,740,pp,0,()=>{
+   if(k=='title'){g.save();g.clip(EL(0,-60,166,166));box('#FFD35A',-190,-240,380,400);at(0,20,.76,Math.sin(T*3)*.03,()=>man({T,...LOOK.T,...WEAR.party,pea:0,emo:'happy',look:0,noArms:1}));g.restore();S(EL(0,-60,168,168),null,12);tx('ТОЛЯ',0,204,92,INK)}
+   if(k=='now'){const f=ez(tn/.22),s=fmt(st.yn||4000),old=fmt((st.yn||4000)-1),sh=tn<.5&&tn>.0&&st.yn!=4000;g.save();g.beginPath();g.rect(-320,-160,640,240);g.clip();if(st.yn&&st.yn!=4000&&f<1)tx(old,0,40+f*230,fit(old,540,190),'#E4463F',0);tx(s,0,40-(st.yn&&st.yn!=4000?(1-f)*230:0),fit(s,540,190),'#E4463F',0);g.restore();if(sh)for(let i=0;i<10;i++){const a=i*TAU/10,r=150+tn*340;S(P(`M${Math.cos(a)*r*1.4} ${-20+Math.sin(a)*r*.7}l${Math.cos(a)*44} ${Math.sin(a)*30}`),null,14,'#FFC857')}tx('РАЗ',0,190,100,INK)}
+   if(k=='done'){const n=st.yn??3,u=ez(tn/.25);tx(String(n),0,70,300+(n==2?90*(1-u):0),n==2?'#E4463F':'#1FA98A',0);[['ПОЛКА',-206],['ЛАМПА',0],['ЁЛКА',206]].forEach((r,i)=>{const off=n==2&&i==0;tx(r[0],r[1],150,35,off?'#C9BFC6':INK,0);if(off)S(P(`M${r[1]-78} 140L${r[1]-78+156*u} 134`),null,13,'#E4463F');else S(P(`M${r[1]-26} 196l18 20l38 -44`),null,14,'#1FA98A')})}
+   if(k=='talk'){const w=ez((ty-.15)/.6);at(-238,-104,.40,0,()=>{g.save();g.clip(EL(0,-10,205,215));g.fillStyle='#FFE7A0';g.fillRect(-300,-300,600,600);g.translate(0,460);cat({T,emo:'smug',look:0,bare:0,noTail:1});g.restore();S(EL(0,-10,205,215),null,22)});S(RR(-140,-160,420*w+20,104,20),'#1FA98A',10);if(w>.9)tx('300 ЧАСОВ',78,-86,58,'#FFFDF4',12);
+    const v=st.yw?ez((chg('yw',T)-.10)/.25):0;if(st.yw){at(-238,104,.40,0,()=>{g.save();g.clip(EL(0,-10,205,215));g.fillStyle='#FFD3E4';g.fillRect(-300,-300,600,600);g.translate(0,150);man({T,...LOOK.L,emo:'angry',look:0,noArms:1});g.restore();S(EL(0,-10,205,215),null,22)});S(RR(-140,52,16+10*v,104,8),'#E4463F',10);tx('12 МИНУТ',96,126,fit('12 МИНУТ',390,66),'#E4463F',0)}}
+  })});S(b,null,10)}
+// полка над телевизором: "shf":1 висит, "shf":2 срывается (лампа и книги летят), остаётся лежать
+function wallShelf(x,y,T,st){const f=st.shf==2?chg('shf',T):-1,u=f<0?0:f,a=f<0?Math.sin(T*2.2)*.012+.05:Math.min(1.15,.05+u*u*16),dy=f<.26?0:Math.min(FL-y-26,(u-.26)**2*4600),land=f>=0&&dy>=FL-y-27;
+ S(EL(x-150,y+4,9,9),'#5C6170',6);S(EL(x+150,y+4,9,9),'#5C6170',6);if(f>=0)S(P(`M${x+138} ${y-6}l26 26m0 -26l-26 26`),null,9,'#D6413C');
+ g.save();g.translate(x-150,y+dy);g.rotate(land?.04:a);S(P('M10 20L10 74L58 20M290 20L290 74L242 20'),null,20);S(P('M10 20L10 74L58 20M290 20L290 74L242 20'),null,10,'#8A8F9C');S(RR(-26,-6,352,34,8),'#C98A4F',11);
+ if(f<.18){at(56,-8,1,0,()=>{S(P('M-30 0Q-44 -60 -14 -92L14 -92Q44 -60 30 0Z'),'#3E7CB1',9);S(P('M0 -92Q-34 -150 -14 -176M0 -92Q30 -150 24 -186M0 -92L4 -170'),null,9,'#4F9A5B');[[-16,-182],[26,-192],[4,-176]].forEach((q,i)=>S(EL(q[0],q[1],17,17),['#F391B4','#FFD35A','#E4463F'][i],7))});[['#E4463F',98,150],['#1FA98A',86,184],['#F2B43C',106,218],['#7A4FB5',94,252]].forEach(q=>S(RR(q[2],-6-q[1],30,q[1],4),q[0],8))}g.restore();
+ if(f>=.18){const v=f-.18;[['#E4463F',150,-40,-300],['#1FA98A',190,60,-420],['#F2B43C',230,150,-360],['#7A4FB5',262,240,-280],['#3E7CB1',56,-150,-260]].forEach((q,i)=>{const px=x-150+q[1]+q[2]*Math.min(v,1.0)*1.5,py=Math.min(FL-16-(i%2)*14,y-50+q[3]*v+2300*v*v),gr=py>=FL-31;at(px,py,1,gr?(i%2?.1:1.5):v*9+i,()=>{i==4?S(P('M-30 0Q-44 -60 -14 -92L14 -92Q44 -60 30 0Z'),q[0],9):S(RR(-15,-50,30,100,4),q[0],8)})});
+  if(land){const w=f-Math.sqrt((FL-y-26)/4600)-.26;if(w<.8)for(let i=0;i<9;i++){const k=1-Math.exp(-5*w),c=(i-4)*(60+70*k);g.globalAlpha=Math.max(0,1-w/.8);S(EL(x+c,FL-20-k*(60+(i%3)*50),60+30*k,46+20*k),'#F3E6D6',7,'#CDB8A6');g.globalAlpha=1}}}}
+{const f=LOC.livday.back;LOC.livday.back=(T,st)=>{f(T,st);if(st.shf)wallShelf(385,560,T,st);if(st.yb)yearBoard(st.yx||960,T,st)}}
+// свет телевизора на лице, телевизор «за камерой»: "tvon":1 в сцене room
+{const f=LOC.room.front;LOC.room.front=(T,st)=>{f&&f(T,st);if(st.tvon){const u=chg('tvon',T),c=['111,199,242','255,211,90','243,145,180','123,224,143'][Math.floor(T*5)%4];g.save();g.globalCompositeOperation='screen';const X=st.tvx||330,q=g.createRadialGradient(X,1000,60,X,1000,760);q.addColorStop(0,`rgba(${c},${.30*ez(u/.15)})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(X-800,200,1600,1700);g.restore()}}}
+// повязка физкультурника и свисток у кота
+WEAR.hatp={party:1};
+CATHAT.band=T=>{S(P('M-184 -84Q0 -164 184 -84L186 -34Q0 -112 -186 -34Z'),'#E4463F',9);S(P('M-182 -62Q0 -140 182 -62'),null,10,'#FFFDF4');at(182,-60,1,Math.sin(T*6)*.14,()=>{S(P('M0 -8Q50 -30 84 -6L70 14Q40 0 0 16Z'),'#E4463F',8);S(P('M0 0Q40 20 64 54L42 62Q26 30 -4 18Z'),'#C93A34',8)})};
+ITEM.whis=(x,y)=>at(x+8,y-24,1.1,-.1,()=>{S(P('M-70 -20L6 -20Q56 -20 56 22Q56 64 14 64Q-24 64 -26 24L-70 18Z'),'#FFD35A',10);S(EL(14,22,17,17),'#8A5A1E',7);S(RR(-30,-34,26,18,5),'#8A5A1E',6);const u=(NOW*3)%1;g.globalAlpha=1-u;S(P(`M-96 -34l${-26-u*26} -16M-98 0l${-34-u*26} 0M-96 32l${-26-u*26} 16`),null,10,'#FFFDF4');g.globalAlpha=1});
+// обещание крупно: {"t":"oath","what":"БЕГАТЬ","year":""} пустой год обведён, {"what":"КОРМИТЬ КОТА","year":"КАЖДОГО"} год вписан и снизу выглядывает кот
+FULL.oath=1;INS.oath=(o,T,t)=>{g.fillStyle=grad(0,0,0,1920,o.year?[[0,'#1FA98A'],[1,'#0E5E6A']]:[[0,'#FFC857'],[1,'#F2785C']]);g.fillRect(0,0,1080,1920);g.save();g.translate(540,760);for(let i=0;i<16;i++){g.rotate(TAU/16);g.fillStyle='rgba(255,255,255,.13)';g.fill(P('M0 0L-150 -1900L150 -1900Z'))}g.restore();
+ at(540,760,1.0+.05*ez(t/1.2),-.02,()=>{S(RR(-420,-500,840,960,18),'#FFFDF4',13);tx('ОБЕЩАЮ',0,-352,96,'#8A7480',0);tx(o.what,0,-200,fit(o.what,740,150),INK,0);tx('С 1 ЯНВАРЯ',0,-50,fit('С 1 ЯНВАРЯ',620,96),INK,0);
+  const p=spring(t-.12);S(P('M-340 142L100 142'),null,11);tx('ГОДА',262,134,80,INK,0);if(o.year)at(-110,112,Math.max(.01,p),-.04,()=>tx(o.year,0,0,fit(o.year,430,92),'#E4463F',0));else if(p>0)at(-150,92,Math.max(.01,p)*(1+.04*Math.sin(T*12)),0,()=>{S(EL(0,0,222,100),null,26,'#E4463F');tx('?',0,34,110,'#E4463F',0)});
+  S(P('M-300 320Q-230 230 -180 316T-60 300Q-20 280 20 320'),null,11,'#3E5FB0');tx('Толя',210,330,64,'#3E5FB0',0)});
+ if(o.year)at(540,2700-520*spring(t-.05),1.25,0,()=>cat({T,emo:'smug',look:0,la:.2,ra:.2,noTail:1}))};
+// ---------- мини «Это на Новый год!»: бутерброд с икрой "ikra", хлеб "brd", вода "wtr", тарелка икры на столе "ikrap", кошачьи ушки на человеке "wear":"ears"
+const ikra=(s=1)=>{S(P('M-84 26Q-96 -34 -40 -44Q0 -56 44 -44Q96 -32 84 26Q0 44 -84 26Z'),'#F3D9A4',9);S(P('M-70 6Q-76 -28 -34 -34Q0 -44 38 -34Q76 -26 70 6Q0 22 -70 6Z'),'#FFF3C4',6);for(let r=0;r<3;r++)for(let c=0;c<7-r%2;c++)S(EL(-54+c*18+(r%2)*9,-26+r*13,9.5,9),'#FF7A2E',4);S(P('M24 -46Q30 -84 62 -78Q58 -50 24 -46Z'),'#5FA35A',6)};
+ITEM.ikra=(x,y)=>at(x+12,y-30,1.05,-.06,()=>ikra());
+ITEM.brd=(x,y)=>at(x+10,y-40,1.1,.06,()=>{S(P('M-74 70L-74 -24Q-104 -40 -88 -74Q-60 -104 0 -104Q60 -104 88 -74Q104 -40 74 -24L74 70Z'),'#C98A4F',10);S(P('M-58 56L-58 -30Q-80 -44 -68 -66Q-46 -88 0 -88Q46 -88 68 -66Q80 -44 58 -30L58 56Z'),'#F6DDB0',5);[[-30,-40],[20,-20],[-10,20],[34,34],[-38,30]].forEach(q=>S(EL(q[0],q[1],7,5),'#DDB87E',0))});
+ITEM.wtr=(x,y)=>at(x+8,y-50,1.05,.05,()=>{S(P('M-20 -150L20 -150L20 -112Q52 -88 52 -50L52 96Q52 112 36 112L-36 112Q-52 112 -52 96L-52 -50Q-52 -88 -20 -112Z'),'rgba(170,222,246,.88)',10);S(RR(-25,-172,50,30,7),'#2F62B0',8);S(RR(-52,-34,104,76,2),'#FFFDF4',7);tx('ВОДА',0,18,34,'#2F62B0',0);for(let i=0;i<4;i++){const u=(NOW*.8+i*.27)%1;soft(-26+i*17,100-u*52,6,6,'rgba(255,255,255,.95)')}});
+{const f=table;table=(x,T,it,...r)=>{f(x,T,it,...r);if(Array.isArray(it)&&it.includes('ikrap'))at(x-205,1196,.98,0,()=>{soft(4,10,150,16,'rgba(60,20,70,.22)');S(EL(0,-4,172,26),'#F8F5EA',9);[[-84,-26,.72,-.05],[0,-26,.72,.04],[84,-26,.72,0],[-42,-62,.72,.05],[44,-62,.72,-.04]].slice(0,st0('ikn',5)).forEach(q=>at(q[0],q[1],q[2],q[3],()=>ikra()))})}}
+const st0=(k,d)=>{const z=SPZ(NOW);return z&&z.pr[k]!=null?z.pr[k]:d};
+WEAR.ears={ears:1};
+function catEars(o,T){const w=Math.sin(T*5)*.05;S(P('M-150 -122Q0 -214 150 -122'),null,30);S(P('M-150 -122Q0 -214 150 -122'),null,16,'#3A3546');[-1,1].forEach(k=>at(k*98,-168,1,k*(.12+w),()=>{S(P(`M${-k*62} 12L${k*26} -150L${k*66} 34Q0 -6 ${-k*62} 12Z`),'#3A3546',10);S(P(`M${-k*26} -8L${k*22} -100L${k*40} 8Z`),'#F0A4AE',6)}));
+ [-1,1].forEach(k=>S(P(`M${k*108} 78Q${k*160} 66 ${k*214} 56M${k*110} 94Q${k*164} 94 ${k*220} 98M${k*106} 110Q${k*156} 124 ${k*208} 138`),null,7))}
+

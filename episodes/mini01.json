@@ -1,0 +1,19 @@
+{"title":"КОТУ МОЖНО, ДЕДУ НЕТ","format":"mini",
+"cover":{"scene":"kitchen","sx":210,"bg":["#E5202B","#FF8A1E"],"ba":0.6,"sun":[600,1100],"text":["НЕ ТРОГАЙ!","ЭТО НА НОВЫЙ ГОД"],"f1":190,"f2":150,"who":[{"k":"L","x":775,"y":1010,"s":1.04,"emo":"angry","la":0.7,"ra":0.7,"look":-0.5},{"k":"B","x":360,"y":1690,"s":1.4,"emo":"happy","la":0.3,"ra":0.7,"noTail":1,"hold":"ikra"}]},
+"lines":[
+{"scene":"kitchen","mv":{"xmas":1,"table":["ikrap","salad"],"fridge":"food","ikn":5,"B":{"x":590,"y":190,"emo":"happy","face":1,"hold":"ikra"},"T":{"x":935,"emo":"shock","face":1,"hold":"sausage"},"L":{"x":285,"emo":"angry","face":1}}},
+["L","Не трогай! Это на Новый год!","@660,930,0.90,0.12","angry",{"L":{"pose":"point"}}],
+["T","А хлеб?","@930,880,1.10,0.08","shock",{"T":{"hold":"brd","face":1}}],
+["L","На Новый год!","@330,900,1.14,0.08","angry",{"T":{"hold":null},"L":{"pose":null}}],
+["T","А водички?!","@930,880,1.10,0.08","shock",{"T":{"hold":"wtr","face":1}}],
+["L","Она с газом! На Новый год!","L2","angry",{"T":{"hold":null}}],
+["B","Очень вкусно.","@590,980,1.36,0.06","happy",{"ikn":3,"B":{"look":0,"emo":"happy","hold":"ikra"},"L":{"emo":"calm"}}],
+["T","А ему почему можно?!","T2","shock",{"T":{"pose":"point","face":-1}}],
+["L","Он же котик!","@440,930,1.08,0.06","happy",{"L":{"emo":"happy","pose":null,"face":1},"T":{"pose":null},"B":{"look":0,"emo":"smug"}}],
+{"act":0.65,"cam":"@930,880,1.18,0.06","sfx":"crick","mv":{"hush":0.45,"T":{"pose":"think","emo":"calm","look":0,"face":1}}},
+{"act":0.5,"cam":"@930,850,1.24,0.05","sfx":"poof","mv":{"hush":0.12,"T":{"wear":"ears","look":0,"pose":null,"emo":"happy","face":1}}},
+["T","Мяу?","@930,850,1.27,0.10","happy",{"hush":0.12,"wait":0.40,"T":{"look":0,"emo":"happy"}}],
+["L","Ой, кто это у нас голодный!","@420,900,1.06,0.06","happy",{"hush":0,"sfx":"choir","L":{"emo":"happy","hold":"ikra"},"T":{"emo":"happy"}}],
+["B","Это плагиат!","B2","shock",{"B":{"hold":null}}],
+["T","А вам до курантов дают поесть?","@910,900,1.02,0.05","happy",{"wait":0.40,"T":{"look":0,"hold":"ikra","face":1,"emo":"happy"},"L":{"hold":null},"B":{"emo":"angry"},"ins":{"t":"ask","a":"ДАЮТ","b":"«ЭТО НА НОВЫЙ ГОД!»","y":1010}}]
+]}
