@@ -140,6 +140,9 @@ for i,l in enumerate(D['lines']):
             [add(s+1.25+q_,piz(f_,.7),.5) for q_,f_ in((0,784),(.09,988),(.18,1175),(.27,1568))]
         if k=='exhib': # каталог находок: три штампа
             for j in range(len(o.get('rows',[]))): add(s+.30+j*.42,thud(1.0) if 'thud' in globals() else .9*thudk());add(s+.32+j*.42,piz(660*(1+j*.25),.35),.42)
+        if k=='taxi': # счётчик такси и гудок
+            for j in range(12): add(s+.28+j*.075,tick(800+j*60,.05),.3)
+            [add(s+1.25+q_,piz(f_,.5),.5) for q_,f_ in((0,784),(.10,1046))]
         if k=='vows': # записки и печать
             n_=len(o.get('rows',[]))
             for j in range(n_): add(s+.14+j*.38,.8*thudk(),.8);add(s+.16+j*.38,piz(740*(1+j*.2),.3),.35)
