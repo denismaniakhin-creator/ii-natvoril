@@ -140,6 +140,9 @@ for i,l in enumerate(D['lines']):
             [add(s+1.25+q_,piz(f_,.7),.5) for q_,f_ in((0,784),(.09,988),(.18,1175),(.27,1568))]
         if k=='exhib': # каталог находок: три штампа
             for j in range(len(o.get('rows',[]))): add(s+.30+j*.42,thud(1.0) if 'thud' in globals() else .9*thudk());add(s+.32+j*.42,piz(660*(1+j*.25),.35),.42)
+        if k=='tub': # ложка скребёт, тазик наполняется, три строки
+            for j in range(3): add(s+.12+j*.38,thudk(),.9);add(s+.14+j*.38,piz(660*(1+j*.25),.35),.42)
+            for j in range(3): x=T(.3);add(s+.45+j*.741,np.sin(2*np.pi*(260+900*x)*x)*np.sin(np.pi*x/.3)**2,.35)
         if k=='taxi': # счётчик такси и гудок
             for j in range(12): add(s+.28+j*.075,tick(800+j*60,.05),.3)
             [add(s+1.25+q_,piz(f_,.5),.5) for q_,f_ in((0,784),(.10,1046))]
@@ -155,7 +158,7 @@ for z in D.get('segs',[]):
     s=z['s']
     if z.get('scene'): P={};x=T(.3);add(s-.06,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.3)**2,.28)
     for k,m_ in (z.get('mv') or {}).items():
-        if k not in 'TBLAMZSDGKRUCFEPIJ': continue
+        if k not in 'TBLAMZSDGKRUCFEPIJV': continue
         old=P.get(k,{'x':m_.get('from',m_.get('x',0)),'y':0});a=m_.get('from',old['x']);b=m_.get('x',a);y=m_.get('y',0 if 'x' in m_ else old['y'])
         run=m_.get('run');sp=900 if run else 480 if k in 'BMD' else 430;d=min(abs(b-a)/sp,z['end']-s);st=.185 if run else .3;n=0
         while n*st<d: add(s+n*st,thud(.16 if k in 'BMD' else .28));n+=1
@@ -218,6 +221,8 @@ for z in D.get('segs',[]):
         for q_,d_ in((.0,.16),(.21,.42)): x=T(d_);add(s+q_,np.sin(2*np.pi*(2350*x)+26*np.sin(2*np.pi*34*x))*np.minimum(1,x*90)*np.minimum(1,(d_-x)*60),.30);add(s+q_,np.diff(rng.standard_normal(len(x)+1))*np.minimum(1,(d_-x)*60),.05)
     if z.get('sfx')=='tvon': # щелчок пульта и заставка телепередачи
         add(s,thud(.5));x=T(.35);add(s+.03,np.sin(2*np.pi*(300+1500*x)*x)*np.exp(-9*x),.22);[add(s+.16+q_,piz(f_,.45),.42) for q_,f_ in((0,659),(.11,784),(.22,1046.5),(.36,784),(.47,1318.5))]
+    if z.get('sfx')=='plop': # половник из-за календаря: скрип петли, шлепок, горошек
+        x=T(.3);add(s+.04,np.tanh(3*np.sin(2*np.pi*(260*x+300*x*x)+2*np.sin(2*np.pi*19*x)))*np.sin(np.pi*x/.3),.14);x=T(.28);add(s+.93,np.sin(2*np.pi*(190*x-230*x*x))*np.exp(-12*x)+.7*np.convolve(rng.standard_normal(len(x)),np.ones(9)/9,'same')*np.exp(-20*x),1.5);[add(s+1.02+j*.05,piz(1318+j*130,.08),.16) for j in range(5)]
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 for z in D.get('segs',[]): # счётчик на доске «итоги года»: перелистнулся и звякнул
     q_=z.get('mv') or {}

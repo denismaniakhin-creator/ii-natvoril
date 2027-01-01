@@ -5,12 +5,12 @@ if(location.hash=='#wide'){
  const VW=1920,VH=1080;c.width=VW;c.height=VH;SHC.width=VW;SHC.height=VH;
  // заливка «на весь кадр» в коде вставок записана как 0,0,1080,1920: на широком экране она должна закрывать всё
  [CanvasRenderingContext2D,OffscreenCanvasRenderingContext2D].forEach(K=>['fillRect','clearRect'].forEach(n=>{const f=K.prototype[n];K.prototype[n]=function(x,y,w,h){return x===0&&y===0&&w===1080&&h===1920?f.call(this,-3000,-3000,8000,8000):f.call(this,x,y,w,h)}}));
- const COL={B:'#FFDD78',L:'#FFB3D1',A:'#B9EFC0',M:'#FFC08A',Z:'#D9B8FF',S:'#FFB0A0',D:'#A6DCFF',G:'#9FEBDD',I:'#FFC6E8',K:'#FFCF9A',R:'#FFA98F',U:'#A9CBFF',C:'#FFE9C9',E:'#FF9FC0',P:'#B8F5FF'};
+ const COL={B:'#FFDD78',L:'#FFB3D1',A:'#B9EFC0',M:'#FFC08A',Z:'#D9B8FF',S:'#FFB0A0',D:'#A6DCFF',G:'#9FEBDD',I:'#FFC6E8',K:'#FFCF9A',R:'#FFA98F',U:'#A9CBFF',C:'#FFE9C9',E:'#FF9FC0',P:'#B8F5FF',V:'#FFC76E'};
  const EXT=n=>LOC[n].w<2000?330:0,mm=(v,a,b)=>Math.max(a,Math.min(b,v));let ZOOM=null;
  function camW(z,T){const W=LOC[z.loc].w,e=EXT(z.loc),t=T-z.s,cm=z.cam||'wide',id=cm[0],zmin=VW/(W+2*e)+.004,mc=z.mv&&z.mv.wcam;let x,y,k;
   const base=k=>{const H=VH/k;return H>1090?FL+130-H/2:FL-960+H/2},tall=(x,k)=>Object.keys(z.b).some(j=>!CATS[j]&&!z.b[j].inbus&&Math.abs(pos(z,j,T).x-x)<VW/2/k+150); // рядом стоит человек: голову ему не срезать
   if(mc){x=mc[0];y=mc[1];k=mc[2]+.008*t}
-  else if('TBLAMZSDGKRUCFEPIJ'.includes(id)&&z.b[id]){const q=pos(z,id,T),b=z.b[id],cat_=!!CATS[id],two=cm[1]=='2';k=two?(cat_?1.42:1.30)+.24*out(t/.28)+.01*t:(cat_?1.36:1.24)+.014*t;x=q.x+(two?0:110*(b.face||0));y=FL-q.y-(cat_?300:b.pose=='lie'?160:b.pose=='sit'?500:590);if(cat_&&tall(x,k)){k=two?1.10+.12*out(t/.28)+.008*t:1.10+.012*t;y=base(k)}}
+  else if('TBLAMZSDGKRUCFEPIJV'.includes(id)&&z.b[id]){const q=pos(z,id,T),b=z.b[id],cat_=!!CATS[id],two=cm[1]=='2';k=two?(cat_?1.42:1.30)+.24*out(t/.28)+.01*t:(cat_?1.36:1.24)+.014*t;x=q.x+(two?0:110*(b.face||0));y=FL-q.y-(cat_?300:b.pose=='lie'?160:b.pose=='sit'?500:590);if(cat_&&tall(x,k)){k=two?1.10+.12*out(t/.28)+.008*t:1.10+.012*t;y=base(k)}}
   else if(id=='@'){const a=cm.slice(1).split(',').map(Number);const near=a[2]>=1.45;x=a[0];k=near?1.45:mm(a[2]*(a[2]<.7?1.26:1.42),.74,1.25);if(!near&&tall(x,k))k=Math.min(k,1.12);k+=Math.min(.012,a[3]??.012)*t;y=near?a[1]+40:base(k)}
   else{const xs=Object.keys(z.b).map(k=>pos(z,k,T).x).filter(v=>v>-e&&v<W+e),lo=Math.min(...xs),hi=Math.max(...xs);x=xs.length?(lo+hi)/2:W/2;k=mm(VW/((hi-lo)+900),.98,1.08)+.008*t;y=base(k)}
   if(ZOOM){const [zx,zy,zk,u]=ZOOM;x+=(zx-x)*u;y+=(zy-y)*u;k+=(zk-k)*u}
