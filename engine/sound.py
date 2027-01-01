@@ -143,6 +143,10 @@ for i,l in enumerate(D['lines']):
         if k=='tub': # ложка скребёт, тазик наполняется, три строки
             for j in range(3): add(s+.12+j*.38,thudk(),.9);add(s+.14+j*.38,piz(660*(1+j*.25),.35),.42)
             for j in range(3): x=T(.3);add(s+.45+j*.741,np.sin(2*np.pi*(260+900*x)*x)*np.sin(np.pi*x/.3)**2,.35)
+        if k=='cut': # нож по тарелке, половинки, три таблички, печать
+            x=T(.22);add(s+.08,np.diff(rng.standard_normal(len(x)+1))*np.exp(-14*x)*.5,.8);add(s+.28,thudk(),1.1);add(s+.30,piz(2093,.5),.3)
+            for j in range(3): add(s+.62+j*.24,piz(660*(1+j*.25),.35),.42)
+            add(s+1.4,thudk(),1.1)
         if k=='taxi': # счётчик такси и гудок
             for j in range(12): add(s+.28+j*.075,tick(800+j*60,.05),.3)
             [add(s+1.25+q_,piz(f_,.5),.5) for q_,f_ in((0,784),(.10,1046))]
