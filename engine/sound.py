@@ -147,6 +147,9 @@ for i,l in enumerate(D['lines']):
             x=T(.22);add(s+.08,np.diff(rng.standard_normal(len(x)+1))*np.exp(-14*x)*.5,.8);add(s+.28,thudk(),1.1);add(s+.30,piz(2093,.5),.3)
             for j in range(3): add(s+.62+j*.24,piz(660*(1+j*.25),.35),.42)
             add(s+1.4,thudk(),1.1)
+        if k=='cowpass': # три строки и печать
+            for j in range(3): add(s+.38+j*.3,piz(660*(1+j*.25),.35),.42)
+            add(s+1.36,thudk(),1.5)
         if k=='taxi': # счётчик такси и гудок
             for j in range(12): add(s+.28+j*.075,tick(800+j*60,.05),.3)
             [add(s+1.25+q_,piz(f_,.5),.5) for q_,f_ in((0,784),(.10,1046))]
@@ -227,6 +230,11 @@ for z in D.get('segs',[]):
         add(s,thud(.5));x=T(.35);add(s+.03,np.sin(2*np.pi*(300+1500*x)*x)*np.exp(-9*x),.22);[add(s+.16+q_,piz(f_,.45),.42) for q_,f_ in((0,659),(.11,784),(.22,1046.5),(.36,784),(.47,1318.5))]
     if z.get('sfx')=='plop': # половник из-за календаря: скрип петли, шлепок, горошек
         x=T(.3);add(s+.04,np.tanh(3*np.sin(2*np.pi*(260*x+300*x*x)+2*np.sin(2*np.pi*19*x)))*np.sin(np.pi*x/.3),.14);x=T(.28);add(s+.93,np.sin(2*np.pi*(190*x-230*x*x))*np.exp(-12*x)+.7*np.convolve(rng.standard_normal(len(x)),np.ones(9)/9,'same')*np.exp(-20*x),1.5);[add(s+1.02+j*.05,piz(1318+j*130,.08),.16) for j in range(5)]
+    if z.get('sfx')=='cowbell': # коровий колокольчик
+        for q_ in(0,.21,.38): x=T(.55);add(s+q_,(np.sin(2*np.pi*812*x)+.7*np.sin(2*np.pi*1187*x)+.35*np.sin(2*np.pi*2290*x))*np.exp(-9*x),.30)
+    if z.get('sfx')=='chew': # хруст сена
+        r=.08
+        while r<z['end']-s-.15: x=T(.13);add(s+r,np.convolve(np.diff(rng.standard_normal(len(x)+4)),np.ones(3)/3,'same')[:len(x)]*np.exp(-20*x)*(.5+.5*np.sin(2*np.pi*47*x)),1.5);r+=.235
     if z.get('sfx')=='bells': [add(s+j*.11,piz(2093 if j%2 else 2637,.3),.22) for j in range(8)]
 for z in D.get('segs',[]): # счётчик на доске «итоги года»: перелистнулся и звякнул
     q_=z.get('mv') or {}
