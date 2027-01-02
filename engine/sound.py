@@ -7,7 +7,7 @@ def piz(f,d=.32):
     t=T(d);return sum(np.sin(2*np.pi*f*k*t)*np.exp(-(9+5*k)*t)/k for k in(1,2,3,4))*np.minimum(1,t*600)
 sc=[(z['s'],z['scene']) for z in D.get('segs',[]) if z.get('scene')]
 def day(t):
-    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha','road','cabin','gate','room','balk')
+    n=[x for s,x in sc if s<=t+.01];return bool(n) and n[-1] in('yard','winter','market','livday','dacha','road','cabin','gate','room','balk','izba','hlev')
 mel=[0,None,3,None,7,6,3,None,0,None,-2,None,3,2,-5,None];mel2=[5,None,8,None,12,11,8,None,7,None,5,3,2,None,-1,None];bs=[0,7,0,7,5,0,7,-5]
 q=.25;n=0;t=0
 while t<D['end']-.6:
@@ -150,6 +150,9 @@ for i,l in enumerate(D['lines']):
         if k=='cowpass': # три строки и печать
             for j in range(3): add(s+.38+j*.3,piz(660*(1+j*.25),.35),.42)
             add(s+1.36,thudk(),1.5)
+        if k=='calls': # сорок звонков подряд
+            for j in range(14): add(s+.2+j*.088,piz((932,1175)[j%2],.10),.34)
+            add(s+1.5,thudk(),1.3);add(s+1.52,piz(1568,.5),.4)
         if k=='taxi': # счётчик такси и гудок
             for j in range(12): add(s+.28+j*.075,tick(800+j*60,.05),.3)
             [add(s+1.25+q_,piz(f_,.5),.5) for q_,f_ in((0,784),(.10,1046))]
@@ -165,7 +168,7 @@ for z in D.get('segs',[]):
     s=z['s']
     if z.get('scene'): P={};x=T(.3);add(s-.06,np.convolve(rng.standard_normal(len(x)),np.ones(12)/12,'same')*np.sin(np.pi*x/.3)**2,.28)
     for k,m_ in (z.get('mv') or {}).items():
-        if k not in 'TBLAMZSDGKRUCFEPIJV': continue
+        if k not in 'TBLAMZSDGKRUCFEPIJVWX': continue
         old=P.get(k,{'x':m_.get('from',m_.get('x',0)),'y':0});a=m_.get('from',old['x']);b=m_.get('x',a);y=m_.get('y',0 if 'x' in m_ else old['y'])
         run=m_.get('run');sp=900 if run else 480 if k in 'BMD' else 430;d=min(abs(b-a)/sp,z['end']-s);st=.185 if run else .3;n=0
         while n*st<d: add(s+n*st,thud(.16 if k in 'BMD' else .28));n+=1
@@ -232,6 +235,8 @@ for z in D.get('segs',[]):
         x=T(.3);add(s+.04,np.tanh(3*np.sin(2*np.pi*(260*x+300*x*x)+2*np.sin(2*np.pi*19*x)))*np.sin(np.pi*x/.3),.14);x=T(.28);add(s+.93,np.sin(2*np.pi*(190*x-230*x*x))*np.exp(-12*x)+.7*np.convolve(rng.standard_normal(len(x)),np.ones(9)/9,'same')*np.exp(-20*x),1.5);[add(s+1.02+j*.05,piz(1318+j*130,.08),.16) for j in range(5)]
     if z.get('sfx')=='cowbell': # коровий колокольчик
         for q_ in(0,.21,.38): x=T(.55);add(s+q_,(np.sin(2*np.pi*812*x)+.7*np.sin(2*np.pi*1187*x)+.35*np.sin(2*np.pi*2290*x))*np.exp(-9*x),.30)
+    if z.get('sfx')=='snip': # ножницы: чик-чик
+        for q_ in(.0,.30,.60): x=T(.07);add(s+q_,np.diff(rng.standard_normal(len(x)+1))*np.exp(-50*x)+.4*np.sin(2*np.pi*3100*x)*np.exp(-60*x),.45);add(s+q_+.07,np.sin(2*np.pi*2400*T(.05))*np.exp(-70*T(.05)),.35)
     if z.get('sfx')=='chew': # хруст сена
         r=.08
         while r<z['end']-s-.15: x=T(.13);add(s+r,np.convolve(np.diff(rng.standard_normal(len(x)+4)),np.ones(3)/3,'same')[:len(x)]*np.exp(-20*x)*(.5+.5*np.sin(2*np.pi*47*x)),1.5);r+=.235
